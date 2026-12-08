@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — maquette de la page d'accueil</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&display=swap">
+<style>
+  /* Direction M, palette tirée de la photo du café (Pexels 5953630) : sarcelle du vase comme seule couleur, encre brun-noir. */
+  /* Palette : le sombre et le crème viennent de la photo, le bleu Klein est le seul accent et ne va que sur du blanc */
+  :root { --ink: #16171b; --body: #4b4e57; --mute: #8b8d94; --hair: #e6e6e8; --soft: #fafaf9; --lav: #2440e6; --deep: #1a2422; --cream: #f2ece4; --code-k: #9fb0ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--soft); color: var(--ink); font-family: Satoshi, Geist, system-ui, sans-serif; }
+  img { display: block; width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .pill { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .pill.sm { height: 32px; padding: 0 12px; font-size: 14px; }
+  .dark { background: var(--ink); color: #fff; }
+  .light { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #00000014; }
+  h2 { margin: 0; font-family: "Clash Display", "DM Sans", sans-serif; font-size: 40px; line-height: 1.08; font-weight: 600; letter-spacing: -.02em; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--body); }
+  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
+  nav.over { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 80px; padding: 0 48px; background: none; border: 0; }
+  /* Header en coins inversés : la photo est une fenêtre arrondie dans la page blanche, le menu et les boutons sont dans deux onglets blancs */
+  nav.over a { color: var(--body); }
+  nav.over .logo { color: var(--ink); }
+  nav.over .logo i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.6' height='14.8' viewBox='0 0 13.6 14.8'%3E%3Crect width='13.6' height='4' rx='2' fill='%232440e6'/%3E%3Crect x='5.1' y='5.3' width='3.4' height='9.5' rx='.4' fill='%2316171b'/%3E%3C/svg%3E") center / contain no-repeat; }
+  nav.over .light { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(28, 23, 17, .18); }
+  nav.over .dark { background: var(--lav); color: #fff; }
+  .hero .cut { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  nav { display: flex; align-items: center; gap: 8px; height: 64px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--hair); }
+  .logo { display: flex; align-items: baseline; gap: 0; font-family: "Clash Display", "DM Sans", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -.02em; margin-right: 24px; }
+  /* Le symbole du logo sert de T : barre bleue, tige en encre, posé sur la ligne de base, suivi de « ailor » */
+  .logo i { width: 13.6px; height: 14.8px; margin-right: 1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.6' height='14.8' viewBox='0 0 13.6 14.8'%3E%3Crect width='13.6' height='4' rx='2' fill='%232440e6'/%3E%3Crect x='5.1' y='5.3' width='3.4' height='9.5' rx='.4' fill='%2316171b'/%3E%3C/svg%3E") center / contain no-repeat; }
+  nav a { padding: 8px 12px; font-size: 14px; letter-spacing: -.28px; color: var(--body); }
+  .navr { margin-left: auto; display: flex; gap: 8px; }
+
+  .hero { position: relative; height: 900px; overflow: hidden; background: var(--deep); color: #fff; }
+  .hero .photo { position: absolute; top: 0; bottom: 0; right: 0; width: 1100px; background: url("media/candidates/px-5953630.jpg") 0 -440px / 1100px auto no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  .hero .photo { isolation: isolate; }
+  .hero .photo::before { content: ""; position: absolute; inset: 0; background: inherit; filter: saturate(.88) contrast(1.08); }
+  .hero .photo::after { content: ""; position: absolute; inset: 0; background: var(--deep); mix-blend-mode: lighten; }
+  .hero .grain { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .hero .foot { position: absolute; z-index: 4; left: 72px; right: 72px; bottom: 36px; display: flex; gap: 40px; font-size: 13px; color: rgba(242, 233, 223, .55); }
+  .hero .foot b { font-weight: 500; color: rgba(242, 233, 223, .85); }
+  .hero .foot .r { margin-left: auto; }
+  .hero .copy { position: absolute; z-index: 4; left: 72px; top: 214px; width: 580px; }
+  .hero h1 { margin: 0; font-family: "Clash Display", "DM Sans", sans-serif; font-size: 54px; line-height: 1.02; font-weight: 600; letter-spacing: -.02em; color: var(--cream); }
+  .hero .lead { margin: 26px 0 34px; width: 520px; font-size: 19px; line-height: 29px; color: rgba(242, 233, 223, .74); }
+  .hero .row { justify-content: flex-start; }
+  .hero .pill { height: 52px; padding: 0 24px; }
+  .hero .dark { background: var(--cream); color: var(--ink); }
+  .hero .light { background: none; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
+  .row { display: flex; gap: 12px; justify-content: center; }
+
+  .tile { background: #fff; color: var(--ink); padding: 112px 24px; text-align: center; }
+  .tile p.sub { margin: 16px auto 56px; font-size: 18px; color: var(--body); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1240px; margin: 0 auto; }
+  .pair img { border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0; }
+  figure { margin: 0; }
+  .tile figcaption { margin-top: 16px; font-size: 14px; color: var(--mute); }
+
+  /* Comment ça s'ajoute : texte à gauche, code à droite */
+  .how { padding: 128px 0; background: #fff; }
+  .how .grid { display: grid; grid-template-columns: 420px 1fr; gap: 64px; align-items: start; }
+  .how .lead { margin: 20px 0 0; }
+  .how h3 { margin: 40px 0 8px; font-family: "Clash Display", sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0; }
+  .how p.small { margin: 0; font-size: 16px; line-height: 24px; color: var(--body); }
+  .code { border-radius: 8px; background: var(--ink); color: #ededed; padding: 24px; font-size: 13px; line-height: 20px; white-space: pre; overflow: hidden; }
+  .code + .code { margin-top: 16px; }
+  .code .file { display: block; margin-bottom: 14px; color: #888; }
+  .code .k { color: var(--code-k, #8cc5c1); }
+  .code .s { color: #9fe0c8; }
+  .code .c { color: #6f6f6f; }
+
+  /* Mesures */
+  .measure { padding: 128px 0; }
+  .measure .lead { max-width: 680px; margin: 20px 0 48px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 400; font-size: 12px; color: var(--mute); padding: 0 16px 12px 0; border-bottom: 1px solid var(--hair); }
+  td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hair); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.pend { color: var(--mute); }
+  .note { margin-top: 20px; font-size: 14px; color: var(--mute); }
+
+  /* Ce qui reste dans le navigateur */
+  .privacy { background: var(--deep); color: #fff; padding: 128px 0; }
+  .privacy .lead { color: #a1a1a1; max-width: 640px; margin: 20px 0 56px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .cols h3 { margin: 0 0 8px; font-family: "Clash Display", sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0; }
+  .cols ul { list-style: none; margin: 0; padding: 0; }
+  .cols li { padding: 16px 0; border-bottom: 1px solid #2e2e2e; font-size: 16px; color: #d4d4d4; }
+  .cols h3 span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 10px; }
+
+  /* Ascend */
+  .ascend { padding: 128px 0; background: #fff; }
+  .ascend .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .ascend p { font-size: 18px; line-height: 28px; color: var(--body); margin: 20px 0 0; }
+  .ascend .ref { margin-top: 24px; font-size: 14px; color: var(--mute); }
+  .ascend .ref a { color: var(--lav); }
+
+  /* Fin de page */
+  .end { padding: 120px 24px; text-align: center; }
+  .end h2 { font-size: 52px; }
+  .end .lead { margin: 16px auto 32px; max-width: 560px; }
+  .end .dark { background: var(--lav); }
+  footer { border-top: 1px solid var(--hair); background: #fff; }
+  footer .wrap { display: flex; gap: 32px; align-items: center; height: 88px; font-size: 14px; color: var(--body); }
+  footer .r { margin-left: auto; }
+
+  /* Variantes du hero (?h=A|B|C) */
+  .hA .hero h1 { font-size: 80px; letter-spacing: -3.6px; max-width: 1000px; }
+  .hB .hero .tailored { margin: 28px auto 0; max-width: 900px; font-size: 13px; line-height: 20px; color: var(--mute); }
+  .hB .hero .tailored b { font-family: Geist, sans-serif; font-weight: 500; color: var(--ink); }
+  .hB .hero .tailored kbd { font-family: Geist, sans-serif; font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--hair); background: #fff; color: var(--ink); }
+  .hB .hero .tailored u { color: var(--lav); text-underline-offset: 3px; }
+  .hC .hero { text-align: left; max-width: 1200px; margin: 0 auto; padding: 128px 24px 112px; }
+  .hC .hero h1 { margin: 0; font-size: 80px; letter-spacing: -3.6px; max-width: 1050px; }
+  .hC .hero h1 em { font-style: normal; color: var(--lav); }
+  .hC .hero .lead { margin: 28px 0 36px; }
+  .hC .row { justify-content: flex-start; }
+
+  /* ?c=amber : palette de Possessed (ink #1c1410, ambre #d9480f, DM Sans) pour comparer */
+  .amber { --ink: #1c1410; --body: #6b5d55; --hair: #e8e3df; --soft: #f6f5f4; --lav: #d9480f; font-family: "DM Sans", sans-serif; }
+  .amber .hero h1 { font-weight: 800; }
+  .amber .dark { background: #d9480f; }
+
+  /* Essais pour la démo de la pizzeria (?demo=A|B|C) */
+  .dA .cmp { position: relative; max-width: 1140px; margin: 0 auto; aspect-ratio: 1140 / 804; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(22, 23, 27, .45), 0 0 0 1px var(--hair); cursor: ew-resize; --x: 40%; }
+  .dA .cmp img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: -150px -96px; width: calc(100% + 300px); max-width: none; }
+  .dA .cmp .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); }
+  .dA .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(22, 23, 27, .12); }
+  .dA .cmp .bar i { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(22, 23, 27, .25); }
+  .dA .cmp .bar i::before, .dA .cmp .bar i::after { content: ""; position: absolute; top: 17px; border: 5px solid transparent; }
+  .dA .cmp .bar i::before { left: 9px; border-right-color: var(--ink); }
+  .dA .cmp .bar i::after { right: 9px; border-left-color: var(--ink); }
+  .dA .cmp .tag { position: absolute; bottom: 20px; height: 30px; padding: 0 12px; display: flex; align-items: center; border-radius: 100px; font-size: 13px; font-weight: 500; background: rgba(22, 23, 27, .78); color: #fff; }
+  .dA .cmp .tag.l { left: 20px; }
+  .dA .cmp .tag.r { right: 20px; background: var(--lav); }
+
+  .dB { text-align: left; }
+  .dB .head { max-width: 1240px; margin: 0 auto 56px; }
+  .dB .head p.sub { margin: 16px 0 0; }
+  .dB .stage { position: relative; max-width: 1240px; margin: 0 auto; height: 600px; }
+  .dB .stage img { position: absolute; right: 0; top: 0; width: 960px; border-radius: 14px; box-shadow: 0 40px 80px -40px rgba(22, 23, 27, .45), 0 0 0 1px var(--hair); }
+  .dB .note { position: absolute; left: 0; width: 250px; transform: translateY(-50%); }
+  .dB .note b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .dB .note span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--body); }
+  .dB .note::after { content: ""; position: absolute; top: 50%; left: 266px; width: var(--w); height: 1px; background: var(--lav); }
+  .dB .note::before { content: ""; position: absolute; top: 50%; left: calc(266px + var(--w)); width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--lav); box-shadow: 0 0 0 4px rgba(36, 64, 230, .18); }
+
+  .dC { text-align: left; padding-right: 0; overflow: hidden; }
+  .dC .split { display: grid; grid-template-columns: 1fr 760px; gap: 72px; max-width: 1340px; margin-left: max(24px, calc((100vw - 1240px) / 2)); align-items: center; }
+  .dC p.sub { margin: 16px 0 40px; }
+  .dC .log { border-top: 1px solid var(--hair); }
+  .dC .log div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--body); }
+  .dC .log time { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--mute); padding-top: 1px; }
+  .dC .log .t { color: var(--ink); font-weight: 500; }
+  .dC .log .t time { color: var(--lav); }
+  .dC .log h4 { margin: 28px 0 4px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .dC .shot { height: 700px; border-radius: 16px 0 0 16px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(22, 23, 27, .45), 0 0 0 1px var(--hair); background: url(shots/pizza-M-klein.png) -150px -80px / 1440px auto; }
+
+  /* Démo dans la langue du hero : D = fenêtre découpée dans la page blanche, S = bloc sombre comme le hero */
+  .dD { padding: 96px 12px 0; text-align: left; }
+  .dD .win { position: relative; height: 830px; border-radius: 28px; overflow: hidden; background: #fbf6ef url(shots/pizza-M-klein-long.png) -12px -80px / 1440px auto no-repeat; }
+  .dD .win.before { background-image: url(shots/pizza-before-long.png); }
+  /* Sans beige : gris neutre, ou tout blanc avec un trait fin qui dessine la découpe */
+  .dD.gris .win { background-color: #f5f5f6; background-image: url(shots/pizza-M-neutre-long.png); }
+  .dD.gris .win.before { background-image: url(shots/pizza-before-neutre-long.png); }
+  .dD.blanc .win { background-color: #fff; background-image: url(shots/pizza-M-blanc-long.png); }
+  .dD.blanc .win.before { background-image: url(shots/pizza-before-blanc-long.png); }
+  .dD .win svg { position: absolute; inset: 0; }
+  .dD .t1 { position: absolute; right: 36px; bottom: 32px; width: 570px; }
+  .dD .t1 h2 { font-size: 34px; line-height: 1.08; }
+  .dD .t2 { display: flex; gap: 8px; margin-top: 22px; }
+  .dD .t2 .pill { height: 40px; padding: 0 18px; font-size: 15px; cursor: pointer; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(22, 23, 27, .18); }
+  .dD .t2 .pill.on { background: var(--lav); color: #fff; box-shadow: none; }
+
+  .dS { padding: 24px 12px 0; text-align: left; }
+  .dS .blk { position: relative; height: 880px; border-radius: 28px; overflow: hidden; background: var(--deep); color: var(--cream); }
+  .dS .txt { position: absolute; left: 60px; top: 150px; width: 520px; }
+  .dS h2 { font-size: 48px; line-height: 1.04; color: var(--cream); }
+  .dS .txt p { margin: 24px 0 32px; font-size: 18px; line-height: 28px; color: rgba(242, 236, 228, .74); }
+  .dS .pill.dark { background: var(--cream); color: var(--ink); height: 52px; padding: 0 24px; }
+  .dS .pg { position: absolute; left: 650px; right: 0; top: 96px; height: 688px; border-radius: 20px 0 0 20px; background: #fbf6ef url(shots/pizza-M-klein.png) -150px -60px / 1440px auto no-repeat; }
+  .dS .grain { position: absolute; inset: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay; background-image: inherit; }
+  .dS .foot { position: absolute; left: 60px; right: 60px; bottom: 36px; display: flex; gap: 40px; font-size: 13px; color: rgba(242, 236, 228, .55); }
+  .dS .foot b { font-weight: 500; color: rgba(242, 236, 228, .85); }
+
+  /* Démo T : un onglet blanc découpé en bas à droite du hero, le titre de la démo commence dedans et descend dans la page blanche */
+  .dT { position: relative; z-index: 6; margin-top: -88px; padding: 0 0 120px; text-align: left; background: none; }
+  .dT h2 { margin-left: 744px; width: 620px; font-size: 40px; line-height: 1.08; }
+  .dT .cols { display: grid; grid-template-columns: 600px 600px; gap: 72px; margin: 64px 0 0 72px; }
+  .dT .col .pg { height: 584px; background: #fff url(shots/pizza-before-epure.png) -162px -116px / 1371px auto no-repeat; }
+  .dT .col.after .pg { background-image: url(shots/pizza-M-epure.png); }
+  .dT .col p { margin: 20px 0 0; font-size: 15px; color: var(--mute); }
+  .dT .col p b { font-weight: 500; color: var(--ink); }
+  .tcut .hero .foot .r { margin-left: 0; }
+  body.tcut { background: #fff; }
+
+  /* Corps de la démo, essais ?body= : R = deux listes typographiques reliées par des lignes de déplacement, L = les pizzas en ligne */
+  .dT .re { position: relative; margin: 72px 72px 0; height: 500px; }
+  .dT .re ol { list-style: none; margin: 0; padding: 0; position: absolute; top: 64px; }
+  .dT .re ol.b { left: 0; width: 448px; }
+  .dT .re ol.a { left: 672px; width: 624px; }
+  .dT .re li { display: grid; grid-template-columns: 64px 1fr auto; column-gap: 20px; align-items: center; height: 104px; border-top: 1px solid var(--hair); }
+  .dT .re li:last-child { border-bottom: 1px solid var(--hair); }
+  .dT .re li img { width: 64px; height: 64px; }
+  .dT .re li h3 { margin: 0; font-family: "Clash Display", sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .dT .re li p { margin: 4px 0 0; font-size: 15px; color: var(--mute); }
+  .dT .re li .pr { font-size: 17px; font-weight: 500; color: var(--ink); }
+  .dT .re ol.a li.w { opacity: .5; }
+  .dT .re ol.a li.w img, .dT .ln .slot.w img { filter: grayscale(1); }
+  .dT .re ol.a li.g p { color: var(--body); }
+  .dT .re ol.a li.g p b { color: var(--lav); font-weight: 600; }
+  .dT .re .why { position: absolute; left: 672px; top: 18px; width: 624px; display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--mute); }
+  .dT .re .why i { width: 10px; height: 10px; border-radius: 3px; background: var(--lav); }
+  .dT .re .why b { font-weight: 500; color: var(--ink); }
+  .dT .re .why u { margin-left: auto; text-decoration: none; color: var(--lav); font-weight: 600; }
+  .dT .re .cap { position: absolute; top: 18px; left: 0; font-size: 15px; color: var(--mute); }
+  .dT .re .cap b { font-weight: 500; color: var(--ink); }
+  .dT .re svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  .dT .ln { position: relative; margin: 72px 72px 0; height: 760px; }
+  .dT .ln .slot { position: absolute; width: 324px; text-align: center; }
+  .dT .ln .slot img { width: 150px; height: 150px; display: block; margin: 0 auto; border-radius: 50%; }
+  .dT .ln .slot h3 { margin: 18px 0 0; font-family: "Clash Display", sans-serif; font-size: 24px; font-weight: 600; color: var(--ink); }
+  .dT .ln .slot p { margin: 6px 0 0; font-size: 14px; color: var(--mute); }
+  .dT .ln .slot.w { opacity: .42; }
+  .dT .ln .slot.g img { box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--lav); }
+  .dT .ln .slot.g p b { color: var(--lav); font-weight: 600; }
+  .dT .ln .row { position: absolute; left: 0; font-size: 15px; color: var(--mute); }
+  .dT .ln .row b { font-weight: 500; color: var(--ink); }
+  .dT .ln svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  /* Démo vivante (?body=V) : la vraie page de la pizzeria rejouée, un visiteur ouvre les allergènes, cherche « gluten », la page se réarrange */
+  @font-face { font-family: "Fredoka"; font-weight: 300 700; src: url(mock/fonts/fredoka.woff2) format("woff2"); }
+  @font-face { font-family: "Nunito"; font-weight: 200 1000; src: url(mock/fonts/nunito.woff2) format("woff2"); }
+  .dT .live { margin: 56px 72px 0; }
+  .lv .list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lv .it { margin-bottom: 0 !important; }
+  .dT:has(.live) { padding-bottom: 24px; }
+  .lv { position: relative; font-family: Nunito, sans-serif; color: #16171b; }
+  .lv .why { display: flex; gap: 10px; align-items: center; height: 24px; margin-bottom: 14px; font-size: 15px; color: #6b6e76; opacity: 0; transition: opacity .5s; }
+  .lv .why i { width: 10px; height: 10px; border-radius: 3px; background: var(--lav); }
+  .lv .why b { color: #16171b; font-weight: 700; }
+  .lv .why b.tw { font-family: "Clash Display", sans-serif; font-size: 16px; font-weight: 600; color: var(--lav); }
+  .lv .why .mk { flex: none; }
+  .lv .why u { margin-left: auto; text-decoration: none; color: var(--lav); font-weight: 700; cursor: pointer; }
+  .lv.done .why { opacity: 1; }
+  .lv .it { position: relative; display: grid; grid-template-columns: 64px 1fr auto; column-gap: 16px; align-items: center; padding: 12px; margin-bottom: 8px; border: 1px solid #e6e6e8; border-radius: 16px; background: #fff; transition: opacity .5s, box-shadow .5s, border-color .5s; }
+  .lv .it .im { width: 64px; height: 64px; border-radius: 12px; background: #ededef center / 86% no-repeat; transition: filter .5s; }
+  .lv .it h4 { margin: 0; font-family: Fredoka, sans-serif; font-size: 21px; font-weight: 600; }
+  .lv .it .al { margin-top: 4px; font-size: 15px; color: #6b6e76; }
+  .lv .it .al span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c4c4c8; }
+  .lv .it .al em { font-style: normal; display: none; }
+  .lv .it.open .al span { display: none; }
+  .lv .it.open .al em { display: inline; }
+  .lv .it .pr { font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; align-self: start; padding-top: 6px; }
+  .lv.done .it.g { border-color: transparent; box-shadow: 0 0 0 2px var(--lav); }
+  .lv.done .it.w { opacity: .5; }
+  .lv.done .it.w .im { filter: grayscale(1); }
+  .lv .find { position: absolute; right: 0; top: -8px; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #e6e6e8, 0 10px 24px -12px rgba(22, 23, 27, .3); font-family: Satoshi, sans-serif; font-size: 14px; color: #6b6e76; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .3s; }
+  .lv .find.on { opacity: 1; transform: none; }
+  .lv .find b { min-width: 64px; font-weight: 500; color: #16171b; }
+  .lv .cur { position: absolute; left: 0; top: 0; width: 22px; height: 22px; z-index: 5; pointer-events: none; transition: transform .7s cubic-bezier(.45, 0, .2, 1); }
+  .lv .cur.tap svg { transform: scale(.85); }
+  .lv .cur svg { transition: transform .12s; transform-origin: 3px 3px; }
+  .side { display: flex; flex-direction: column; justify-content: space-between; padding: 38px 0 0; }
+  .side h3 { margin: 0; min-height: 72px; font-family: "Satoshi", sans-serif; font-size: 26px; line-height: 1.35; font-weight: 500; color: var(--body); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .side .foot2 { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+  .side .facts { display: grid; gap: 0; border-top: 1px solid var(--hair); }
+  .side .facts div { display: grid; grid-template-columns: 180px 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--mute); }
+  .side .facts b { font-weight: 500; color: var(--ink); }
+  .side .track { position: relative; flex: 1; height: 2px; background: var(--hair); }
+  .side .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+  .side .acts { display: flex; gap: 8px; }
+  .side .acts .pill { height: 44px; padding: 0 20px; cursor: pointer; }
+  .side .acts .two { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(22, 23, 27, .18); }
+
+  /* Essais de carte de pizza (?card=A|B|C) */
+  .lv.cA .it { grid-template-columns: 1fr auto; grid-template-areas: "im im" "tx pr"; row-gap: 14px; padding: 0 0 4px; border: 0; background: none; }
+  .lv.cA .it .im { grid-area: im; width: 100%; height: 168px; border-radius: 18px; background-color: #f4f4f5; background-size: 116px; transition: filter .5s, box-shadow .5s; }
+  .lv.cA .it > div:nth-child(2) { grid-area: tx; padding-left: 4px; }
+  .lv.cA .it .pr { grid-area: pr; padding: 2px 4px 0 0; font-family: Satoshi, sans-serif; font-size: 17px; font-weight: 500; }
+  .lv.cA .it h4 { font-family: "Clash Display", sans-serif; font-size: 22px; font-weight: 600; }
+  .lv.cA.done .it.g { box-shadow: none; }
+  .lv.cA.done .it.g .im { box-shadow: 0 0 0 2px var(--lav); background-color: #fff; }
+
+  .lv.cB .list { gap: 8px; }
+  .lv.cB .it { grid-template-columns: 84px 1fr; column-gap: 14px; padding: 14px 16px 14px 10px; border: 0; border-radius: 20px; background: none; }
+  .lv.cB .it .im { grid-row: 1 / span 2; width: 84px; height: 84px; background-color: transparent; background-size: 100%; }
+  .lv.cB .it h4 { font-family: "Clash Display", sans-serif; font-size: 21px; font-weight: 600; }
+  .lv.cB .it .al { font-family: Satoshi, sans-serif; font-size: 14px; }
+  .lv.cB .it .pr { grid-column: 2; align-self: start; padding: 6px 0 0; font-family: Satoshi, sans-serif; font-size: 16px; font-weight: 500; }
+  .lv.cB.done .it.g { background: #fff; box-shadow: 0 0 0 2px var(--lav), 0 18px 40px -22px rgba(36, 64, 230, .45); }
+
+  .lv.cC .it { grid-template-columns: 1fr; padding: 20px; border: 0; border-radius: 22px; background: #f6f6f7; min-height: 210px; align-content: space-between; }
+  .lv.cC .it .im { position: absolute; right: -6px; bottom: -6px; width: 118px; height: 118px; background-color: transparent; background-size: 100%; }
+  .lv.cC .it h4 { font-family: "Clash Display", sans-serif; font-size: 23px; font-weight: 600; }
+  .lv.cC .it .al { max-width: 150px; font-family: Satoshi, sans-serif; font-size: 14px; line-height: 20px; }
+  .lv.cC .it .pr { position: absolute; left: 20px; bottom: 18px; padding: 0; font-family: Satoshi, sans-serif; font-size: 17px; font-weight: 500; }
+  .lv.cC .it { overflow: hidden; }
+  .lv.cC.done .it.g { background: #fff; box-shadow: 0 0 0 2px var(--lav); }
+
+  /* D : la carte des géants de la livraison (Uber Eats, DoorDash, Deliveroo) : le texte à gauche, la photo carrée à droite, un bouton + sur la photo */
+  .lv.cD .it { grid-template-columns: 1fr 108px; grid-template-rows: auto auto 1fr; column-gap: 12px; padding: 14px; align-items: start; border-color: #e8e8ea; border-radius: 14px; }
+  .lv.cD .it > div:nth-child(2) { display: contents; }
+  .lv.cD .it h4 { grid-column: 1; grid-row: 1; }
+  .lv.cD .it .al { grid-column: 1; grid-row: 3; }
+  .lv.cD .it .im { grid-column: 2; grid-row: 1 / span 3; position: relative; width: 108px; height: 108px; border-radius: 10px; background-color: #f4f4f5; background-size: 84%; }
+  .lv.cD .it .im::after { content: "+"; position: absolute; right: 6px; bottom: 6px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(22, 23, 27, .18); font: 500 20px/1 Satoshi, sans-serif; color: #16171b; }
+  .lv.cD .it h4 { font-family: Satoshi, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .lv.cD .it .pr { grid-column: 1; grid-row: 2; align-self: start; padding: 2px 0 0; font-family: Satoshi, sans-serif; font-size: 15px; font-weight: 500; color: #16171b; }
+  .lv.cD .it .al { margin-top: 2px; font-family: Satoshi, sans-serif; font-size: 14px; line-height: 19px; }
+  .lv.cD .it { grid-template-areas: none; }
+
+  /* Essais de symbole de logo (?logo=1|2|3) */
+  .lg1 .logo i { display: none; }
+  .lg2 .logo i, .lg2 nav.over .logo i { width: 18px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14' viewBox='0 0 18 14'%3E%3Cpath d='M0 14 V4 Q0 0 4 0 H9 Q12 0 12 3 V4 Q12 7 15 7 H18 V14 Z' fill='%232440e6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .lg3 .logo i, .lg3 nav.over .logo i { width: 15px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='16' viewBox='0 0 15 16'%3E%3Crect width='15' height='4.5' rx='2.25' fill='%232440e6'/%3E%3Crect x='5.25' y='6' width='4.5' height='10' rx='2.25' fill='%2316171b'/%3E%3C/svg%3E") center / contain no-repeat; }
+</style>
+</head>
+<body>
+<nav class="over"><span class="logo" aria-label="Tailor"><i></i>ailor</span><a>How it works</a><a>Measurements</a><a>Privacy</a><a>Spec</a>
+  <span class="navr"><span class="pill sm light">GitHub</span><span class="pill sm dark">Add it to your site</span></span></nav>
+
+<section class="hero" id="hero">
+  <div class="photo"></div><div class="grain"></div>
+  <svg class="cut" width="1440" height="900" viewBox="0 0 1440 900"><path fill="#fff" fill-rule="evenodd" d="M0 0 H1440 V900 H0 Z
+    M40 86 H576 Q604 86 604 58 V40 Q604 12 632 12 H1110 Q1138 12 1138 40 V54 Q1138 82 1166 82 H1400 Q1428 82 1428 110 V860 Q1428 888 1400 888 H40 Q12 888 12 860 V114 Q12 86 40 86 Z"/></svg>
+  <div class="foot"><span><b>Open source</b> MIT license</span><span><b>Built on</b> Open Agentic Web, MVP Profile 0.3</span><span class="r">Photo: Pexels</span></div>
+  <div class="copy"><h1>Pages that rearrange themselves for whoever is reading.</h1>
+  <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.</p>
+  <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div></div>
+</section>
+
+<section class="tile" id="demo">
+  <h2>One menu, rearranged for the visitor who reads allergens.</h2>
+  <p class="sub">Nothing about the visitor leaves the page, and every change can be undone.</p>
+  <div class="pair">
+    <figure><img src="shots/pizza-before.png" alt=""><figcaption>What every visitor sees today</figcaption></figure>
+    <figure><img src="shots/pizza-M-klein.png" alt=""><figcaption>What a visitor who checked allergens sees</figcaption></figure>
+  </div>
+</section>
+
+<section class="how" id="how"><div class="wrap grid">
+  <div>
+    <h2>Two lines on your page, and you decide what may move.</h2>
+    <p class="lead">Tailor never writes HTML. Its agents pick from the changes you list, the way a designer would set the rules before anyone tests the page.</p>
+    <h3>Your list, your limits</h3>
+    <p class="small">Each change names the section, what it may do and the signal that triggers it. Anything outside the list is refused by the runtime.</p>
+    <h3>An agent network like any other</h3>
+    <p class="small">Tailor is published as an Open Agentic Web network. Your site loads it from Tailor's origin after the visitor agrees, and it runs on the visitor's key.</p>
+  </div>
+  <div>
+<div class="code mono"><span class="file">index.html</span><span class="c">&lt;!-- after your own scripts --&gt;</span>
+&lt;<span class="k">script</span> <span class="k">type</span>=<span class="s">"module"</span> <span class="k">src</span>=<span class="s">"https://tailor.example/kit.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
+&lt;<span class="k">link</span> <span class="k">rel</span>=<span class="s">"tailor-changes"</span> <span class="k">href</span>=<span class="s">"/tailor.json"</span>&gt;</div>
+<div class="code mono"><span class="file">tailor.json</span>{
+  <span class="k">"changes"</span>: [
+    { <span class="k">"id"</span>: <span class="s">"allergen-first"</span>,
+      <span class="k">"section"</span>: <span class="s">"#menu-items"</span>,
+      <span class="k">"may"</span>: [<span class="s">"reorder"</span>, <span class="s">"fold"</span>, <span class="s">"surface-note"</span>],
+      <span class="k">"when"</span>: <span class="s">"visitor checks allergens or searches a diet"</span>,
+      <span class="k">"never"</span>: [<span class="s">"hide-price"</span>, <span class="s">"remove-item"</span>] },
+    { <span class="k">"id"</span>: <span class="s">"group-order"</span>,
+      <span class="k">"section"</span>: <span class="s">"#cart"</span>,
+      <span class="k">"may"</span>: [<span class="s">"expand-quantities"</span>],
+      <span class="k">"when"</span>: <span class="s">"visitor adds more than five pizzas"</span> }
+  ],
+  <span class="k">"undo"</span>: <span class="s">"always"</span>
+}</div>
+  </div>
+</div></section>
+
+<section class="measure" id="measure"><div class="wrap">
+  <h2>Measured on five tasks, with and without Tailor.</h2>
+  <p class="lead">Each task is run by people and by scripted visitors on Little Oven Pizza. We publish every run, including the ones where Tailor made things worse.</p>
+  <table>
+    <tr><th>Task</th><th class="num">Clicks without</th><th class="num">Clicks with</th><th class="num">Time without</th><th class="num">Time with</th></tr>
+    <tr><td>Find a pizza with no gluten and no milk</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Order ten pizzas for a 6 pm delivery</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Check the opening hours on a Monday</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Find somewhere to stay nearby</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Change an order to pickup</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+  </table>
+  <p class="note">Runs, scripts and raw logs will be on GitHub. Figures appear here once measured.</p>
+</div></section>
+
+<section class="privacy" id="privacy"><div class="wrap">
+  <h2>What Tailor watches stays in the visitor's browser.</h2>
+  <p class="lead">The agents read signals from the page, not from a tracker. When the tab closes, they are gone.</p>
+  <div class="cols">
+    <div><h3>Stays in the browser</h3>
+      <ul><li>Which sections were opened and for how long</li><li>What the visitor searched for on the page</li><li>Every change made, and the reason for it</li><li>The visitor's key for the model</li></ul></div>
+    <div><h3>Sent to the model the visitor picked</h3>
+      <ul><li>A short summary of the signals, with no identity</li><li>The list of changes the site allows</li><li>Nothing goes to Tailor or to the site owner</li><li>No cookie, no account, no analytics</li></ul></div>
+  </div>
+</div></section>
+
+<section class="ascend" id="ascend"><div class="wrap grid">
+  <h2>Built on what Ascend proved in 2016.</h2>
+  <div>
+    <p>Sentient Ascend showed that software could search for a better web page than a designer would draw, as long as a designer sets the space it searches in. It needed thousands of tracked visitors and a central server to learn.</p>
+    <p>Tailor keeps the designer's space and drops the tracking. It adapts to one visitor at a time, in their browser, and says why each time.</p>
+    <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a>Read the paper</a></p>
+  </div>
+</div></section>
+
+<section class="end" id="end">
+  <h2>Add Tailor to your site.</h2>
+  <p class="lead">Open source under the MIT license. Built for the Open Agentic Web, MVP Profile 0.3.</p>
+  <div class="row"><span class="pill dark">Add it to your site</span><span class="pill light">See the code on GitHub</span></div>
+</section>
+<footer><div class="wrap"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span class="r">MIT license</span><span>GitHub</span></div></footer>
+
+<script>
+  // ?only=demo montre une seule section, pour les captures séparées.
+  const only = new URLSearchParams(location.search).get("only");
+  if (only) document.querySelectorAll("section").forEach((s) => { if (s.id !== only) s.remove(); });
+  if (only && only !== "hero") document.querySelector("nav").remove();
+  if (only && only !== "end") document.querySelector("footer").remove();
+
+  const h = new URLSearchParams(location.search).get("h");
+  if (h) document.body.classList.add("h" + h);
+  const hero = document.querySelector(".hero");
+  if (hero && h === "B") {
+    // Le hero s'adapte lui-même au visiteur : la page fait la démo de Tailor.
+    hero.querySelector(".row").innerHTML = '<span class="pill dark">Read the spec</span><span class="pill light">Try it on Little Oven Pizza</span>';
+    hero.insertAdjacentHTML("beforeend", '<p class="tailored mono"><b>This page was rearranged for you.</b> You came from the Open Agentic Web list, so the spec is first. <kbd>⌘Z</kbd> <u>Undo</u></p>');
+  }
+  if (hero && h === "C") {
+    hero.querySelector("h1").innerHTML = 'Pages that rearrange themselves for <em>the visitor checking allergens.</em>';
+  }
+  if (hero && h === "C2") {
+    document.body.classList.add("hC");
+    hero.querySelector("h1").innerHTML = 'Pages that rearrange themselves for <em>the visitor ordering for ten.</em>';
+  }
+
+  // ?demo= : essais de mise en scène de la démo
+  const dm = new URLSearchParams(location.search).get("demo") || "T"; // T choisie le 08/12
+  const demo = document.getElementById("demo");
+  const H = `<h2>One menu, rearranged for the visitor who reads allergens.</h2>`;
+  const S = `<p class="sub">Nothing about the visitor leaves the page, and every change can be undone.</p>`;
+  if (dm === "A") {
+    demo.classList.add("dA");
+    demo.innerHTML = `${H}${S}<div class="cmp"><img src="shots/pizza-before.png" alt=""><div class="after"><img src="shots/pizza-M-klein.png" alt=""></div><div class="bar"><i></i></div><span class="tag l">What every visitor sees</span><span class="tag r">After they checked allergens</span></div>`;
+    const c = demo.querySelector(".cmp");
+    const move = (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) + "%"); };
+    c.addEventListener("pointerdown", (e) => { c.setPointerCapture(e.pointerId); move(e); });
+    c.addEventListener("pointermove", (e) => { if (e.buttons) move(e); });
+  }
+  if (dm === "B") {
+    // Repères à l'échelle 960/1440 de la capture de la pizzeria
+    const k = 960 / 1440, x0 = 1240 - 960;
+    const notes = [
+      [293, "Says why, and can be undone", "A bar names the signals it used. Undo puts the page back."],
+      [459, "The pizza they can eat, first", "Garden Veggie moves to the top, with its allergens open."],
+      [616, "The others step back", "Pizzas with wheat are grouped below, still one tap away."],
+    ];
+    demo.classList.add("dB");
+    demo.innerHTML = `<div class="head">${H}${S}</div><div class="stage"><img src="shots/pizza-M-klein.png" alt="">` +
+      notes.map(([y, b, t]) => `<div class="note" style="top:${y * k}px;--w:${x0 + 184 * k - 266 + 10}px"><b>${b}</b><span>${t}</span></div>`).join("") + `</div>`;
+  }
+  if (dm === "C") {
+    demo.classList.add("dC");
+    demo.innerHTML = `<div class="split"><div>${H}${S}<div class="log">
+      <h4>What the visitor did</h4>
+      <div><time>0:08</time><span>Opened the allergens on Margherita</span></div>
+      <div><time>0:15</time><span>Opened the allergens on Pepperoni</span></div>
+      <div><time>0:21</time><span>Opened the allergens on Roasted Veg</span></div>
+      <div><time>0:26</time><span>Searched the page for “gluten”</span></div>
+      <h4>What Tailor did</h4>
+      <div class="t"><time>0:27</time><span>Moved Garden Veggie to the top and grouped the pizzas with wheat below</span></div>
+    </div></div><div class="shot"></div></div>`;
+  }
+
+  if (dm === "D") {
+    // Même découpe que le header : deux onglets blancs à coins inversés dans la fenêtre de la pizzeria
+    const W = 1416, Hh = 830, R = 28, w2 = 640, h2 = 196;
+    const p2 = `M${W} ${Hh} V${Hh - h2 - R} Q${W} ${Hh - h2} ${W - R} ${Hh - h2} H${W - w2 + R} Q${W - w2} ${Hh - h2} ${W - w2} ${Hh - h2 + R} V${Hh - R} Q${W - w2} ${Hh} ${W - w2 - R} ${Hh} Z`;
+    const fond = new URLSearchParams(location.search).get("fond") || "gris";
+    const out = `M${R} 0.5 H${W - R} Q${W - .5} .5 ${W - .5} ${R} V${Hh - h2 - R} Q${W - .5} ${Hh - h2} ${W - R} ${Hh - h2} H${W - w2 + R} Q${W - w2} ${Hh - h2} ${W - w2} ${Hh - h2 + R} V${Hh - R} Q${W - w2} ${Hh - .5} ${W - w2 - R} ${Hh - .5} H${R} Q.5 ${Hh - .5} .5 ${Hh - R} V${R} Q.5 .5 ${R} .5 Z`;
+    demo.classList.add("dD", fond);
+    demo.innerHTML = `<div class="win"><svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}"><path fill="#fff" d="${p2}"/>${fond === "blanc" ? `<path fill="none" stroke="#e2e2e5" d="${out}"/>` : ""}</svg>
+      <div class="t1">${H}<div class="t2"><span class="pill" data-v="before">What everyone sees</span><span class="pill on" data-v="after">After they read allergens</span></div></div></div>`;
+    demo.querySelectorAll(".t2 .pill").forEach((b) => b.addEventListener("click", () => {
+      demo.querySelectorAll(".t2 .pill").forEach((x) => x.classList.toggle("on", x === b));
+      demo.querySelector(".win").classList.toggle("before", b.dataset.v === "before");
+    }));
+  }
+  if (dm === "S") {
+    demo.classList.add("dS");
+    demo.innerHTML = `<div class="blk"><div class="pg"></div>
+      <div class="txt"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <p>This visitor opened the allergens on three pizzas, then searched the page for “gluten”. Tailor moved the pizza they can eat to the top, said why, and kept Undo one click away.</p>
+      <span class="pill dark">Try it on Little Oven Pizza</span></div>
+      <div class="foot"><span><b>Signals</b> three allergen panels, one search</span><span><b>Sent to the model</b> a short summary, no identity</span><span><b>Undo</b> any time</span></div></div>`;
+  }
+
+  if (dm === "T") {
+    document.body.classList.add("tcut");
+    // Onglet du bas : la fenêtre de la photo remonte à droite pour laisser entrer le blanc
+    const cut = document.querySelector(".hero .cut path");
+    cut.setAttribute("d", cut.getAttribute("d").replace("V860 Q1428 888 1400 888 H40", "V756 Q1428 784 1400 784 H728 Q700 784 700 812 V860 Q700 888 672 888 H40"));
+    demo.className = "dT";
+    demo.innerHTML = `<h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <div class="cols"><div class="col"><div class="pg"></div><p><b>What everyone sees.</b> The menu in the order the restaurant wrote it.</p></div>
+      <div class="col after"><div class="pg"></div><p><b>After they checked allergens.</b> Same page, same pizzas, a different order.</p></div></div>`;
+  }
+
+  // Corps de la démo
+  const bodyKind = new URLSearchParams(location.search).get("body") || "V"; // démo vivante choisie le 08/12
+  if (dm === "T" && (bodyKind === "R" || bodyKind === "L")) {
+    const P = {
+      m: { n: "Margherita", a: "Allergens: wheat, milk.", p: "$12.00", img: "margherita" },
+      p: { n: "Pepperoni", a: "Allergens: wheat, milk.", p: "$14.00", img: "pepperoni" },
+      g: { n: "Garden Veggie", a: "Allergens: milk.", p: "$13.50", img: "garden-veggie" },
+      r: { n: "Roasted Veg", a: "Allergens: wheat.", p: "$13.00", img: "roasted-veg" },
+    };
+    const before = ["m", "p", "g", "r"], after = ["g", "m", "p", "r"];
+    const gNote = "<b>Gluten-free crust.</b> Allergens: milk. Baked in a shared kitchen with wheat.";
+    const cols = demo.querySelector(".cols");
+    if (bodyKind === "R") {
+      const row = (k, side) => `<li class="${side === "a" ? (k === "g" ? "g" : "w") : ""}"><img src="mock/img/pizza-${P[k].img}.svg" alt=""><div><h3>${P[k].n}</h3><p>${side === "a" && k === "g" ? gNote : P[k].a}</p></div><span class="pr">${P[k].p}</span></li>`;
+      // Lignes de déplacement : du rang avant au rang après, le bleu pour la pizza que Tailor a remontée
+      const y = (i) => 64 + 52 + i * 104;
+      const lines = before.map((k, i) => {
+        const j = after.indexOf(k), g = k === "g";
+        return `<path d="M460 ${y(i)} C566 ${y(i)} 566 ${y(j)} 660 ${y(j)}" fill="none" stroke="${g ? "var(--lav)" : "#d4d4d8"}" stroke-width="${g ? 2 : 1.25}"/>` +
+          `<circle cx="460" cy="${y(i)}" r="3.5" fill="${g ? "var(--lav)" : "#c4c4c8"}"/><circle cx="660" cy="${y(j)}" r="3.5" fill="${g ? "var(--lav)" : "#c4c4c8"}"/>`;
+      }).join("");
+      cols.outerHTML = `<div class="re"><span class="cap"><b>What everyone sees.</b> The order the restaurant wrote.</span>
+        <span class="why"><i></i><span><b>Moved up for you</b> because you checked allergens and searched “gluten”.</span><u>Undo</u></span>
+        <svg width="1296" height="560">${lines}</svg>
+        <ol class="b">${before.map((k) => row(k, "b")).join("")}</ol><ol class="a">${after.map((k) => row(k, "a")).join("")}</ol></div>`;
+    }
+    if (bodyKind === "L") {
+      const sx = (i) => i * 324, top1 = 56, top2 = 420;
+      const slot = (k, i, t, side) => `<div class="slot ${side === "a" ? (k === "g" ? "g" : "w") : ""}" style="left:${sx(i)}px;top:${t}px"><img src="mock/img/pizza-${P[k].img}.svg" alt=""><h3>${P[k].n}</h3><p>${side === "a" && k === "g" ? "<b>Gluten-free crust.</b> Allergens: milk." : P[k].a}</p></div>`;
+      const lines = before.map((k, i) => {
+        const j = after.indexOf(k), g = k === "g", x1 = sx(i) + 162, x2 = sx(j) + 162;
+        return `<path d="M${x1} 302 C${x1} 362 ${x2} 352 ${x2} ${top2 - 14}" fill="none" stroke="${g ? "var(--lav)" : "#d4d4d8"}" stroke-width="${g ? 2 : 1.25}"/>`;
+      }).join("");
+      cols.outerHTML = `<div class="ln"><span class="row" style="top:0"><b>What everyone sees.</b> The order the restaurant wrote.</span>
+        <svg width="1296" height="760">${lines}</svg>
+        ${before.map((k, i) => slot(k, i, top1, "b")).join("")}${after.map((k, i) => slot(k, i, top2, "a")).join("")}
+        <span class="row" style="top:${top2 + 268}px"><b>After they checked allergens.</b> Moved up because they searched “gluten”. Undo is one click away.</span></div>`;
+    }
+  }
+
+  if (dm === "T" && bodyKind === "V") {
+    const P = [
+      { k: "m", n: "Margherita", a: "Wheat, milk.", p: "$12.00", img: "margherita" },
+      { k: "p", n: "Pepperoni", a: "Wheat, milk.", p: "$14.00", img: "pepperoni" },
+      { k: "g", n: "Garden Veggie", a: "Milk.", p: "$13.50", img: "garden-veggie" },
+      { k: "r", n: "Roasted Veg", a: "Wheat.", p: "$13.00", img: "roasted-veg" },
+    ];
+    // ?mark= : ce qui remplace le petit carré devant l'explication
+    const mk = new URLSearchParams(location.search).get("mark") || "3"; // la liste, choisie le 08/12
+    const whyHTML = {
+      // 1 : la signature en mots, « Tailor » en Clash bleu, sans pictogramme
+      "1": `<span><b class="tw">Tailor</b> moved this up because you checked allergens and searched “gluten”.</span><u>Undo</u>`,
+      // 2 : l'onglet à coins inversés du site en miniature
+      "2": `<svg class="mk" width="18" height="14" viewBox="0 0 18 14"><path d="M0 14 V4 Q0 0 4 0 H9 Q12 0 12 3 V4 Q12 7 15 7 H18 V14 Z" fill="var(--lav)"/></svg><span><b>Moved up for you</b> because you checked allergens and searched “gluten”.</span><u>Undo</u>`,
+      // 3 : une liste de trois traits dont le premier est bleu, la pizza remontée
+      "3": `<svg class="mk" width="16" height="14" viewBox="0 0 16 14"><rect y="0" width="16" height="3" rx="1.5" fill="var(--lav)"/><rect y="5.5" width="11" height="3" rx="1.5" fill="#c4c4c8"/><rect y="11" width="11" height="3" rx="1.5" fill="#c4c4c8"/></svg><span><b>Moved up for you</b> because you checked allergens and searched “gluten”.</span><u>Undo</u>`,
+    }[mk] || `<i></i><span><b>Moved up for you</b> because you checked allergens and searched “gluten”.</span><u>Undo</u>`;
+    const cur = `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20 L13.4 18.7 L10.4 12.6 L16.5 12.4 Z" fill="#16171b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+    demo.querySelector(".cols").outerHTML = `<div class="live"><div class="lv">
+      <div class="find">Find on page <b></b></div>
+      <div class="why">${whyHTML}</div>
+      <div class="list">${P.map((x) => `<div class="it ${x.k === "g" ? "g" : "w"}" data-k="${x.k}"><div class="im" style="background-image:url(mock/img/pizza-${x.img}.svg)"></div>
+        <div><h4>${x.n}</h4><div class="al"><span>Allergens</span><em>${x.k === "g" ? "<b>Gluten-free crust.</b> Allergens: milk." : "Allergens: " + x.a.toLowerCase()}</em></div></div><span class="pr">${x.p}</span></div>`).join("")}</div>
+      <div class="cur">${cur}</div></div>
+      </div>`;
+    const ck = new URLSearchParams(location.search).get("card") || "D"; // carte des applis de livraison choisie le 08/12
+    if (ck) demo.querySelector(".lv").classList.add("c" + ck);
+    const lv = demo.querySelector(".lv"), list = lv.querySelector(".list"), cursor = lv.querySelector(".cur"), find = lv.querySelector(".find");
+    const cap = { set textContent(v) {} }, bar = document.createElement("i");
+    const item = (k) => list.querySelector(`[data-k="${k}"]`);
+    const goto = (el, dx = 0, dy = 0) => { const a = el.getBoundingClientRect(), b = lv.getBoundingClientRect(); cursor.style.transform = `translate(${a.left - b.left + dx}px, ${a.top - b.top + dy}px)`; };
+    const tap = () => { cursor.classList.add("tap"); setTimeout(() => cursor.classList.remove("tap"), 160); };
+    // Réordonne avec une animation FLIP : chaque carte glisse de son ancienne place à la nouvelle
+    const reorder = (order, anim) => {
+      const first = new Map([...list.children].map((el) => [el, el.getBoundingClientRect()]));
+      order.forEach((k) => list.append(item(k)));
+      if (!anim) return;
+      for (const el of list.children) {
+        const a = first.get(el), b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+        if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.6, 0, .2, 1)" });
+      }
+    };
+    const total = 9800;
+    const steps = [
+      [0, () => { lv.classList.remove("done"); reorder(["m", "p", "g", "r"], false); list.querySelectorAll(".it").forEach((e) => e.classList.remove("open")); find.classList.remove("on"); find.querySelector("b").textContent = ""; cursor.style.transition = "none"; cursor.style.transform = "translate(1240px, 160px)"; cursor.offsetHeight; cursor.style.transition = ""; cap.textContent = "A visitor reads the menu."; }],
+      [600, () => goto(item("m").querySelector(".al span"), 18, 4)],
+      [1300, () => { tap(); item("m").classList.add("open"); cap.textContent = "They open the allergens on Margherita."; }],
+      [1700, () => goto(item("p").querySelector(".al span"), 18, 4)],
+      [2400, () => { tap(); item("p").classList.add("open"); cap.textContent = "Then on Pepperoni."; }],
+      [2800, () => goto(item("r").querySelector(".al span"), 18, 4)],
+      [3500, () => { tap(); item("r").classList.add("open"); cap.textContent = "Then on Roasted Veg."; }],
+      [4100, () => { find.classList.add("on"); cap.textContent = "They search the page for “gluten”."; }],
+      ...[..."gluten"].map((c, i) => [4400 + i * 110, () => { find.querySelector("b").textContent += c; }]),
+      [5600, () => { find.classList.remove("on"); item("g").classList.add("open"); lv.classList.add("done"); reorder(["g", "m", "p", "r"], true); cap.textContent = "Tailor moves the pizza they can eat to the top, and says why."; goto(lv.querySelector(".why u"), 4, 2); }],
+    ];
+    let timers = [];
+    const play = () => {
+      timers.forEach(clearTimeout); timers = [];
+      steps.forEach(([t, f]) => timers.push(setTimeout(f, t)));
+      bar.animate([{ width: "0%" }, { width: "100%" }], { duration: 5600, fill: "forwards", easing: "linear" });
+      timers.push(setTimeout(play, total));
+    };
+    // ?t= fige la démo à un instant donné, pour les captures
+    const tq = new URLSearchParams(location.search).get("t");
+    if (tq !== null) { cursor.style.transition = "none"; steps.filter(([t]) => t <= +tq).forEach(([, f]) => f()); bar.style.width = Math.min(100, +tq / 56) + "%"; cursor.style.transition = "none"; }
+    else play();
+    const undo = () => { timers.forEach(clearTimeout); lv.classList.remove("done"); reorder(["m", "p", "g", "r"], true); cap.textContent = "Undo puts the page back exactly as it was."; };
+    lv.querySelector(".why u").addEventListener("click", undo);
+  }
+  const lgq = new URLSearchParams(location.search).get("logo");
+  if (lgq) document.body.classList.add("lg" + lgq);
+  // ?pal= : essais de palette (fond sombre, accent, encre, crème) ; la démo de la pizzeria suit avec la même couleur d'accent
+  const pals = {
+    marine: { deep: "#141b2d", lav: "#8c6a35", ink: "#151a26", body: "#4a4f5c", mute: "#8a8f9a", cream: "#f3ece1", hair: "#e6e4df", "code-k": "#d9bf8c" },
+    klein: { deep: "#0e1224", lav: "#2440e6", ink: "#14161c", body: "#4b4e57", mute: "#8b8d94", cream: "#f3eee6", hair: "#e6e6e8", "code-k": "#9fb0ff" },
+    // Le sombre vient de la photo elle-même (son fond), le bleu Klein seulement en accent
+    photo: { deep: "#1a2422", lav: "#2440e6", ink: "#16171b", body: "#4b4e57", mute: "#8b8d94", cream: "#f2ece4", hair: "#e6e6e8", "code-k": "#9fb0ff" },
+    lavande: { deep: "#16171c", lav: "#5e6ad2", ink: "#16171b", body: "#4d4e55", mute: "#8b8c93", cream: "#f2eee8", hair: "#e7e6e4", "code-k": "#b4bbf2" },
+  };
+  const pk = new URLSearchParams(location.search).get("pal");
+  if (pals[pk]) {
+    for (const [k, v] of Object.entries(pals[pk])) document.documentElement.style.setProperty("--" + k, v);
+    const im = document.querySelector('img[src="shots/pizza-M-klein.png"]');
+    if (im) im.src = `shots/pizza-M-${pk === "photo" ? "klein" : pk}.png`;
+  }
+  // ?body= : essai de police pour les paragraphes, les titres restent en Clash Display
+  const bodyFonts = { satoshi: "Satoshi", general: "General Sans", switzer: "Switzer", instrument: "Instrument Sans" };
+  const bf = bodyFonts[new URLSearchParams(location.search).get("body")];
+  if (bf) document.body.style.fontFamily = `"${bf}", Geist, sans-serif`;
+  if (new URLSearchParams(location.search).get("c") === "amber") document.body.classList.add("amber");
+</script>
+</body>
+</html>

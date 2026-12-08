@@ -1,0 +1,123 @@
+/* Maquette : la page est montrée déjà défilée jusqu'au menu. */
+.intro { display: none; }
+main { padding-top: 36px; }
+
+/* Les images suivaient l'ordre du menu : on les attache à la pizza pour pouvoir réordonner. */
+.menu-item[data-id="margherita"]::before { background-image: url("img/pizza-margherita.svg"); }
+.menu-item[data-id="pepperoni"]::before { background-image: url("img/pizza-pepperoni.svg"); }
+.menu-item[data-id="garden"]::before { background-image: url("img/pizza-garden-veggie.svg"); }
+.menu-item[data-id="vegan"]::before { background-image: url("img/pizza-roasted-veg.svg"); }
+
+.menu-item.spot { position: relative; }
+.menu-item.spot .demo-note { font-size: 1rem; color: var(--ok-ink); }
+
+.fold { display: grid; gap: 8px; margin-top: 10px; }
+.fold-title { margin: 4px 0 0; font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--muted); }
+.menu-item.folded { grid-template-columns: 52px minmax(0, 1fr); padding: 10px 14px; opacity: .72; }
+.menu-item.folded::before { width: 52px; border-radius: 10px; grid-row: 1 / span 2; }
+.menu-item.folded > p:not(.demo-note), .menu-item.folded .dietary { display: none; }
+.menu-item.folded .item-heading h3, .menu-item.folded .item-heading strong { font-size: 1.05rem; }
+.menu-item.folded .item-actions { margin-top: 0; justify-content: flex-end; }
+.menu-item.folded .item-actions button { padding: 6px 14px; font-size: .9rem; background: #fff; color: var(--brand); border-color: var(--line-strong); }
+.menu-item.folded { grid-template-rows: auto auto; }
+.menu-item.folded .item-heading { grid-row: 1; }
+.menu-item.folded .demo-note { grid-row: 2; margin: 0; }
+.menu-item.folded .item-actions { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+.menu-item.folded { grid-template-columns: 52px minmax(0, 1fr) auto; }
+
+.t-pill { font-family: "DM Sans", sans-serif; font-weight: 700; border-radius: 999px; padding: 9px 20px; font-size: .95rem; }
+
+/* A : craie de tailleur */
+[data-dir="A"] .menu-item.spot { outline: 2px dashed #2453c8; outline-offset: 7px; }
+[data-dir="A"] .chalk-note {
+  position: absolute; right: -6px; top: -112px; transform: rotate(-2.5deg);
+  font-family: "Caveat", cursive; font-weight: 700; color: #2453c8; font-size: 1.7rem; line-height: 1.05;
+  text-align: right;
+}
+[data-dir="A"] .chalk-note span { display: block; font-size: 1.15rem; font-weight: 600; max-width: 330px; }
+[data-dir="A"] .chalk-note u { font-size: 1.3rem; text-underline-offset: 4px; }
+[data-dir="A"] .menu-items { margin-top: 120px; }
+
+/* B : calque, la place d'avant reste visible */
+.why-row {
+  display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 14px 18px;
+  font-family: "DM Sans", sans-serif; color: #0f3d3a; background: #e3f4f1; border-radius: 16px;
+}
+.why-row p { margin: 0; font-size: .98rem; line-height: 1.4; }
+.why-row .ghost { margin-left: auto; color: #0e6b62; background: #fff; border: 1.5px solid #9fd6cd; }
+[data-dir="B"] .menu-items { margin-top: 14px; }
+[data-dir="B"] .menu-item.spot { border-color: #0e6b62; box-shadow: 0 0 0 1.5px #0e6b62; }
+.ghost-slot {
+  display: grid; place-items: center; height: 44px; border: 1.5px dashed #9fd6cd; border-radius: 14px;
+  font-family: "DM Sans", sans-serif; font-size: .9rem; font-weight: 500; color: #3d8a82;
+}
+
+/* C : barre d'explication en bas, ultraviolet */
+[data-dir="C"] .menu-item.spot .demo-note { background: #ebe5ff; color: #4c2bb5; box-shadow: inset 0 -2px #7550ee; display: inline; padding: 1px 3px; }
+[data-dir="C"] .menu-item.spot { border-color: #b5a2fb; }
+.dock {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 14px; width: min(980px, calc(100% - 48px));
+  padding: 12px 12px 12px 22px; border-radius: 999px; background: #150d33; color: #fff;
+  font-family: "DM Sans", sans-serif; box-shadow: 0 18px 40px -18px rgb(15 27 45 / .5);
+}
+.dock .mark { font-weight: 800; letter-spacing: -.03em; font-size: 1.05rem; color: #b5a2fb; }
+.dock p { margin: 0; font-size: .95rem; line-height: 1.35; color: #d6cbff; }
+.dock p strong { color: #fff; }
+.dock .line { margin-left: auto; background: transparent; color: #fff; border: 1.5px solid #5b4a99; }
+.dock .t-pill { white-space: nowrap; }
+.dock .solid { background: #5f37dd; color: #fff; border: 0; }
+
+/* V : Vercel, encre noire, Geist Mono pour la raison */
+[data-dir="V"] .menu-item.spot { border-color: transparent; box-shadow: 0 0 0 1.5px #171717, 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a; }
+.v-note { margin: 22px 0 0; font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; line-height: 18px; color: #4d4d4d; }
+.v-note a { color: #0070f3; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; font-family: "Geist", sans-serif; font-weight: 500; font-size: 14px; }
+[data-dir="V"] .menu-items { margin-top: 12px; }
+
+/* L : Linear, barre sombre façon commande, lavande */
+[data-dir="L"] .menu-item.spot { border-color: transparent; box-shadow: 0 0 0 2px #5e6ad2; }
+.l-bar { display: flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 14px; border-radius: 8px;
+  background: #0f1011; border: 1px solid #23252a; font-family: "Inter", sans-serif; font-size: 13px; color: #f7f8f8; }
+.l-bar strong { font-weight: 500; white-space: nowrap; }
+.l-mark { width: 10px; height: 10px; border-radius: 3px; background: #5e6ad2; flex: none; }
+.l-why { color: #8a8f98; }
+.l-undo { margin-left: auto; white-space: nowrap; color: #d0d6e0; }
+.l-undo kbd { font-family: "Inter", sans-serif; font-size: 11px; padding: 2px 5px; border-radius: 4px; background: #18191a; border: 1px solid #34343a; color: #d0d6e0; }
+[data-dir="L"] .menu-items { margin-top: 12px; }
+
+/* P : Apple, barre collante givrée en bas, bleu Action */
+[data-dir="P"] .menu-item.spot { border-color: transparent; box-shadow: 0 0 0 2px #0071e3; }
+.p-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 12px; height: 64px; padding: 12px 32px;
+  background: rgb(245 245 247 / .8); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid rgb(0 0 0 / .08);
+  font-family: -apple-system, system-ui, sans-serif; color: #1d1d1f; }
+.p-bar p { margin: 0 auto 0 0; font-size: 17px; letter-spacing: -.374px; line-height: 1.3; }
+.p-bar strong { font-weight: 600; }
+.p-bar button { font-family: -apple-system, system-ui, sans-serif; font-size: 17px; font-weight: 400; letter-spacing: -.374px; padding: 11px 22px; border-radius: 9999px; }
+.p-ghost { background: transparent; color: #0066cc; border: 1px solid #0066cc; }
+.p-solid { background: #0066cc; color: #fff; border: 1px solid #0066cc; }
+
+/* M : le mélange des trois */
+[data-dir="M"] .menu-item.spot { border-color: transparent; box-shadow: 0 0 0 2px var(--t-acc, #5e6ad2), 0px 8px 16px -4px #0000000a; }
+.m-bar { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 8px 8px 8px 16px; border-radius: 100px;
+  background: var(--t-ink, #171717); font-family: Geist, Inter, sans-serif; font-size: 14px; letter-spacing: -.28px; color: #fff; }
+.m-bar strong { font-weight: 500; white-space: nowrap; }
+.m-mark { width: 10px; height: 10px; border-radius: 3px; background: var(--t-acc, #5e6ad2); flex: none; }
+.m-why { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; line-height: 16px; letter-spacing: 0; color: #a1a1a1; }
+.m-undo { margin-left: auto; white-space: nowrap; color: #ebebeb; }
+.m-undo kbd { font-family: Geist, sans-serif; font-size: 11px; padding: 2px 5px; border-radius: 4px; background: #2a2a2c; border: 1px solid #3e3e44; }
+.m-keep { padding: 7px 16px; border-radius: 100px; background: var(--t-acc, #5e6ad2); color: #fff; font-weight: 500; white-space: nowrap; }
+.amber [data-dir] .x {}
+html.amber .menu-item.spot { box-shadow: 0 0 0 2px #d9480f, 0px 8px 16px -4px #0000000a !important; }
+html.amber .m-bar { background: #1c1410; font-family: "DM Sans", sans-serif; }
+html.amber .m-mark, html.amber .m-keep { background: #d9480f; }
+/* ?bar=ligne : plus de longue pilule noire, juste une ligne de texte au-dessus de la pizza déplacée, et Undo en lien */
+html.ligne .m-bar { padding: 0; border-radius: 0; background: none; color: var(--ink); font-family: inherit; font-size: 15px; letter-spacing: 0; gap: 10px; }
+html.ligne .m-why { font-family: inherit; font-size: 15px; line-height: 22px; color: var(--muted); }
+html.ligne .m-undo { color: var(--t-acc, #2440e6); font-weight: 600; }
+html.ligne .m-undo kbd, html.ligne .m-keep { display: none; }
+html.ligne .m-why strong { color: var(--ink); font-weight: 600; }
+/* ?epure=1 : pour la page d'accueil, on ne garde que ce qui raconte l'histoire des allergènes (nom, prix, allergènes) */
+html.epure #menu > p, html.epure .menu-item .item-actions, html.epure .menu-item > p:not(.demo-note), html.epure .menu-item button { display: none !important; }
+html.epure .menu-item .demo-note { font-size: 1rem; }
+html.epure main > section:not(.intro), html.epure body > footer { display: none !important; }
+html.epure #menu-heading { display: none; }

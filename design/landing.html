@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — accueil (systèmes de marque)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Inter:wght@400;500;600&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  img { display: block; width: 100%; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* V : Vercel (tokens de vercel-DESIGN.md, sans le dégradé maillé ni le badge mono au-dessus du titre) */
+  .V { background: #fafafa; color: #171717; font-family: Geist, Inter, system-ui, sans-serif; }
+  .V nav { display: flex; align-items: center; gap: 8px; height: 64px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #ebebeb; }
+  .V .logo { font-weight: 600; font-size: 20px; letter-spacing: -.6px; margin-right: 24px; }
+  .V nav a { padding: 8px 12px; font-size: 14px; letter-spacing: -.28px; color: #4d4d4d; }
+  .V .navr { margin-left: auto; display: flex; gap: 8px; }
+  .V .pill { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .V .pill.sm { height: 32px; padding: 0 12px; font-size: 14px; }
+  .V .dark { background: #171717; color: #fff; }
+  .V .light { background: #fff; color: #171717; box-shadow: 0 0 0 1px #00000014; }
+  .V .hero { padding: 128px 24px 96px; text-align: center; }
+  .V h1 { margin: 0 auto; max-width: 760px; font-size: 48px; line-height: 48px; font-weight: 600; letter-spacing: -2.4px; }
+  .V .lede { max-width: 620px; margin: 24px auto 32px; font-size: 18px; line-height: 28px; color: #4d4d4d; }
+  .V .row { display: flex; gap: 12px; justify-content: center; }
+  .V .band { background: #fff; border-top: 1px solid #ebebeb; padding: 96px 24px; }
+  .V h2 { max-width: 1200px; margin: 0 auto 40px; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -1.28px; }
+  .V .pair { max-width: 1200px; margin: 0 auto; }
+  .V figure { margin: 0; }
+  .V figure img { border-radius: 12px; box-shadow: 0 0 0 1px #00000014, 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a; }
+  .V figcaption { margin-top: 12px; font-size: 14px; color: #4d4d4d; }
+
+  /* L : Linear (tokens de linear.app-DESIGN.md) */
+  .L { background: #010102; color: #f7f8f8; font-family: Inter, -apple-system, system-ui, sans-serif; }
+  .L nav { display: flex; align-items: center; gap: 28px; height: 56px; max-width: 1280px; margin: 0 auto; padding: 0 32px; font-size: 14px; }
+  .L .logo { font-weight: 600; font-size: 18px; letter-spacing: -.4px; }
+  .L nav a { color: #8a8f98; }
+  .L .navr { margin-left: auto; display: flex; gap: 8px; }
+  .L .btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+  .L .btn.big { padding: 12px 18px; font-size: 15px; }
+  .L .pri { background: #5e6ad2; color: #fff; }
+  .L .sec { background: #0f1011; color: #f7f8f8; border: 1px solid #23252a; }
+  .L .hero { max-width: 1280px; margin: 0 auto; padding: 120px 32px 96px; }
+  .L h1 { margin: 0; max-width: 980px; font-size: 80px; line-height: 1.05; font-weight: 600; letter-spacing: -3px; }
+  .L .lede { max-width: 640px; margin: 28px 0 36px; font-size: 18px; line-height: 1.5; letter-spacing: -.1px; color: #8a8f98; }
+  .L .row { display: flex; gap: 10px; }
+  .L .shot { max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; }
+  .L .panel { background: #0f1011; border: 1px solid #23252a; border-radius: 16px; padding: 24px; }
+  .L .panel h2 { margin: 0 0 20px; font-size: 22px; font-weight: 500; letter-spacing: -.4px; }
+  .L .panel img { border-radius: 8px; }
+  .L figure { margin: 0; }
+  .L figcaption { margin-top: 10px; font-size: 13px; color: #8a8f98; }
+
+  /* P : Apple (tokens de DESIGN-apple.md) */
+  .P { background: #fff; color: #1d1d1f; font-family: -apple-system, system-ui, sans-serif; }
+  .P .gnav { display: flex; justify-content: center; gap: 36px; height: 44px; align-items: center; background: #000; color: #fff; font-size: 12px; letter-spacing: -.12px; }
+  .P .snav { display: flex; align-items: center; gap: 24px; height: 52px; padding: 0 max(24px, calc((100% - 980px) / 2)); background: rgb(245 245 247 / .8); border-bottom: 1px solid rgb(0 0 0 / .08); }
+  .P .snav b { font-size: 21px; font-weight: 600; letter-spacing: .231px; margin-right: auto; }
+  .P .snav span { font-size: 14px; letter-spacing: -.224px; }
+  .P .pill { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 9999px; font-size: 17px; letter-spacing: -.374px; }
+  .P .pill.sm { padding: 6px 14px; font-size: 14px; }
+  .P .blue { background: #0066cc; color: #fff; }
+  .P .ghost { color: #0066cc; border: 1px solid #0066cc; }
+  .P .hero { padding: 80px 24px 80px; text-align: center; }
+  .P h1 { margin: 0 auto; max-width: 860px; font-size: 56px; line-height: 1.07; font-weight: 600; letter-spacing: -.28px; }
+  .P .lede { max-width: 760px; margin: 16px auto 28px; font-size: 28px; line-height: 1.14; letter-spacing: .196px; }
+  .P .row { display: flex; gap: 14px; justify-content: center; }
+  .P .tile { background: #272729; color: #fff; padding: 80px 24px; text-align: center; }
+  .P .tile h2 { margin: 0 auto; max-width: 860px; font-size: 40px; line-height: 1.1; font-weight: 600; }
+  .P .tile p { margin: 14px auto 48px; font-size: 21px; color: #cccccc; }
+  .P .pair { max-width: 1240px; margin: 0 auto; gap: 40px; }
+  .P .pair img { border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0; }
+  .P figure { margin: 0; }
+  .P figcaption { margin-top: 16px; font-size: 14px; color: #cccccc; letter-spacing: -.224px; }
+
+  /* M : mélange. Accueil Vercel, bande produit Apple, accent lavande Linear. */
+  .M { background: #fafafa; color: #171717; font-family: Geist, Inter, system-ui, sans-serif; }
+  .M nav { display: flex; align-items: center; gap: 8px; height: 64px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #ebebeb; }
+  .M .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 20px; letter-spacing: -.6px; margin-right: 24px; }
+  .M .logo i { width: 12px; height: 12px; border-radius: 3px; background: #5e6ad2; }
+  .M nav a { padding: 8px 12px; font-size: 14px; letter-spacing: -.28px; color: #4d4d4d; }
+  .M .navr { margin-left: auto; display: flex; gap: 8px; }
+  .M .pill { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .M .pill.sm { height: 32px; padding: 0 12px; font-size: 14px; }
+  .M .dark { background: #171717; color: #fff; }
+  .M .light { background: #fff; color: #171717; box-shadow: 0 0 0 1px #00000014; }
+  .M .hero { padding: 120px 24px 104px; text-align: center; }
+  .M h1 { margin: 0 auto; max-width: 900px; font-size: 64px; line-height: 1.05; font-weight: 600; letter-spacing: -3px; }
+  .M .lede { max-width: 640px; margin: 24px auto 32px; font-size: 18px; line-height: 28px; color: #4d4d4d; }
+  .M .row { display: flex; gap: 12px; justify-content: center; }
+  .M .tile { background: #171717; color: #fff; padding: 96px 24px; text-align: center; }
+  .M .tile h2 { margin: 0 auto; max-width: 900px; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -1.28px; }
+  .M .tile p { margin: 16px auto 56px; font-size: 18px; color: #a1a1a1; }
+  .M .pair { max-width: 1240px; margin: 0 auto; gap: 40px; }
+  .M .pair img { border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0; }
+  .M figure { margin: 0; }
+  .M figcaption { margin-top: 16px; font-size: 14px; color: #a1a1a1; }
+</style>
+</head>
+<body>
+<script>
+  const s = new URLSearchParams(location.search).get("sys") || "V";
+  document.body.className = s;
+  const h1 = "Pages that rearrange themselves for whoever is reading.";
+  const lede = "Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.";
+  const fig = (img, cap) => `<figure><img src="shots/${img}.png" alt=""><figcaption>${cap}</figcaption></figure>`;
+  const before = "What every visitor sees today";
+  const after = "What a visitor who checked allergens sees";
+
+  if (s === "V") document.body.innerHTML = `
+    <nav><span class="logo">Tailor</span><a>How it works</a><a>Measurements</a><a>Spec</a>
+      <span class="navr"><span class="pill sm light">GitHub</span><span class="pill sm dark">Add it to your site</span></span></nav>
+    <section class="hero"><h1>${h1}</h1><p class="lede">${lede}</p>
+      <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div></section>
+    <section class="band"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <div class="pair">${fig("pizza-before", before)}${fig("pizza-V", after)}</div></section>`;
+
+  if (s === "L") document.body.innerHTML = `
+    <nav><span class="logo">Tailor</span><a>How it works</a><a>Measurements</a><a>Spec</a>
+      <span class="navr"><span class="btn sec">GitHub</span><span class="btn pri">Add it to your site</span></span></nav>
+    <section class="hero"><h1>${h1}</h1><p class="lede">${lede}</p>
+      <div class="row"><span class="btn big pri">Try it on Little Oven Pizza</span><span class="btn big sec">Read the spec</span></div></section>
+    <section class="shot"><div class="panel"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <div class="pair">${fig("pizza-before", before)}${fig("pizza-L", after)}</div></div></section>`;
+
+  if (s === "P") document.body.innerHTML = `
+    <div class="gnav"><span>Tailor</span><span>How it works</span><span>Measurements</span><span>Spec</span><span>GitHub</span></div>
+    <div class="snav"><b>Tailor</b><span>Overview</span><span>Add to your site</span><span class="pill sm blue">Try it</span></div>
+    <section class="hero"><h1>${h1}</h1><p class="lede">A page that reshapes itself around each visitor, in their own browser.</p>
+      <div class="row"><span class="pill blue">Try it on Little Oven Pizza</span><span class="pill ghost">Read the spec</span></div></section>
+    <section class="tile"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <p>Nothing about the visitor leaves the page, and every change can be undone.</p>
+      <div class="pair">${fig("pizza-before", before)}${fig("pizza-P", after)}</div></section>`;
+
+  if (s === "M") document.body.innerHTML = `
+    <nav><span class="logo"><i></i>Tailor</span><a>How it works</a><a>Measurements</a><a>Spec</a>
+      <span class="navr"><span class="pill sm light">GitHub</span><span class="pill sm dark">Add it to your site</span></span></nav>
+    <section class="hero"><h1>${h1}</h1><p class="lede">${lede}</p>
+      <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div></section>
+    <section class="tile"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
+      <p>Nothing about the visitor leaves the page, and every change can be undone.</p>
+      <div class="pair">${fig("pizza-before", before)}${fig("pizza-M", after)}</div></section>`;
+</script>
+</body>
+</html>

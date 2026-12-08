@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — hero A poussé</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+  :root { --ink: #1c1711; --deep: #1a2422; --cream: #f2e9df; --acc: #3f6e6c; --acc-2: #9cc9c4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; height: 900px; overflow: hidden; position: relative; background: var(--deep); color: #fff; font-family: Geist, Inter, system-ui, sans-serif; }
+  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
+  /* Photo étalonnée : le mode « lighten » remonte les noirs exactement au sarcelle du fond, plus de bord visible. */
+  .ph { position: absolute; top: 0; bottom: 0; right: 0; width: 1100px; isolation: isolate;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  .ph .img { position: absolute; inset: 0; background: url("media/candidates/px-5953630.jpg") 0 -440px / 1100px auto no-repeat; filter: saturate(.88) contrast(1.08); }
+  .ph::after { content: ""; position: absolute; inset: 0; background: var(--deep); mix-blend-mode: lighten; }
+  /* Grain de pellicule, très léger */
+  .grain { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 80px; padding: 0 48px; display: flex; align-items: center; gap: 8px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-family: "Clash Display", "DM Sans", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -.02em; margin-right: 24px; }
+  .logo i { width: 13px; height: 13px; border-radius: 3px; background: var(--acc-2); }
+  nav a { padding: 8px 12px; font-size: 14px; color: rgba(255, 255, 255, .75); }
+  .navr { margin-left: auto; display: flex; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 100px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .pill.sm { height: 34px; padding: 0 14px; font-size: 14px; }
+  .one { background: var(--cream); color: var(--ink); }
+  .two { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42); }
+  .row { display: flex; gap: 12px; }
+  h1 { margin: 0; font-family: "Clash Display", "DM Sans", sans-serif; font-weight: 600; letter-spacing: -.02em; color: var(--cream); }
+  .lead { font-size: 19px; line-height: 29px; color: rgba(242, 233, 223, .74); }
+
+  /* 1 : A étalonné, grain, bas de page éditorial */
+  .v1 .copy { position: absolute; z-index: 4; left: 72px; top: 214px; width: 580px; }
+  .v1 h1 { font-size: 54px; line-height: 1.02; }
+  .v1 .lead { margin: 26px 0 34px; width: 520px; }
+  .foot { position: absolute; z-index: 4; left: 72px; right: 72px; bottom: 36px; display: flex; gap: 40px; font-size: 13px; color: rgba(242, 233, 223, .55); }
+  .foot b { font-weight: 500; color: rgba(242, 233, 223, .85); }
+  .foot .r { margin-left: auto; }
+
+  /* 2 : le titre fait la démo, la fin de la phrase change selon le visiteur */
+  .v2 .copy { position: absolute; z-index: 4; left: 72px; top: 176px; width: 640px; }
+  .v2 h1 { font-size: 68px; line-height: .98; }
+  .v2 h1 span { color: var(--acc-2); }
+  .v2 .lead { margin: 26px 0 34px; width: 520px; }
+  .v2 .swap { position: absolute; z-index: 4; left: 72px; bottom: 48px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: rgba(242, 233, 223, .5); }
+  .v2 .swap b { font-weight: 500; color: var(--cream); }
+  .v2 .swap i { display: inline-block; width: 22px; height: 2px; margin-right: 10px; vertical-align: middle; background: rgba(242, 233, 223, .25); }
+  .v2 .swap b i { background: var(--acc-2); }
+
+  /* 3 : titre sur toute la largeur en bas, la photo respire en haut */
+  .v3 .ph { width: 1200px; }
+  .v3 .ph .img { background-size: 1200px auto; background-position: 0 -470px; }
+  .v3 .low { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(0deg, var(--deep) 30%, rgba(26, 36, 34, 0)); }
+  .v3 h1 { position: absolute; z-index: 4; left: 64px; right: 64px; bottom: 210px; font-size: 104px; line-height: .94; }
+  .v3 .bot { position: absolute; z-index: 4; left: 72px; right: 72px; bottom: 72px; display: flex; align-items: flex-end; gap: 48px; }
+  .v3 .lead { margin: 0; width: 560px; }
+  .v3 .row { margin-left: auto; }
+  /* ?f= : essais de police pour le titre et le logo, rien d'autre ne bouge */
+  .f-clash h1, .f-clash .logo { font-family: "Clash Display"; font-weight: 600; letter-spacing: -.02em; }
+  .f-clash h1 { font-size: 54px; line-height: 1.02; }
+  .f-satoshi h1, .f-satoshi .logo { font-family: Satoshi; font-weight: 900; letter-spacing: -.045em; }
+  .f-satoshi h1 { font-size: 62px; line-height: 1; }
+  .f-bricolage h1, .f-bricolage .logo { font-family: "Bricolage Grotesque"; font-weight: 700; letter-spacing: -.04em; font-variation-settings: "opsz" 96; }
+  .f-funnel h1, .f-funnel .logo { font-family: "Funnel Display"; font-weight: 700; letter-spacing: -.035em; }
+  .f-funnel h1 { font-size: 60px; line-height: 1; }
+
+  /* ?p= : améliorations posées sur la version 1, sans toucher aux couleurs ni aux positions */
+  /* finitions : menu en capsule dépolie, boutons avec du relief, filet au-dessus de la ligne du bas */
+  .p-fin nav .links { display: flex; gap: 2px; padding: 4px; border-radius: 100px; background: rgba(242, 233, 223, .06);
+    box-shadow: inset 0 0 0 1px rgba(242, 233, 223, .09); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .p-fin nav .links a { padding: 7px 14px; border-radius: 100px; }
+  .p-fin nav .links a.on { background: rgba(242, 233, 223, .1); color: var(--cream); }
+  .v1 h1 .ln { display: block; }
+  .p-fin .lead b { font-weight: 500; color: var(--cream); }
+  .p-fin .one { box-shadow: inset 0 -2px 0 rgba(28, 23, 17, .12), 0 10px 30px -8px rgba(0, 0, 0, .5); }
+  .p-fin .two { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(242, 233, 223, .05); }
+  .p-fin .foot { padding-top: 18px; border-top: 1px solid rgba(242, 233, 223, .12); }
+
+  /* barre : le hero est lui-même réarrangé par Tailor, avec la vraie barre du produit */
+  .bar { position: absolute; z-index: 4; left: 72px; bottom: 32px; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 6px 0 18px;
+    border-radius: 100px; background: rgba(12, 18, 17, .72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: inset 0 0 0 1px rgba(242, 233, 223, .1); font-size: 14px; color: var(--cream); white-space: nowrap; }
+  .bar .m { width: 10px; height: 10px; border-radius: 3px; background: var(--acc-2); }
+  .bar .why { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: 12px; color: rgba(242, 233, 223, .55); }
+  .bar kbd { font-family: Geist, sans-serif; font-size: 11px; padding: 2px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(242, 233, 223, .25); margin-right: 6px; }
+  .bar .keep { height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 100px; background: var(--acc); color: #fff; font-weight: 500; }
+
+  /* entrée animée : les lignes du titre arrivent dans le désordre et se remettent en place ; ?t=ms fige une image */
+  .p-anim h1 .ln { display: block; animation: ln 1.1s cubic-bezier(.2, .8, .2, 1) both; }
+  .p-anim h1 .l1 { --from: 110px; }
+  .p-anim h1 .l2 { --from: 0px; animation-name: fade; }
+  .p-anim h1 .l3 { --from: -110px; }
+  .p-anim .lead, .p-anim .row { animation: up .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: .75s; }
+  .p-anim .row { animation-delay: .9s; }
+  .p-anim .ph .img { animation: zoom 2.6s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 60% 40%; }
+  @keyframes ln { 0% { transform: translateY(var(--from)); opacity: 0; } 25% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes fade { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes zoom { from { transform: scale(1.07); } to { transform: none; } }
+  .frozen *, .frozen *::before, .frozen *::after { animation-play-state: paused !important; }
+
+  /* Éléments visuels : vagues blanches, blob chromé, ruban chromé (?p=waves|blob|ribbon) */
+  .deco { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .deco.waves { mix-blend-mode: overlay; -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 72%); mask-image: linear-gradient(180deg, transparent 50%, #000 72%); }
+  .deco canvas { position: absolute; inset: 0; width: 1440px; height: 900px; }
+  .deco.front { z-index: 6; filter: blur(2.5px); }
+  .deco.over { z-index: 5; }
+  .deco.shadow canvas { filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .45)) drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+
+  /* ?hdr= : la barre de navigation prend une forme libre au lieu d'un rectangle */
+  .hdr { position: absolute; z-index: 4; left: 0; top: 0; width: 1440px; height: 140px; pointer-events: none; }
+  .hdr.glass { background: rgba(12, 19, 18, .36); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+  .hdr-line { position: absolute; z-index: 4; left: 0; top: 0; pointer-events: none; }
+
+  /* Header plein avec une grande courbe sous le logo qui coule dans la photo (référence : site de l'Université de Fianarantsoa) */
+  .hdr.solid { height: 240px; }
+  .light-hdr nav a { color: #4d463e; }
+  .light-hdr nav .logo { color: var(--ink); }
+  .light-hdr nav .logo i { background: var(--acc); }
+  .light-hdr nav .two { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(28, 23, 17, .18); }
+  .light-hdr nav .one { background: var(--acc); color: #fff; }
+  .light-hdr .hdr.solid { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .22)); }
+
+  .light-left nav a { color: #4d463e; }
+  .light-left nav .logo { color: var(--ink); }
+  .light-left nav .logo i { background: var(--acc); }
+</style>
+</head>
+<body>
+<script>
+  const v = new URLSearchParams(location.search).get("v") || "1";
+  const f = new URLSearchParams(location.search).get("f");
+  const qp = new URLSearchParams(location.search);
+  const pv = (qp.get("p") || "").split(",").filter(Boolean);
+  document.body.className = "v" + v + (f ? " f-" + f : "") + pv.map((x) => " p-" + x).join("");
+  const nav = `<nav><span class="logo"><i></i>Tailor</span><a>How it works</a><a>Measurements</a><a>Privacy</a><a>Spec</a>
+    <span class="navr"><span class="pill sm two">GitHub</span><span class="pill sm one">Add it to your site</span></span></nav>`;
+  const lead = `Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.`;
+  const btns = `<div class="row"><span class="pill one">Try it on Little Oven Pizza</span><span class="pill two">Read the spec</span></div>`;
+  const photo = `<div class="ph"><div class="img"></div></div><div class="grain"></div>`;
+
+  // Champ de vagues : des lignes blanches très fines qui ondulent comme un tissu
+  function waves(mode) {
+    let d = "";
+    for (let i = 0; i < 34; i++) {
+      let path = "";
+      for (let x = -20; x <= 1460; x += 20) {
+        // « sol » : les lignes s'écartent vers le bas, comme un tissu posé à plat vu en perspective
+        const base = mode === "sol" ? 640 + 260 * Math.pow(i / 34, 1.7) : 560 + i * 10;
+        const amp = mode === "sol" ? 0.45 : 1;
+        const y = base + amp * (38 * Math.sin(x / 210 + i * 0.16) + 22 * Math.sin(x / 97 - i * 0.11) * (i / 34));
+        path += (x === -20 ? "M" : "L") + x + " " + y.toFixed(1) + " ";
+      }
+      d += `<path d="${path}" stroke="#fff" stroke-opacity="${(0.25 + 0.5 * (i / 34)).toFixed(2)}" stroke-width="1" fill="none"/>`;
+    }
+    return `<svg class="deco waves" viewBox="0 0 1440 900" width="1440" height="900">${d}</svg>`;
+  }
+
+  if (v === "1") {
+    const fin = pv.includes("fin"), bar = pv.includes("bar");
+    const nav1 = fin ? `<nav><span class="logo"><i></i>Tailor</span><span class="links"><a class="on">How it works</a><a>Measurements</a><a>Privacy</a><a>Spec</a></span>
+      <span class="navr"><span class="pill sm two">GitHub</span><span class="pill sm one">Add it to your site</span></span></nav>` : nav;
+    const lead1 = fin ? lead.replace("every change can be undone", "<b>every change can be undone</b>") : lead;
+    const btns1 = bar ? `<div class="row"><span class="pill one">Read the spec</span><span class="pill two">Try it on Little Oven Pizza</span></div>` : btns;
+    const h = `<span class="ln l1">Pages that rearrange</span><span class="ln l2">themselves for</span><span class="ln l3">whoever is reading.</span>`;
+    const bottom = bar
+      ? `<div class="bar"><span class="m"></span>Rearranged for you<span class="why">You came from the Open Agentic Web list, so the spec comes first.</span><span><kbd>⌘Z</kbd>Undo</span><span class="keep">Keep</span></div>`
+      : `<div class="foot"><span><b>Open source</b> MIT license</span><span><b>Built on</b> Open Agentic Web, MVP Profile 0.3</span><span class="r">Photo: Pexels</span></div>`;
+    document.body.innerHTML = photo + nav1 + `<div class="copy"><h1>${h}</h1><p class="lead">${lead1}</p>${btns1}</div>` + bottom;
+    if (pv.includes("waves")) document.body.insertAdjacentHTML("beforeend", waves());
+    const combos = {
+      // 1 : ligne directrice. Le ruban part sous les boutons et mène l'œil jusqu'au téléphone ; le petit blob équilibre en haut à droite.
+      combo1: { waves: "", back: [
+        { kind: "ribbon", w: 34, twist: 2.6, pts: [[-80, 700, 0], [120, 650, 1], [300, 720, 0.4], [420, 660, 1.2], [520, 760, 0.6], [560, 960, 0.2]] },
+        { kind: "blob", at: [1330, 190], r: 58, rot: [1.6, 0.2, 2.4] } ] },
+      // 2 : profondeur. Grand blob flou au premier plan coupé par le cadre, ruban au milieu, vagues au fond.
+      combo2: { waves: "", back: [
+        { kind: "ribbon", w: 30, twist: 2.2, pts: [[-80, 760, 0], [150, 690, 1], [330, 760, 0.3], [470, 700, 1], [560, 820, 0.4], [600, 960, 0.2]] } ],
+        front: [{ kind: "blob", at: [1350, 850], r: 200, z: 1, rot: [1.6, 0.2, 2.4] }] },
+      // 3 : sculpture posée. Le blob entouré de son ruban, comme une bobine de fil, posé sur le tissu de vagues.
+      combo3: { waves: "sol", back: [
+        { kind: "blob", at: [330, 720], r: 78, rot: [0.4, 0.7, 0.2] },
+        { kind: "ring", at: [330, 722], r: 132, w: 22, twist: 1, tilt: -0.28 } ] },
+    };
+    // Une seule vague fine qui traverse le titre : morceaux derrière (sous le texte) et devant (sur le texte)
+    const fil = [[-60, 150, 0], [180, 250, 0.6], [420, 330, 0.2], [700, 420, 0.8], [980, 560, 0.3], [1220, 640, 0.6], [1520, 700, 0]];
+    const behind = (pts, w, tw, more = []) => [[0, 0.17], [0.27, 0.34], [0.44, 1]].map((r) => ({ kind: "ribbon", w, twist: tw, pts, range: r })).concat(more);
+    const before = (pts, w, tw) => [[0.17, 0.27], [0.34, 0.44]].map((r) => ({ kind: "ribbon", w, twist: tw, pts, range: r }));
+    Object.assign(combos, {
+      // 4 : le fil traverse le titre, seul objet du hero
+      fil1: { waves: null, back: behind(fil, 16, 5), over: before(fil, 16, 5) },
+      // 5 : le fil traverse le titre et va s'enrouler autour du blob, posé à droite pour équilibrer le titre
+      fil2: { waves: null, back: behind(fil.slice(0, 5).concat([[1180, 650, 0.4], [1250, 700, -0.8]]), 16, 5,
+              [{ kind: "blob", at: [1250, 700], r: 92, rot: [1.6, 0.2, 2.4] }, { kind: "ring", at: [1250, 702], r: 150, w: 12, twist: 1, tilt: -0.3 }]),
+              over: before(fil.slice(0, 5).concat([[1180, 650, 0.4], [1250, 700, -0.8]]), 16, 5) },
+      // 6 : la bobine sous les boutons, une seule vague fine qui en sort et file vers la droite
+      fil3: { waves: null, back: [
+        { kind: "blob", at: [330, 720], r: 78, rot: [1.6, 0.2, 2.4] },
+        { kind: "ring", at: [330, 722], r: 132, w: 14, twist: 1, tilt: -0.28 },
+        { kind: "ribbon", w: 14, twist: 4, pts: [[330, 720, -0.5], [520, 780, 0.6], [760, 740, 0.2], [1000, 820, 0.8], [1200, 760, 0.3], [1520, 830, 0]] } ] },
+    });
+    // Mètre ruban : ?p=metre1 traverse le titre, ?p=metre2 posé sur la table devant elle
+    const metres = {
+      metre1: { pts: [[-60, 170, 0], [200, 270, 0.6], [440, 360, 0.2], [700, 440, 0.8], [900, 560, 0.3], [1060, 700, 0.9], [1160, 860, 0.2], [1200, 980, 0]],
+        back: [[0, 1]], over: null, twist: 1 },
+      metre2: { pts: [[-60, 672, 0], [150, 650, 0.3], [320, 690, 0.9], [330, 760, 1.5], [210, 772, 1.0], [170, 708, 0.6], [300, 672, 0.4], [460, 720, 0.2], [600, 830, 0.3], [660, 960, 0]],
+        back: [[0, 1]], over: null, twist: 1 },
+    };
+    const mt = pv.map((x) => metres[x]).find(Boolean);
+    if (mt) {
+      document.body.insertAdjacentHTML("beforeend", `<div class="deco shadow"><canvas id="tb" width="2880" height="1800"></canvas></div>` +
+        (mt.over ? `<div class="deco over shadow"><canvas id="to" width="2880" height="1800"></canvas></div>` : ""));
+      import("./hero-chrome.js").then((m) => {
+        m.tape(document.getElementById("tb"), mt.pts, { width: 38, twist: mt.twist, ranges: mt.back });
+        if (mt.over) m.tape(document.getElementById("to"), mt.pts, { width: 38, twist: mt.twist, ranges: mt.over });
+      });
+    }
+    const cb = pv.map((x) => combos[x]).find(Boolean);
+    if (cb) {
+      document.body.insertAdjacentHTML("beforeend", (cb.waves === null ? "" : waves(cb.waves)) + `<div class="deco"><canvas id="gb" width="2880" height="1800"></canvas></div>` +
+        (cb.front ? `<div class="deco front"><canvas id="gf" width="2880" height="1800"></canvas></div>` : "") +
+        (cb.over ? `<div class="deco over"><canvas id="go" width="2880" height="1800"></canvas></div>` : ""));
+      import("./hero-chrome.js").then((m) => {
+        m.compose(document.getElementById("gb"), cb.back);
+        if (cb.front) m.compose(document.getElementById("gf"), cb.front);
+        if (cb.over) m.compose(document.getElementById("go"), cb.over);
+      });
+    }
+    if (pv.includes("blob") || pv.includes("ribbon")) {
+      document.body.insertAdjacentHTML("beforeend", `<div class="deco"><canvas id="gl" width="2880" height="1800"></canvas></div>`);
+      import("./hero-chrome.js").then((m) => m.draw(document.getElementById("gl"), pv.includes("blob") ? "blob" : "ribbon"));
+    }
+    const hdr = qp.get("hdr");
+    if (hdr) {
+      // Bord bas lisse fait de quelques sinus : irrégulier, jamais cassé
+      const edgeY = (x, base, parts) => base + parts.reduce((a, [k, f, ph]) => a + k * Math.sin(x / f + ph), 0);
+      const band = (base, parts) => { let d = "M0 0 H1440 V" + edgeY(1440, base, parts).toFixed(1); for (let x = 1440; x >= 0; x -= 8) d += ` L${x} ${edgeY(x, base, parts).toFixed(1)}`; return d + " Z"; };
+      const line = (base, parts) => { let d = ""; for (let x = 0; x <= 1440; x += 8) d += `${x ? " L" : "M"}${x} ${edgeY(x, base, parts).toFixed(1)}`; return d; };
+      let shape = "", stroke = "";
+      if (hdr === "vague") {
+        // 1 : bande de verre dépoli sur toute la largeur, bord bas en vague douce
+        const parts = [[9, 150, 0.7], [5, 61, 2.2], [2.5, 29, 4.1]];
+        shape = band(80, parts); stroke = line(80, parts);
+      }
+      if (hdr === "onglet") {
+        // 2 : la barre descend en onglet sous le logo et les liens, puis remonte en courbe vers la droite
+        shape = "M0 0 H1440 V58 C1300 58 1200 60 1060 62 C 820 64 700 64 640 70 C 600 74 590 96 556 98 L 60 98 C 36 98 24 90 0 84 Z";
+        stroke = shape.replace(/^M0 0 H1440 V58/, "M1440 58").replace(/ Z$/, "");
+      }
+      if (hdr === "liquide") {
+        // 3 : deux formes liquides (logo et liens, boutons) reliées par un pont qui s'amincit au milieu
+        shape = "M44 14 H 540 C 566 14 578 22 600 28 C 700 34 1060 34 1160 28 C 1180 22 1192 14 1216 14 H 1396 C 1410 14 1418 26 1418 40 C 1418 54 1410 66 1396 66 H 1216 C 1192 66 1180 58 1160 52 C 1060 48 700 48 600 52 C 578 58 566 66 540 66 H 44 C 30 66 22 54 22 40 C 22 26 30 14 44 14 Z";
+      }
+      const blancs = {
+        // Vague douce sur toute la largeur, deux ondulations irrégulières
+        "blanc-vague": (() => { let d = "M0 0 H1440"; for (let x = 1440; x >= 0; x -= 8) d += ` L${x} ${(88 + 13 * Math.sin(x / 230 + 0.3) + 5 * Math.sin(x / 97 + 1.7)).toFixed(1)}`; return d + " Z"; })(),
+        // Lobe bombé sous le logo, plus fidèle à la référence
+        "blanc-lobe": "M0 0 H1440 V80 H420 C 318 80 300 170 150 176 C 90 178 40 176 0 172 Z",
+        // Onglet : la barre descend sous le logo et les liens, plus fine au-dessus des boutons
+        "blanc-onglet": "M0 0 H1440 V66 H720 C 650 66 640 102 576 102 H0 Z",
+      };
+      // Formes tirées du métier du tailleur
+      const metier = {
+        // Revers de veste : le blanc descend en diagonale sous le logo avec le cran du col, comme le revers d'un costume
+        "revers": `<path d="M0 0 H1440 V78 H640 L520 118 L486 104 L500 140 C 380 172 200 194 0 206 Z" fill="#fff"/>
+          <path d="M640 78 L520 118 L486 104 L500 140 C 380 172 200 194 0 206" fill="none" stroke="#1c1711" stroke-opacity=".12" stroke-width="1"/>
+          <path d="M500 140 C 380 172 200 194 0 206 L0 198 C 196 186 372 164 492 134 Z" fill="#000" fill-opacity=".05"/>
+          <path d="M520 118 C 470 150 360 176 200 194" fill="none" stroke="#1c1711" stroke-opacity=".06" stroke-width="1"/>`,
+        // Drapé : le tissu est épinglé à gauche et à droite et tombe un peu au milieu, avec les plis qui partent des épingles
+        "drape": `<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#eeeae6"/></linearGradient></defs>
+          <path d="M0 0 H1440 V70 C 1180 70 980 118 700 122 C 420 126 200 92 0 70 Z" fill="url(#dg)"/>
+          <g fill="none" stroke="#1c1711" stroke-linecap="round">
+            <path d="M8 66 C 160 84 300 102 460 112" stroke-opacity=".07"/><path d="M14 60 C 150 76 260 88 380 98" stroke-opacity=".05"/>
+            <path d="M1432 66 C 1240 74 1080 92 900 110" stroke-opacity=".07"/><path d="M1426 60 C 1260 66 1120 80 980 96" stroke-opacity=".05"/>
+          </g>`,
+        // Couture : un bord libre et, juste à l'intérieur, une couture au point droit qui le suit
+        "couture": `<path d="M0 0 H1440 V72 C 1160 72 900 74 700 86 C 520 98 380 150 0 150 Z" fill="#fff"/>
+          <path d="M1440 62 C 1160 62 900 64 700 76 C 520 88 380 140 0 140" fill="none" stroke="#1c1711" stroke-opacity=".22" stroke-width="1.2" stroke-dasharray="6 5" stroke-linecap="round"/>`,
+      };
+      // Formes trouvées en recherche
+      const web = {
+        // Encoche suspendue (notchbar, Framer « dynamic notch ») : le blanc pend du haut, coin inversé à sa jonction avec le bord
+        encoche: { cls: "light-left", svg: `<path d="M0 0 H648 Q618 0 618 30 V58 Q618 86 590 86 H0 Z" fill="#fff"/>` },
+        // Coins inversés (masque CSS, Temani Afif) : la photo devient une fenêtre arrondie dans la page blanche, avec deux onglets découpés pour le menu
+        decoupe: { cls: "light-hdr", svg: `<path fill="#fff" fill-rule="evenodd" d="M0 0 H1440 V900 H0 Z
+          M40 86 H576 Q604 86 604 58 V40 Q604 12 632 12 H1110 Q1138 12 1138 40 V54 Q1138 82 1166 82 H1400 Q1428 82 1428 110 V860 Q1428 888 1400 888 H40 Q12 888 12 860 V114 Q12 86 40 86 Z"/>`, h: 900 },
+        // Coupe en biais (navbar.gallery) : un seul trait droit, plus haut sous le logo, qui remonte vers les boutons
+        biais: { cls: "light-hdr", svg: `<path d="M0 0 H1440 V66 L0 122 Z" fill="#fff"/>` },
+      };
+      if (web[hdr]) {
+        const w = web[hdr];
+        document.body.classList.add(w.cls);
+        document.body.insertAdjacentHTML("beforeend", `<svg class="hdr solid" style="height:${w.h || 240}px" width="1440" height="${w.h || 240}" viewBox="0 0 1440 ${w.h || 240}">${w.svg}</svg>`);
+      } else
+      if (metier[hdr]) {
+        document.body.classList.add("light-hdr");
+        document.body.insertAdjacentHTML("beforeend", `<svg class="hdr solid" width="1440" height="240" viewBox="0 0 1440 240">${metier[hdr]}</svg>`);
+      } else
+      if (blancs[hdr]) {
+        document.body.classList.add("light-hdr");
+        document.body.insertAdjacentHTML("beforeend", `<svg class="hdr solid" width="1440" height="240" viewBox="0 0 1440 240"><path d="${blancs[hdr]}" fill="#fff"/></svg>`);
+      } else
+      if (hdr === "courbe-creme" || hdr === "courbe-blanc") {
+        // La barre est pleine ; sous le logo elle descend et repart vers la droite en une seule courbe en S
+        const fill = hdr === "courbe-creme" ? "#f2e9df" : "#ffffff";
+        document.body.classList.add("light-hdr");
+        document.body.insertAdjacentHTML("beforeend", `<svg class="hdr solid" width="1440" height="240" viewBox="0 0 1440 240">
+          <path d="M0 0 H1440 V80 H540 C 430 80 380 96 320 124 C 230 166 130 182 0 184 Z" fill="${fill}"/></svg>`);
+      } else
+      document.body.insertAdjacentHTML("beforeend",
+        `<div class="hdr glass" style="clip-path: path('${shape}')"></div>` +
+        `<svg class="hdr-line" width="1440" height="140" viewBox="0 0 1440 140"><path d="${stroke || shape}" fill="none" stroke="#f2e9df" stroke-opacity=".16" stroke-width="1"/></svg>`);
+    }
+    const t = qp.get("t");
+    if (t !== null) {
+      // Fige l'animation à t millisecondes pour fabriquer les images de la vidéo
+      document.querySelectorAll(".ln, .lead, .row, .ph .img").forEach((el) => {
+        const d = parseFloat(getComputedStyle(el).animationDelay) * 1000 || 0;
+        el.style.animationDelay = (d - Number(t)) + "ms";
+      });
+      document.body.classList.add("frozen");
+    }
+  }
+
+  if (v === "2") {
+    // En vrai, la fin du titre change toutes les quelques secondes : c'est la page qui se réarrange devant le jury.
+    document.body.innerHTML = photo + nav + `
+      <div class="copy"><h1>Pages that rearrange themselves for <span>the visitor checking allergens.</span></h1><p class="lead">${lead}</p>${btns}</div>
+      <div class="swap"><b><i></i>checking allergens</b><span><i></i>ordering for ten</span><span><i></i>looking for the hours</span></div>`;
+  }
+
+  if (v === "3") {
+    document.body.innerHTML = photo + `<div class="low"></div>` + nav + `
+      <h1>Pages that rearrange themselves<br>for whoever is reading.</h1>
+      <div class="bot"><p class="lead">${lead}</p>${btns}</div>`;
+  }
+</script>
+</body>
+</html>

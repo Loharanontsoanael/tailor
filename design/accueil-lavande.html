@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — maquette de la page d'accueil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&display=swap">
+<style>
+  /* Direction M : Vercel pour la page, Apple pour les bandes sombres, lavande Linear comme seule couleur. */
+  :root { --ink: #171717; --body: #4d4d4d; --mute: #888; --hair: #ebebeb; --soft: #fafafa; --lav: #5e6ad2; --lav-soft: #eef0fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--soft); color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; }
+  img { display: block; width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .pill { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .pill.sm { height: 32px; padding: 0 12px; font-size: 14px; }
+  .dark { background: var(--ink); color: #fff; }
+  .light { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #00000014; }
+  h2 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -1.6px; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--body); }
+  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
+  nav { display: flex; align-items: center; gap: 8px; height: 64px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--hair); }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 20px; letter-spacing: -.6px; margin-right: 24px; }
+  .logo i { width: 12px; height: 12px; border-radius: 3px; background: var(--lav); }
+  nav a { padding: 8px 12px; font-size: 14px; letter-spacing: -.28px; color: var(--body); }
+  .navr { margin-left: auto; display: flex; gap: 8px; }
+
+  .hero { padding: 120px 24px 104px; text-align: center; }
+  .hero h1 { margin: 0 auto; max-width: 900px; font-size: 64px; line-height: 1.05; font-weight: 600; letter-spacing: -3px; }
+  .hero .lead { max-width: 640px; margin: 24px auto 32px; }
+  .row { display: flex; gap: 12px; justify-content: center; }
+
+  .tile { background: var(--ink); color: #fff; padding: 96px 24px; text-align: center; }
+  .tile p.sub { margin: 16px auto 56px; font-size: 18px; color: #a1a1a1; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1240px; margin: 0 auto; }
+  .pair img { border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0; }
+  figure { margin: 0; }
+  .tile figcaption { margin-top: 16px; font-size: 14px; color: #a1a1a1; }
+
+  /* Comment ça s'ajoute : texte à gauche, code à droite */
+  .how { padding: 128px 0; background: #fff; }
+  .how .grid { display: grid; grid-template-columns: 420px 1fr; gap: 64px; align-items: start; }
+  .how .lead { margin: 20px 0 0; }
+  .how h3 { margin: 40px 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -.6px; }
+  .how p.small { margin: 0; font-size: 16px; line-height: 24px; color: var(--body); }
+  .code { border-radius: 8px; background: var(--ink); color: #ededed; padding: 24px; font-size: 13px; line-height: 20px; white-space: pre; overflow: hidden; }
+  .code + .code { margin-top: 16px; }
+  .code .file { display: block; margin-bottom: 14px; color: #888; }
+  .code .k { color: #a5adf0; }
+  .code .s { color: #9fe0c8; }
+  .code .c { color: #6f6f6f; }
+
+  /* Mesures */
+  .measure { padding: 128px 0; }
+  .measure .lead { max-width: 680px; margin: 20px 0 48px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 400; font-size: 12px; color: var(--mute); padding: 0 16px 12px 0; border-bottom: 1px solid var(--hair); }
+  td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hair); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.pend { color: var(--mute); }
+  .note { margin-top: 20px; font-size: 14px; color: var(--mute); }
+
+  /* Ce qui reste dans le navigateur */
+  .privacy { background: var(--ink); color: #fff; padding: 128px 0; }
+  .privacy .lead { color: #a1a1a1; max-width: 640px; margin: 20px 0 56px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .cols h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -.6px; }
+  .cols ul { list-style: none; margin: 0; padding: 0; }
+  .cols li { padding: 16px 0; border-bottom: 1px solid #2e2e2e; font-size: 16px; color: #d4d4d4; }
+  .cols h3 span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 10px; }
+
+  /* Ascend */
+  .ascend { padding: 128px 0; background: #fff; }
+  .ascend .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .ascend p { font-size: 18px; line-height: 28px; color: var(--body); margin: 20px 0 0; }
+  .ascend .ref { margin-top: 24px; font-size: 14px; color: var(--mute); }
+  .ascend .ref a { color: var(--lav); }
+
+  /* Fin de page */
+  .end { padding: 120px 24px; text-align: center; }
+  .end h2 { font-size: 48px; letter-spacing: -2.4px; }
+  .end .lead { margin: 16px auto 32px; max-width: 560px; }
+  footer { border-top: 1px solid var(--hair); background: #fff; }
+  footer .wrap { display: flex; gap: 32px; align-items: center; height: 88px; font-size: 14px; color: var(--body); }
+  footer .r { margin-left: auto; }
+
+  /* Variantes du hero (?h=A|B|C) */
+  .hA .hero h1 { font-size: 80px; letter-spacing: -3.6px; max-width: 1000px; }
+  .hB .hero .tailored { margin: 28px auto 0; max-width: 900px; font-size: 13px; line-height: 20px; color: var(--mute); }
+  .hB .hero .tailored b { font-family: Geist, sans-serif; font-weight: 500; color: var(--ink); }
+  .hB .hero .tailored kbd { font-family: Geist, sans-serif; font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--hair); background: #fff; color: var(--ink); }
+  .hB .hero .tailored u { color: var(--lav); text-underline-offset: 3px; }
+  .hC .hero { text-align: left; max-width: 1200px; margin: 0 auto; padding: 128px 24px 112px; }
+  .hC .hero h1 { margin: 0; font-size: 80px; letter-spacing: -3.6px; max-width: 1050px; }
+  .hC .hero h1 em { font-style: normal; color: var(--lav); }
+  .hC .hero .lead { margin: 28px 0 36px; }
+  .hC .row { justify-content: flex-start; }
+
+  /* ?c=amber : palette de Possessed (ink #1c1410, ambre #d9480f, DM Sans) pour comparer */
+  .amber { --ink: #1c1410; --body: #6b5d55; --hair: #e8e3df; --soft: #f6f5f4; --lav: #d9480f; font-family: "DM Sans", sans-serif; }
+  .amber .hero h1 { font-weight: 800; }
+  .amber .dark { background: #d9480f; }
+</style>
+</head>
+<body>
+<nav><span class="logo"><i></i>Tailor</span><a>How it works</a><a>Measurements</a><a>Privacy</a><a>Spec</a>
+  <span class="navr"><span class="pill sm light">GitHub</span><span class="pill sm dark">Add it to your site</span></span></nav>
+
+<section class="hero" id="hero">
+  <h1>Pages that rearrange themselves for whoever is reading.</h1>
+  <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.</p>
+  <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div>
+</section>
+
+<section class="tile" id="demo">
+  <h2>One menu, rearranged for the visitor who reads allergens.</h2>
+  <p class="sub">Nothing about the visitor leaves the page, and every change can be undone.</p>
+  <div class="pair">
+    <figure><img src="shots/pizza-before.png" alt=""><figcaption>What every visitor sees today</figcaption></figure>
+    <figure><img src="shots/pizza-M.png" alt=""><figcaption>What a visitor who checked allergens sees</figcaption></figure>
+  </div>
+</section>
+
+<section class="how" id="how"><div class="wrap grid">
+  <div>
+    <h2>Two lines on your page, and you decide what may move.</h2>
+    <p class="lead">Tailor never writes HTML. Its agents pick from the changes you list, the way a designer would set the rules before anyone tests the page.</p>
+    <h3>Your list, your limits</h3>
+    <p class="small">Each change names the section, what it may do and the signal that triggers it. Anything outside the list is refused by the runtime.</p>
+    <h3>An agent network like any other</h3>
+    <p class="small">Tailor is published as an Open Agentic Web network. Your site loads it from Tailor's origin after the visitor agrees, and it runs on the visitor's key.</p>
+  </div>
+  <div>
+<div class="code mono"><span class="file">index.html</span><span class="c">&lt;!-- after your own scripts --&gt;</span>
+&lt;<span class="k">script</span> <span class="k">type</span>=<span class="s">"module"</span> <span class="k">src</span>=<span class="s">"https://tailor.example/kit.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
+&lt;<span class="k">link</span> <span class="k">rel</span>=<span class="s">"tailor-changes"</span> <span class="k">href</span>=<span class="s">"/tailor.json"</span>&gt;</div>
+<div class="code mono"><span class="file">tailor.json</span>{
+  <span class="k">"changes"</span>: [
+    { <span class="k">"id"</span>: <span class="s">"allergen-first"</span>,
+      <span class="k">"section"</span>: <span class="s">"#menu-items"</span>,
+      <span class="k">"may"</span>: [<span class="s">"reorder"</span>, <span class="s">"fold"</span>, <span class="s">"surface-note"</span>],
+      <span class="k">"when"</span>: <span class="s">"visitor checks allergens or searches a diet"</span>,
+      <span class="k">"never"</span>: [<span class="s">"hide-price"</span>, <span class="s">"remove-item"</span>] },
+    { <span class="k">"id"</span>: <span class="s">"group-order"</span>,
+      <span class="k">"section"</span>: <span class="s">"#cart"</span>,
+      <span class="k">"may"</span>: [<span class="s">"expand-quantities"</span>],
+      <span class="k">"when"</span>: <span class="s">"visitor adds more than five pizzas"</span> }
+  ],
+  <span class="k">"undo"</span>: <span class="s">"always"</span>
+}</div>
+  </div>
+</div></section>
+
+<section class="measure" id="measure"><div class="wrap">
+  <h2>Measured on five tasks, with and without Tailor.</h2>
+  <p class="lead">Each task is run by people and by scripted visitors on Little Oven Pizza. We publish every run, including the ones where Tailor made things worse.</p>
+  <table>
+    <tr><th>Task</th><th class="num">Clicks without</th><th class="num">Clicks with</th><th class="num">Time without</th><th class="num">Time with</th></tr>
+    <tr><td>Find a pizza with no gluten and no milk</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Order ten pizzas for a 6 pm delivery</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Check the opening hours on a Monday</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Find somewhere to stay nearby</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+    <tr><td>Change an order to pickup</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td><td class="num pend">pending</td></tr>
+  </table>
+  <p class="note">Runs, scripts and raw logs will be on GitHub. Figures appear here once measured.</p>
+</div></section>
+
+<section class="privacy" id="privacy"><div class="wrap">
+  <h2>What Tailor watches stays in the visitor's browser.</h2>
+  <p class="lead">The agents read signals from the page, not from a tracker. When the tab closes, they are gone.</p>
+  <div class="cols">
+    <div><h3>Stays in the browser</h3>
+      <ul><li>Which sections were opened and for how long</li><li>What the visitor searched for on the page</li><li>Every change made, and the reason for it</li><li>The visitor's key for the model</li></ul></div>
+    <div><h3>Sent to the model the visitor picked</h3>
+      <ul><li>A short summary of the signals, with no identity</li><li>The list of changes the site allows</li><li>Nothing goes to Tailor or to the site owner</li><li>No cookie, no account, no analytics</li></ul></div>
+  </div>
+</div></section>
+
+<section class="ascend" id="ascend"><div class="wrap grid">
+  <h2>Built on what Ascend proved in 2016.</h2>
+  <div>
+    <p>Sentient Ascend showed that software could search for a better web page than a designer would draw, as long as a designer sets the space it searches in. It needed thousands of tracked visitors and a central server to learn.</p>
+    <p>Tailor keeps the designer's space and drops the tracking. It adapts to one visitor at a time, in their browser, and says why each time.</p>
+    <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a>Read the paper</a></p>
+  </div>
+</div></section>
+
+<section class="end" id="end">
+  <h2>Add Tailor to your site.</h2>
+  <p class="lead">Open source under the MIT license. Built for the Open Agentic Web, MVP Profile 0.3.</p>
+  <div class="row"><span class="pill dark">Add it to your site</span><span class="pill light">See the code on GitHub</span></div>
+</section>
+<footer><div class="wrap"><span class="logo"><i></i>Tailor</span><span>Open Agentic Web Challenge 2027</span><span class="r">MIT license</span><span>GitHub</span></div></footer>
+
+<script>
+  // ?only=demo montre une seule section, pour les captures séparées.
+  const only = new URLSearchParams(location.search).get("only");
+  if (only) document.querySelectorAll("section").forEach((s) => { if (s.id !== only) s.remove(); });
+  if (only && only !== "hero") document.querySelector("nav").remove();
+  if (only && only !== "end") document.querySelector("footer").remove();
+
+  const h = new URLSearchParams(location.search).get("h");
+  if (h) document.body.classList.add("h" + h);
+  const hero = document.querySelector(".hero");
+  if (hero && h === "B") {
+    // Le hero s'adapte lui-même au visiteur : la page fait la démo de Tailor.
+    hero.querySelector(".row").innerHTML = '<span class="pill dark">Read the spec</span><span class="pill light">Try it on Little Oven Pizza</span>';
+    hero.insertAdjacentHTML("beforeend", '<p class="tailored mono"><b>This page was rearranged for you.</b> You came from the Open Agentic Web list, so the spec is first. <kbd>⌘Z</kbd> <u>Undo</u></p>');
+  }
+  if (hero && h === "C") {
+    hero.querySelector("h1").innerHTML = 'Pages that rearrange themselves for <em>the visitor checking allergens.</em>';
+  }
+  if (hero && h === "C2") {
+    document.body.classList.add("hC");
+    hero.querySelector("h1").innerHTML = 'Pages that rearrange themselves for <em>the visitor ordering for ten.</em>';
+  }
+  if (new URLSearchParams(location.search).get("c") === "amber") document.body.classList.add("amber");
+</script>
+</body>
+</html>

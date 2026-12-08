@@ -1,0 +1,14 @@
+.DS_Store
+# captures de travail, régénérables avec Chrome sans écran
+design/demo/*.png
+design/planche-*.png
+design/hero/
+design/a-choisir/
+design/accueil/
+design/accueil-klein/
+design/accueil-sarcelle/
+design/couleurs/
+design/palettes/
+design/polices-texte/
+# captures de sites tiers pour l'inspiration
+design/inspi-*/

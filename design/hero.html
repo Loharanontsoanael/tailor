@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — maquette d'accueil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
+<style>
+  :root { --ink: #0f1b2d; --ink-soft: #4a5361; --rule: #e4e6ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "DM Sans", sans-serif; color: var(--ink); background: #fff; }
+  header { display: flex; align-items: center; gap: 34px; max-width: 1200px; height: 76px; margin: 0 auto; padding: 0 24px; }
+  .logo { font-weight: 800; font-size: 1.45rem; letter-spacing: -.04em; color: var(--ink); }
+  nav { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+  .pill { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 16px; }
+  .pill.sm { height: 42px; padding: 0 20px; font-size: 15px; }
+  .pill.solid { color: #fff; background: var(--brand); }
+  .pill.line { color: var(--ink); border: 1.5px solid #dde1e6; background: #fff; }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.03; }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+  .actions { display: flex; gap: 12px; }
+  .small { font-size: 14px; color: #626b79; }
+  .frame { border-radius: 14px; overflow: hidden; border: 1.5px solid var(--rule); box-shadow: 0 1px 2px rgb(15 27 45/.05), 0 30px 60px -30px rgb(15 27 45/.35); background: #fff; }
+  .frame .bar { display: flex; align-items: center; height: 38px; padding: 0 14px; background: #f4f5f7; border-bottom: 1.5px solid var(--rule); font-size: 13px; color: #626b79; }
+  .frame .bar span { margin: 0 auto; padding: 3px 60px; border-radius: 8px; background: #fff; }
+  .frame img { display: block; width: 100%; }
+
+  /* A : blanc centré, bleu craie */
+  body.A { --brand: #2453c8; }
+  .A .hero { text-align: center; max-width: 980px; margin: 60px auto 0; }
+  .A h1 { font-size: 76px; }
+  .A .lede { max-width: 700px; margin: 22px auto 30px; }
+  .A .actions { justify-content: center; }
+  .A .small { margin-top: 16px; }
+  .A .frame { width: 1100px; margin: 54px auto 0; }
+
+  /* B : texte à gauche, page à droite, sarcelle */
+  body.B { --brand: #0e6b62; }
+  .B .hero { display: grid; grid-template-columns: 500px 1fr; gap: 56px; align-items: center; max-width: 1200px; margin: 56px auto 0; padding: 0 24px; }
+  .B h1 { font-size: 64px; }
+  .B .lede { margin: 22px 0 30px; }
+  .B .small { margin-top: 16px; }
+  .B .pair { position: relative; height: 640px; }
+  .B .pair > div { position: absolute; }
+  .B .pair .before { top: 0; left: 0; width: 520px; filter: saturate(.6); opacity: .8; }
+  .B .pair .after { top: 190px; left: 120px; width: 560px; }
+
+  /* C : bande ultraviolette pleine largeur, courbe en bas */
+  body.C { --brand: #5f37dd; }
+  .C .band { background: #5f37dd; color: #fff; padding-bottom: 300px; border-radius: 0 0 50% 50% / 0 0 140px 140px; }
+  .C header .logo { color: #fff; }
+  .C nav { color: #d6cbff; }
+  .C .pill.sm { background: #fff; color: #4c2bb5; }
+  .C .hero { text-align: center; max-width: 980px; margin: 0 auto; padding-top: 56px; }
+  .C h1 { font-size: 76px; color: #fff; }
+  .C .lede { max-width: 700px; margin: 22px auto 30px; color: #ebe5ff; }
+  .C .actions { justify-content: center; }
+  .C .pill.solid { background: #fff; color: #4c2bb5; }
+  .C .pill.line { background: transparent; color: #fff; border-color: #8f71f5; }
+  .C .small { margin-top: 16px; color: #d6cbff; }
+  .C .frame { width: 1100px; margin: -270px auto 0; position: relative; }
+</style>
+</head>
+<body>
+<script>
+  const d = new URLSearchParams(location.search).get("dir") || "A";
+  document.body.className = d;
+  const shot = (name) => `<div class="frame"><div class="bar"><span>littleoven.example</span></div><img src="shots/${name}.png" alt=""></div>`;
+  const head = `<header><span class="logo">Tailor</span><nav><span>How it works</span><span>Measurements</span><span>Spec</span><span>GitHub</span></nav><span class="pill sm solid">Add it to your site</span></header>`;
+  const copy = `<h1>The page rearranges itself for whoever is reading it.</h1>
+    <p class="lede">Tailor gives a website's agents one job: watch what the visitor struggles with and reshape the page around it. It runs in their browser, on their own key, and every change can be undone.</p>
+    <div class="actions"><span class="pill solid">Try it on Little Oven Pizza</span><span class="pill line">Read how it works</span></div>
+    <p class="small">Built on the Open Agentic Web spec, MVP Profile 0.3. Nothing about the visitor leaves the page.</p>`;
+  if (d === "A") document.body.innerHTML = head + `<section class="hero">${copy}</section>` + shot("pizza-A");
+  if (d === "B") document.body.innerHTML = head + `<section class="hero"><div>${copy}</div><div class="pair"><div class="before">${shot("pizza-before")}</div><div class="after">${shot("pizza-B")}</div></div></section>`;
+  if (d === "C") document.body.innerHTML = `<div class="band">${head}<section class="hero">${copy}</section></div>` + shot("pizza-C");
+</script>
+</body>
+</html>

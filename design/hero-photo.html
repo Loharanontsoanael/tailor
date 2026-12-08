@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — hero photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&family=Geist:wght@400;500;600&display=swap">
+<style>
+  /* Structure du hero validé de Possessed : texte à gauche sur blanc, vraie photo pleine hauteur à droite. */
+  :root { --ink: #171717; --body: #4d4d4d; --mute: #888; --lav: #5e6ad2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; height: 900px; overflow: hidden; position: relative; background: #fff; color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; }
+  .photo { position: absolute; top: 0; right: 0; bottom: 0; width: 760px; background-size: cover; background-repeat: no-repeat; }
+  nav { position: absolute; z-index: 2; left: 72px; top: 0; display: flex; align-items: center; gap: 28px; height: 76px; font-size: 15px; color: var(--body); }
+  .logo { display: flex; align-items: center; gap: 9px; font-family: "DM Sans"; font-weight: 800; font-size: 22px; letter-spacing: -.04em; color: var(--ink); margin-right: 28px; }
+  .logo i { width: 13px; height: 13px; border-radius: 3px; background: var(--lav); }
+  .copy { position: absolute; left: 72px; top: 236px; width: 540px; }
+  h1 { margin: 0; font-family: "DM Sans"; font-weight: 800; font-size: 58px; line-height: 1.03; letter-spacing: -.045em; }
+  .lead { margin: 24px 0 32px; font-size: 19px; line-height: 29px; color: var(--body); }
+  .row { display: flex; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .dark { background: var(--ink); color: #fff; }
+  .light { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #00000017; }
+  .acc .dark { background: var(--lav); }
+  .note { margin-top: 18px; font-size: 14px; color: var(--mute); }
+</style>
+</head>
+<body>
+<script>
+  // ?p=identifiant Pexels, ?x=position horizontale de la photo
+  const q = new URLSearchParams(location.search);
+  const p = q.get("p") || "1819712", x = q.get("x") || "70%";
+  // ?acc=hex&ink=hex&body=hex : palette tirée de la photo
+  for (const [k, v] of [["acc", "--lav"], ["ink", "--ink"], ["body", "--body"], ["mute", "--mute"]]) if (q.get(k)) document.documentElement.style.setProperty(v, "#" + q.get(k));
+  if (q.get("btn") === "acc") document.body.classList.add("acc");
+  document.body.innerHTML = `
+    <div class="photo" style="background-image:url('media/candidates/px-${p}.jpg');background-position:${x} center"></div>
+    <nav><span class="logo"><i></i>Tailor</span><span>How it works</span><span>Measurements</span><span>Privacy</span><span>GitHub</span></nav>
+    <div class="copy"><h1>Pages that rearrange themselves for whoever is reading.</h1>
+      <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.</p>
+      <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div>
+      <p class="note">Open source, built on the Open Agentic Web spec.</p></div>`;
+</script>
+</body>
+</html>

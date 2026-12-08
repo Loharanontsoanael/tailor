@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — heros créatifs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&family=Geist:wght@400;500;600&display=swap">
+<style>
+  /* Palette tirée de la photo du café (Pexels 5953630) */
+  :root { --ink: #1c1711; --body: #4d463e; --mute: #8a8178; --acc: #3f6e6c; --deep: #142423; --cream: #f2e9df; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; height: 900px; overflow: hidden; position: relative; background: #fff; color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; }
+  nav { position: absolute; z-index: 5; left: 72px; right: 72px; top: 0; display: flex; align-items: center; gap: 28px; height: 80px; font-size: 15px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-family: "DM Sans"; font-weight: 800; font-size: 22px; letter-spacing: -.04em; margin-right: 28px; }
+  .logo i { width: 13px; height: 13px; border-radius: 3px; background: var(--acc); }
+  nav .gh { margin-left: auto; }
+  h1 { margin: 0; font-family: "DM Sans"; font-weight: 800; letter-spacing: -.045em; }
+  .lead { font-size: 19px; line-height: 29px; }
+  .row { display: flex; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 100px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .photo { position: absolute; background: url("media/candidates/px-5953630.jpg") no-repeat; }
+
+  /* A : plein cadre, texte posé sur le côté sombre de la photo */
+  .A { color: #fff; background: #1a2422; }
+  .A .photo { top: 0; bottom: 0; right: 0; width: 1100px; background-size: 1100px auto; background-position: 0 -440px; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  .A .shade { display: none; }
+  .A nav { color: rgba(255, 255, 255, .8); }
+  .A .logo { color: #fff; }
+  .A .copy { position: absolute; z-index: 4; left: 72px; top: 230px; width: 560px; }
+  .A h1 { font-size: 64px; line-height: 1.0; }
+  .A .lead { margin: 24px 0 32px; color: rgba(255, 255, 255, .78); }
+  .A .one { background: var(--cream); color: var(--ink); }
+  .A .two { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
+
+  /* B : mise en page de magazine, le titre traverse la photo */
+  .B .photo { top: 0; left: 640px; width: 540px; height: 900px; background-size: cover; background-position: 62% center; }
+  .B nav { color: var(--body); }
+  .B h1 { position: absolute; z-index: 4; left: 72px; top: 150px; width: 1296px; font-size: 112px; line-height: .98; }
+  .B h1.over { color: #fff; clip-path: inset(0 188px 0 568px); }
+  .B .copy { position: absolute; z-index: 4; left: 72px; top: 560px; width: 500px; }
+  .B .lead { margin: 0 0 32px; color: var(--body); }
+  .B .one { background: var(--acc); color: #fff; }
+  .B .two { box-shadow: inset 0 0 0 1px #00000020; }
+  .B .credit { position: absolute; z-index: 4; left: 1220px; bottom: 72px; width: 40px; font-size: 13px; line-height: 18px; color: var(--mute); writing-mode: vertical-rl; transform: rotate(180deg); }
+
+  /* C : bichromie sarcelle et crème sur toute la largeur */
+  .C { background: var(--deep); color: var(--cream); }
+  .C .duo { position: absolute; inset: 0; background: var(--cream); overflow: hidden; isolation: isolate; }
+  .C .duo .photo { top: 0; bottom: 0; right: 0; width: 1100px; background-size: 1100px auto; background-position: 0 -440px; filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: multiply; }
+  .C .duo::after { content: ""; position: absolute; inset: 0; background: var(--deep); mix-blend-mode: lighten; }
+  .C .shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 0%, var(--deep) 30%, rgba(20, 36, 35, 0) 58%); }
+  .C nav { color: rgba(242, 233, 223, .75); }
+  .C .logo { color: var(--cream); }
+  .C .logo i { background: var(--cream); }
+  .C .copy { position: absolute; z-index: 4; left: 72px; top: 250px; width: 600px; }
+  .C h1 { font-size: 72px; line-height: .98; }
+  .C .lead { margin: 26px 0 34px; width: 520px; color: rgba(242, 233, 223, .75); }
+  .C .one { background: var(--cream); color: var(--deep); }
+  .C .two { color: var(--cream); box-shadow: inset 0 0 0 1px rgba(242, 233, 223, .4); }
+</style>
+</head>
+<body>
+<script>
+  const v = new URLSearchParams(location.search).get("v") || "A";
+  document.body.className = v;
+  const nav = `<nav><span class="logo"><i></i>Tailor</span><span>How it works</span><span>Measurements</span><span>Privacy</span><span class="gh">GitHub</span></nav>`;
+  const lead = `Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.`;
+  const btns = `<div class="row"><span class="pill one">Try it on Little Oven Pizza</span><span class="pill two">Read the spec</span></div>`;
+  const title = "Pages that rearrange themselves for whoever is reading.";
+
+  if (v === "A" || v === "C") {
+    const bg = v === "A" ? `<div class="photo"></div>` : `<div class="duo"><div class="photo"></div></div>`;
+    document.body.innerHTML = bg + `<div class="shade"></div>` + nav +
+      `<div class="copy"><h1>${title}</h1><p class="lead">${lead}</p>${btns}</div>`;
+  }
+
+  if (v === "B") {
+    // Le titre est écrit deux fois : en encre sur le blanc, en blanc par-dessus la photo.
+    const h = "Pages that rearrange<br>for whoever<br>is reading.";
+    document.body.innerHTML = `<div class="photo"></div>` + nav +
+      `<h1>${h}</h1><h1 class="over" aria-hidden="true">${h}</h1>
+       <div class="copy"><p class="lead">${lead}</p>${btns}</div>
+       <div class="credit">Open source, on the Open Agentic Web spec</div>`;
+  }
+</script>
+</body>
+</html>

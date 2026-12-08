@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailor — heros visuels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,800&family=Geist:wght@400;500;600&family=Geist+Mono&display=swap">
+<style>
+  :root { --ink: #171717; --body: #4d4d4d; --mute: #888; --hair: #ebebeb; --lav: #5e6ad2; --lav-2: #828fff; --lav-soft: #e9ebfa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; height: 900px; overflow: hidden; position: relative; background: #fff; color: var(--ink); font-family: Geist, Inter, system-ui, sans-serif; }
+  .mono { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+  nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 28px; height: 76px; padding: 0 72px; font-size: 15px; color: var(--body); }
+  .logo { display: flex; align-items: center; gap: 9px; font-family: "DM Sans"; font-weight: 800; font-size: 22px; letter-spacing: -.04em; color: var(--ink); margin-right: 32px; }
+  .logo i { width: 13px; height: 13px; border-radius: 3px; background: var(--lav); }
+  .copy { position: absolute; z-index: 5; left: 72px; top: 220px; width: 540px; }
+  h1 { margin: 0; font-family: "DM Sans"; font-weight: 800; font-size: 60px; line-height: 1.02; letter-spacing: -.045em; }
+  .lead { margin: 24px 0 32px; font-size: 19px; line-height: 29px; color: var(--body); }
+  .row { display: flex; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 100px; font-size: 16px; font-weight: 500; }
+  .dark { background: var(--ink); color: #fff; }
+  .light { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #00000017; }
+  .note { margin-top: 18px; font-size: 14px; color: var(--mute); }
+
+  /* V1 : la page découpée en bandes et recousue. Bandes en bichromie lavande, la bande déplacée en couleur. */
+  .cut { position: absolute; right: 0; top: 0; width: 760px; height: 900px; overflow: hidden; background: #fff; }
+  .band { position: absolute; left: 0; width: 1000px; overflow: hidden; }
+  .band .img { position: absolute; left: -150px; width: 1300px; height: 812px; background: url("shots/pizza-M.png") 0 0 / 1300px 812px no-repeat; }
+  .band.tone .img { filter: grayscale(1) contrast(1.05) brightness(1.04); }
+  .band.tone::after { content: ""; position: absolute; inset: 0; background: var(--lav); mix-blend-mode: color; opacity: .9; }
+  .band.tone::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(94, 106, 210, .08); }
+  .seam { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--lav); z-index: 3; }
+  .band.moved { z-index: 4; box-shadow: 0 0 0 3px var(--lav), rgba(0, 0, 0, 0.22) 3px 5px 30px 0; }
+  .tag { position: absolute; z-index: 6; font-size: 13px; line-height: 18px; color: #fff; background: var(--ink); padding: 7px 12px; border-radius: 100px; white-space: nowrap; }
+  .tag b { font-family: Geist; font-weight: 500; color: var(--lav-2); }
+
+  /* V2 : la page dessinée comme un patron de couture */
+  .pattern { position: absolute; right: 0; top: 0; width: 800px; height: 900px; background:
+      linear-gradient(#eef0fb 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, #eef0fb 1px, transparent 1px) 0 0 / 24px 24px, #fbfbff; }
+  .pattern svg { position: absolute; inset: 0; }
+
+  /* V3 : nuit, la page telle que l'agent la lit */
+  body.V3 { background: #010102; color: #f7f8f8; }
+  .V3 nav { color: #8a8f98; }
+  .V3 .logo { color: #f7f8f8; }
+  .V3 .lead { color: #8a8f98; }
+  .V3 .dark { background: var(--lav); }
+  .V3 .light { background: #0f1011; color: #f7f8f8; box-shadow: 0 0 0 1px #23252a; }
+  .V3 .note { color: #62666d; }
+  .xray { position: absolute; right: -40px; top: 40px; width: 860px; height: 860px; }
+  .xray .img { position: absolute; inset: 0; background: url("shots/pizza-M.png") -170px 0 / 1376px 860px no-repeat; filter: grayscale(1) invert(1) contrast(1.6) brightness(.55); opacity: .75; }
+  .xray::after { content: ""; position: absolute; inset: 0; background: var(--lav); mix-blend-mode: multiply; opacity: .55; }
+  .xray .hit { position: absolute; z-index: 3; border-radius: 14px; box-shadow: 0 0 0 2px var(--lav-2); background: rgba(130, 143, 255, .10); }
+  .xray .lbl { position: absolute; z-index: 4; padding: 14px 0 0 18px; border-left: 0; font-size: 12px; line-height: 17px; color: #d0d6e0; }
+  .xray .lbl em { font-style: normal; color: var(--lav-2); }
+  .xray .fade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, #010102 0%, rgba(1,1,2,0) 22%), linear-gradient(270deg, #010102 30%, rgba(1,1,2,0) 44%), linear-gradient(0deg, #010102 0%, rgba(1,1,2,0) 18%); }
+</style>
+</head>
+<body>
+<script>
+  const v = new URLSearchParams(location.search).get("v") || "V1";
+  document.body.className = v;
+  const nav = `<nav><span class="logo"><i></i>Tailor</span><span>How it works</span><span>Measurements</span><span>Privacy</span><span>GitHub</span></nav>`;
+  const copy = (h) => `<div class="copy"><h1>${h}</h1>
+    <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.</p>
+    <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div>
+    <p class="note">Open source, built on the Open Agentic Web spec.</p></div>`;
+
+  if (v === "V1") {
+    // Les bandes : [haut, hauteur, décalage x, y dans l'image, couleur ?]
+    const bands = [
+      [0, 236, 0, 0, false],
+      [236, 290, -36, 236, true],
+      [526, 286, 30, 526, false],
+    ];    let html = "";
+    for (const [top, h, dx, sy, moved] of bands) {
+      html += `<div class="band ${moved ? "moved" : "tone"}" style="top:${top}px;height:${h}px;left:${dx}px">
+        <div class="img" style="top:${-sy}px"></div></div>`;
+      if (top) html += `<div class="seam" style="top:${top}px"></div>`;
+    }
+    document.body.innerHTML = nav + copy("Pages that rearrange themselves for whoever is reading.") +
+      `<div class="cut">${html}</div>
+       <div class="tag mono" style="left:742px;top:214px"><b>Moved up</b> You opened the allergens on three pizzas</div>`;
+  }
+
+  if (v === "V2") {
+    const L = "#5e6ad2", M = "#9aa2e6";
+    document.body.innerHTML = nav + copy("Every page is cut to fit the person reading it.") + `
+      <div class="pattern"><svg width="800" height="900" viewBox="0 0 800 900" font-family="Geist Mono, Menlo, monospace" font-size="12">
+        <g fill="none" stroke="${L}" stroke-width="1.5">
+          <rect x="90" y="110" width="400" height="230" rx="6"/>
+          <rect x="78" y="98" width="424" height="254" rx="10" stroke="${M}" stroke-dasharray="6 6"/>
+          <rect x="90" y="400" width="400" height="130" rx="6"/>
+          <rect x="78" y="388" width="424" height="154" rx="10" stroke="${M}" stroke-dasharray="6 6"/>
+          <rect x="90" y="590" width="400" height="200" rx="6"/>
+          <rect x="78" y="578" width="424" height="224" rx="10" stroke="${M}" stroke-dasharray="6 6"/>
+          <rect x="560" y="110" width="170" height="420" rx="6"/>
+          <rect x="548" y="98" width="194" height="444" rx="10" stroke="${M}" stroke-dasharray="6 6"/>
+          <path d="M440 200 V320 M432 200 h16 M432 320 h16" stroke="${M}"/>
+          <path d="M90 360 h-14 M490 360 h14 M90 370 h-8 M490 370 h8" />
+          <path d="M70 225 h8 M502 225 h8 M70 465 h8 M502 465 h8 M70 690 h8 M502 690 h8" stroke-width="2"/>
+        </g>
+        <rect x="90" y="110" width="400" height="230" rx="6" fill="#5e6ad2" fill-opacity=".07"/>
+        <g fill="#171717">
+          <text x="108" y="138" font-weight="600">A  MENU, GLUTEN-FREE FIRST</text>
+          <text x="108" y="158" fill="#4d4d4d">may: reorder, fold, surface-note</text>
+          <text x="108" y="176" fill="#4d4d4d">never: hide-price, remove-item</text>
+          <text x="300" y="315" fill="${L}">grain line: visitor intent</text>
+          <text x="108" y="428" font-weight="600">B  WHEAT PIZZAS, FOLDED</text>
+          <text x="108" y="448" fill="#4d4d4d">may: fold   cut 3</text>
+          <text x="108" y="618" font-weight="600">C  FIND US</text>
+          <text x="108" y="638" fill="#4d4d4d">may: move-up when "hours" searched</text>
+          <text x="576" y="138" font-weight="600">D  ORDER</text>
+          <text x="576" y="158" fill="#4d4d4d">may: expand-</text>
+          <text x="576" y="174" fill="#4d4d4d">quantities</text>
+          <text x="576" y="506" fill="#4d4d4d">cut 1</text>
+          <text x="90" y="840" fill="#888">PATTERN  little_oven_pizza / tailor.json   seam allowance = undo</text>
+        </g>
+      </svg></div>`;
+  }
+
+  if (v === "V3") {
+    document.body.innerHTML = nav + copy("Your page, as the agent reads it, for the person reading it.") + `
+      <div class="xray"><div class="img"></div><div class="fade"></div>
+        <div class="hit" style="left:5px;top:327px;width:577px;height:223px"></div>
+        <div class="lbl mono" style="left:600px;top:340px">allergens opened: 3<br>searched: “gluten”<br><br><em>#menu-items</em><br>reorder: Garden Veggie first<br>fold: 3 items with wheat<br><br>⌘Z undo</div>
+      </div>`;
+  }
+</script>
+</body>
+</html>
