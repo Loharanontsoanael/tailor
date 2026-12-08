@@ -869,6 +869,47 @@
     .chQ .ms9 .q blockquote { font-size: 30px !important; }
     .chQ .ms9 .qend { margin-top: 8px; }
   }
+
+  /* pvA : la lampe ; les signaux sont à peine visibles, une lumière Klein les révèle */
+  .pvA .privacy .lead { color: #b9c2bf; }
+  .pvA .privacy .lamp { position: relative; height: 420px; margin-top: 48px; cursor: crosshair; --x: 40%; --y: 45%; }
+  .pvA .privacy .lamp .dim, .pvA .privacy .lamp .lit { position: absolute; inset: 0; }
+  .pvA .privacy .lamp span { position: absolute; white-space: nowrap; font: 600 24px/1.2 "Clash Display", sans-serif; letter-spacing: -.01em; }
+  .pvA .privacy .lamp .dim span { color: rgba(255,255,255,.07); }
+  .pvA .privacy .lamp .lit { -webkit-mask-image: radial-gradient(circle 190px at var(--x) var(--y), #000 35%, transparent 100%); mask-image: radial-gradient(circle 190px at var(--x) var(--y), #000 35%, transparent 100%); }
+  .pvA .privacy .lamp .lit span { color: #fff; text-shadow: 0 0 18px rgba(36,64,230,.9); }
+  .pvA .privacy .lamp::before { content: ""; position: absolute; left: var(--x); top: var(--y); width: 380px; height: 380px; margin: -190px 0 0 -190px; border-radius: 50%; background: radial-gradient(circle, rgba(36,64,230,.28), rgba(36,64,230,0) 70%); pointer-events: none; }
+  .pvA .privacy .out { max-width: 620px; margin: 40px 0 0 auto; font: 17px/27px Satoshi, sans-serif; color: #b9c2bf; }
+  /* pvC : les listes en grandes phrases décalées */
+  .pvC .privacy .ph { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: 72px; }
+  .pvC .privacy .ph h3 { margin: 0 0 16px; font: 500 15px/20px Satoshi, sans-serif; color: #8fa09b; }
+  .pvC .privacy .ph p { margin: 0; font-family: "Clash Display", sans-serif; font-weight: 500; letter-spacing: -.01em; color: #fff; }
+  .pvC .privacy .p1 { grid-column: 1 / span 8; } .pvC .privacy .p1 p { font-size: 36px; line-height: 1.22; }
+  .pvC .privacy .p2 { grid-column: 6 / span 6; margin-top: 88px; } .pvC .privacy .p2 p { font-size: 28px; line-height: 1.25; color: #d4dad8; }
+  .pvC .privacy .p3 { grid-column: 2 / span 6; margin-top: 88px; } .pvC .privacy .p3 p { font: 18px/28px Satoshi, sans-serif; color: #b9c2bf; }
+  @media (max-width: 760px) {
+    .pvA .privacy .lamp { height: auto; margin-top: 32px; }
+    .pvA .privacy .lamp .dim { position: relative; inset: auto; }
+    .pvA .privacy .lamp span { position: static !important; display: block; margin: 0 0 18px; font-size: 19px; white-space: normal; }
+    .pvA .privacy .lamp span:nth-child(3n+2) { margin-left: 18%; } .pvA .privacy .lamp span:nth-child(3n) { margin-left: 8%; }
+    .pvC .privacy .ph { display: block; margin-top: 40px; } .pvC .privacy .ph > div { margin: 0 0 40px; }
+    .pvC .privacy .p1 p { font-size: 26px; } .pvC .privacy .p2 p { font-size: 22px; } .pvC .privacy .p2 { margin-left: 12%; }
+  }
+
+  /* pwin : la fenêtre sombre de Privacy, en continuité avec celle du hero */
+  .pwin .privacy { position: relative; margin-top: -144px; padding: 64px 0 140px; }
+  .pwin .privacy .pcut { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .pwin .privacy .wrap { position: relative; z-index: 1; }
+  .pwin .privacy h2 { max-width: 560px; }
+  .pwin .privacy .lead { max-width: 520px; }
+  .pwin .measure { position: relative; z-index: 2; padding-bottom: 0 !important; }
+  .pwin.chQ .ms9 .band { padding-bottom: 0 !important; }
+  .pwin.chQ .ms9 .quotes { padding-bottom: 196px; }
+  .pwin.chQ .ms9 .qend { grid-column: 8 / span 5; align-self: auto; margin: 0 0 -196px; padding-top: 236px; }
+  @media (max-width: 760px) {
+    .pwin .privacy { margin: 0; padding: 72px 0; }
+    .pwin.chQ .ms9 .quotes { padding-bottom: 32px; } .pwin.chQ .ms9 .qend { margin: 8px 0 0; padding-top: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1953,6 +1994,62 @@
         pn.replaceWith(grid); grid.before(hd);
       }
     });
+  })();
+</script>
+<script>
+  // pv : essais pour Privacy. A : la lampe qui révèle les signaux gardés dans le navigateur ; C : les listes deviennent de grandes phrases décalées
+  (() => {
+    const pv = new URLSearchParams(location.search).get("pv") ?? "A"; if (!pv || pv === "0") return;
+    const sec = document.querySelector("#privacy .wrap"); if (!sec) return;
+    document.body.classList.add("pv" + pv);
+    const head = `<h2>What Tailor watches stays in the visitor's browser.</h2>`;
+    if (pv === "A") {
+      const sig = [["opened the allergens on Margherita", 8, 6], ["searched the page for “gluten”", 52, 2], ["read the menu for 41 seconds", 30, 24], ["opened the allergens on Pepperoni", 60, 30],
+        ["skipped the drinks", 6, 44], ["moved Garden Veggie up, because of “gluten”", 38, 50], ["opened the allergens on Garden Veggie", 56, 64], ["undid nothing", 14, 72], ["their own key for the model", 46, 82]];
+      const words = sig.map(([t, x, y]) => `<span style="left:${x}%;top:${y}%">${t}</span>`).join("");
+      sec.innerHTML = head + `<p class="lead">The agents read signals from the page, not from a tracker. Only the visitor's browser can see them, and when the tab closes, they are gone.</p>
+        <div class="lamp"><div class="dim">${words}</div><div class="lit">${words}</div></div>
+        <p class="out">The model the visitor picked gets a short summary with no identity, and the list of changes the site allows. Nothing goes to Tailor or to the site owner. No cookie, no account, no analytics.</p>`;
+      const lamp = sec.querySelector(".lamp"), set = (x, y) => { lamp.style.setProperty("--x", x + "px"); lamp.style.setProperty("--y", y + "px"); };
+      const frozen = new URLSearchParams(location.search).get("t");
+      addEventListener("load", () => {
+        const r = lamp.getBoundingClientRect();
+        if (frozen) { set(r.width * .42, r.height * .45); return; }
+        // un passage au chargement pour se montrer, puis la lampe suit la souris
+        let t0 = 0; const sweep = (t) => { const k = Math.min(1, (t - t0) / 2600); set(r.width * (.08 + .8 * k), r.height * (.5 + .25 * Math.sin(k * Math.PI * 2))); if (k < 1) requestAnimationFrame(sweep); };
+        set(r.width * .08, r.height * .5);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) set(r.width * .45, r.height * .45);
+        else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); t0 = performance.now(); requestAnimationFrame(sweep); } }, { threshold: .5 }).observe(lamp);
+        lamp.addEventListener("pointermove", (e) => { const b = lamp.getBoundingClientRect(); set(e.clientX - b.left, e.clientY - b.top); });
+      });
+    }
+    if (pv === "C") {
+      sec.innerHTML = head + `<div class="ph">
+        <div class="p1"><h3>Stays in the browser</h3><p>Which sections were opened, and for how long. What the visitor searched for on the page. Every change made, and the reason for it. The visitor's key for the model.</p></div>
+        <div class="p2"><h3>Goes to the model the visitor picked</h3><p>A short summary of the signals, with no identity, and the list of changes the site allows.</p></div>
+        <div class="p3"><p>Nothing goes to Tailor or to the site owner. No cookie, no account, no analytics. When the tab closes, it is gone.</p></div></div>`;
+    }
+  })();
+</script>
+<script>
+  // Privacy : le bloc sombre est une fenêtre arrondie comme le hero ; sa marche en haut à droite accueille la dernière phrase de Measured
+  (() => {
+    if ((new URLSearchParams(location.search).get("pv") ?? "A") === "0") return;
+    const sec = document.querySelector(".privacy"); if (!sec) return;
+    document.body.classList.add("pwin");
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("class", "pcut"); path.setAttribute("fill", "#fff"); path.setAttribute("fill-rule", "evenodd"); svg.append(path); sec.prepend(svg);
+    const draw = () => {
+      const W = sec.offsetWidth, H = sec.offsetHeight, m = innerWidth > 760 ? 12 : 8, r = innerWidth > 760 ? 28 : 20;
+      const step = innerWidth > 760 ? 132 : 0, sx = Math.round(W * .5);   // la marche : à droite de la moitié, la fenêtre commence plus bas
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+      let d = `M0 0 H${W} V${H} H0 Z M${m + r} ${m} `;
+      d += step ? `H${sx - r} Q${sx} ${m} ${sx} ${m + r} V${m + step - r} Q${sx} ${m + step} ${sx + r} ${m + step} H${W - m - r} Q${W - m} ${m + step} ${W - m} ${m + step + r} `
+                : `H${W - m - r} Q${W - m} ${m} ${W - m} ${m + r} `;
+      d += `V${H - m - r} Q${W - m} ${H - m} ${W - m - r} ${H - m} H${m + r} Q${m} ${H - m} ${m} ${H - m - r} V${m + r} Q${m} ${m} ${m + r} ${m} Z`;
+      path.setAttribute("d", d);
+    };
+    draw(); addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 1500);
   })();
 </script>
 </body>
