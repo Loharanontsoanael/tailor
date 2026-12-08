@@ -818,6 +818,57 @@
     footer .wrap { flex-wrap: wrap; height: auto; padding: 24px 20px; gap: 12px 24px; }
     footer .r { margin-left: 0; }
   }
+
+  /* chN : pas de carte ; tâches en grands mots, graphique posé sur la page */
+  .chN .ms9 .panel { border: 0 !important; background: none; border-radius: 0; box-shadow: none; margin-top: 72px; }
+  .chN .ms9 .tasks { flex-wrap: wrap; gap: 6px 30px; padding: 0 !important; border: 0 !important; }
+  .chN .ms9 .tk { padding: 0 !important; }
+  .chN .ms9 .tk h4 { font: 600 27px/1.2 "Clash Display", sans-serif !important; letter-spacing: -.02em; color: #c4c6cc !important; transition: color .2s; }
+  .chN .ms9 .tk:hover h4 { color: var(--body) !important; }
+  .chN .ms9 .tk.on h4 { color: var(--ink) !important; }
+  .chN .ms9 .tk.on::after { display: none; }
+  .chN .ms9 .nsub { display: flex; align-items: center; gap: 24px; margin-top: 18px; }
+  .chN .ms9 .nsub p { margin: 0; font: 18px/28px Satoshi, sans-serif; color: var(--body); }
+  .chN .ms9 .stamp { margin-left: auto; transform: rotate(-6deg); border: 2px solid var(--lav); border-radius: 4px; padding: 7px 12px 6px; font: 700 13px/1 "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--lav); }
+  .chN .ms9 .top { padding: 48px 0 0; } .chN .ms9 .top p { display: none; }
+  .chN .ms9 .plot { margin: 20px 0 0 44px; } .chN .ms9 .xl { margin: 10px 0 0 44px; }
+  .chN .ms9 .ft { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--hair); font-family: "Geist Mono", monospace; font-size: 13px; }
+  @media (max-width: 760px) {
+    .chN .ms9 .tk h4 { font-size: 20px !important; }
+    .chN .ms9 .nsub { flex-direction: column; align-items: flex-start; gap: 14px; } .chN .ms9 .stamp { margin-left: 0; }
+    .chN .ms9 .nsub p { font-size: 16px; line-height: 25px; }
+  }
+
+  /* chM : les cinq petits graphiques sans carte, posés sur la page */
+  .chM .ms9 .mult { gap: 40px; margin-top: 32px; }
+  .chM .ms9 .mc { border: 0; border-radius: 0; padding: 0; background: none; }
+  .chM .ms9 .mhd { margin-top: 72px; }
+  /* chS : graphique sans carte, tâche choisie dans le titre */
+  .chS .ms9 .panel { border: 0 !important; background: none; border-radius: 0; box-shadow: none; margin-top: 64px; }
+  .chS .ms9 .top { padding: 0; } .chS .ms9 .top h3 { font: 600 26px/1.3 "Clash Display", sans-serif; letter-spacing: -.01em; }
+  .chS .ms9 .top h3 select { font: inherit; letter-spacing: inherit; color: var(--lav); background: none; border: 0; border-bottom: 2px solid var(--lav); padding: 0 2px 2px; cursor: pointer; }
+  .chS .ms9 .top p { display: block !important; margin-top: 8px; font-size: 15px; }
+  .chS .ms9 .plot { margin: 28px 0 0 44px; } .chS .ms9 .xl { margin: 10px 0 0 44px; }
+  .chS .ms9 .ft { margin-top: 32px; }
+
+  /* chQ : les tâches en citations du visiteur, composition libre */
+  .chQ .ms9 .quotes { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: 96px; }
+  .chQ .ms9 .q { margin: 0; }
+  .chQ .ms9 .q blockquote { margin: 0; font-family: "Clash Display", sans-serif; font-weight: 600; letter-spacing: -.02em; line-height: 1.08; color: var(--ink); }
+  .chQ .ms9 .q figcaption { margin-top: 14px; max-width: 340px; font: 16px/24px Satoshi, sans-serif; color: var(--body); }
+  .chQ .ms9 .q1 { grid-column: 1 / span 6; grid-row: 1; } .chQ .ms9 .q1 blockquote { font-size: 52px; }
+  .chQ .ms9 .q2 { grid-column: 8 / span 5; grid-row: 1; margin-top: 150px; } .chQ .ms9 .q2 blockquote { font-size: 34px; }
+  .chQ .ms9 .q3 { grid-column: 3 / span 5; grid-row: 2; margin-top: 72px; } .chQ .ms9 .q3 blockquote { font-size: 40px; }
+  .chQ .ms9 .q4 { grid-column: 9 / span 4; grid-row: 2; margin-top: 210px; } .chQ .ms9 .q4 blockquote { font-size: 30px; }
+  .chQ .ms9 .q5 { grid-column: 1 / span 5; grid-row: 3; margin-top: 40px; } .chQ .ms9 .q5 blockquote { font-size: 36px; }
+  .chQ .ms9 .qend { grid-column: 7 / span 5; grid-row: 3; align-self: end; margin: 0; font: 17px/27px Satoshi, sans-serif; color: var(--body); }
+  .chQ .ms9 .qend a { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--lav); cursor: pointer; }
+  @media (max-width: 760px) {
+    .chQ .ms9 .quotes { display: block; margin-top: 56px; }
+    .chQ .ms9 .q { margin: 0 0 48px; } .chQ .ms9 .q:nth-child(even) { margin-left: 14%; }
+    .chQ .ms9 .q blockquote { font-size: 30px !important; }
+    .chQ .ms9 .qend { margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1124,16 +1175,17 @@
 
   // « Measured » : essais
   document.body.classList.add("lg" + (new URLSearchParams(location.search).get("lg") || "A"));
-  if (new URLSearchParams(location.search).get("bb")) {
+  // par défaut : Measured sans cadre, l'atelier du mètre ruban en 3D, les tâches en citations (bb=0, burst=0, chrome=0, ch=0 pour revenir en arrière)
+  if ((new URLSearchParams(location.search).get("bb") ?? "1") !== "0") {
     document.body.classList.add("bb", "tr", "tr1");
-    if (new URLSearchParams(location.search).get("chrome") === "2") document.body.classList.add("tin");
+    if ((new URLSearchParams(location.search).get("chrome") ?? "2") === "2") document.body.classList.add("tin");
     addEventListener("load", () => {
       const l = document.querySelector(".hw13 .lead2"), h = document.querySelector(".hw13 h2"); if (l && h) { l.classList.add("sub"); h.after(l); }
       const t = document.querySelector(".ms9 .tasks"), hd = document.querySelector(".ms9 .hd"), pn = document.querySelector(".ms9 .panel");
       if (t && document.body.classList.contains("tin") && pn) pn.prepend(t); else if (t && hd) hd.after(t);
     });
   }
-  const burstq = new URLSearchParams(location.search).get("burst");
+  const burstq = new URLSearchParams(location.search).get("burst") ?? "9";
   // 4 : des fils de tailleur qui se réordonnent, le bleu passe de la 3e place à la 1re ; 5 : le chas de l'aiguille, beaucoup de visiteurs, une page, une version chacun
   // 6 : un ruban de fils de soie qui fait un demi-tour, l'ordre s'inverse et les fils bleus passent du bas au haut ; 7 : une nuée de visiteurs qui se range en lignes de page
   // 8 : le ruban (la page) se retourne puis s'effiloche, un fil par visiteur, chacun avec son point d'arrivée
@@ -1224,7 +1276,7 @@
     const ctx = (c) => { c.width = W * d; c.height = H * d; const x = c.getContext("2d"); x.scale(d, d); return x; };
     const gB = ctx(cv), gF = ctx(cvF);
     const sm = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const cy = H * .55, R = 110, HW = 24, N = 2400, chrome2 = new URLSearchParams(location.search).get("chrome") === "2";
+    const cy = H * .55, R = 110, HW = 24, N = 2400, chrome2 = (new URLSearchParams(location.search).get("chrome") ?? "2") === "2";
     const P = (s) => {
       const b = sm(.42, .62, s), x = -40 + s * (W + 80) + R * Math.sin(2 * Math.PI * b) * 1.15, y = cy + 70 * Math.sin(s * Math.PI * 1.3 + .3) - R * (1 - Math.cos(2 * Math.PI * b));
       return [x, y];
@@ -1267,7 +1319,7 @@
         g.fillStyle = ink; g.font = "500 10px 'JetBrains Mono', ui-monospace, monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 0, 0); g.restore();
       }
     }
-    const chq = new URLSearchParams(location.search).get("chrome");
+    const chq = new URLSearchParams(location.search).get("chrome") ?? "2";
     if (chq === "1") chrome(gl, W, H, d, [[lx, ly, R * .6, 1], [W * .15, H * .24, 34, 0], [W * .82, H * .84, 20, 0], [W * .91, H * .2, 10, 0]]);
     // ombres douces vert-noir sous le ruban, les objets et le fil : tout est posé sur la page
     const shadows = () => {
@@ -1328,8 +1380,8 @@
       // fil : part du chas, vert-noir
       const ex = lx + Math.cos(ang) * len * .47, ey = ly - Math.sin(ang) * len * .47;
       const g2 = cvT.getContext("2d"); cvT.width = W * d; cvT.height = H * d; g2.scale(d, d);
-      g2.strokeStyle = "#1a2422"; g2.lineWidth = 1.4; g2.lineCap = "round"; g2.beginPath(); g2.moveTo(ex, ey);
-      g2.bezierCurveTo(ex + 60, ey - 60, ex + 150, ey - 40, ex + 170, ey + 40); g2.bezierCurveTo(ex + 195, ey + 140, ex + 120, ey + 250, ex + 260, ey + 300); g2.bezierCurveTo(ex + 340, ey + 330, W - 120, H - 30, W + 10, H - 60); g2.stroke();
+      if (!document.body.classList.contains("chQ")) { g2.strokeStyle = "#1a2422"; g2.lineWidth = 1.4; g2.lineCap = "round"; g2.beginPath(); g2.moveTo(ex, ey);
+      g2.bezierCurveTo(ex + 60, ey - 60, ex + 150, ey - 40, ex + 170, ey + 40); g2.bezierCurveTo(ex + 195, ey + 140, ex + 120, ey + 250, ex + 260, ey + 300); g2.bezierCurveTo(ex + 340, ey + 330, W - 120, H - 30, W + 10, H - 60); g2.stroke(); }
       // boutons de couture à quatre trous, inclinés
       const button = (L, x, y, rad, rx, rz) => {
         const g = new T.Group();
@@ -1827,14 +1879,34 @@
 <script>
   // ch : autres designs du bloc graphique de Measured. A : tâches en liste à gauche, axe du temps en mètre ruban ; B : carte vert-noir éclairée en LED ; C : cinq petits graphiques, un par tâche, comme les cinq cartes de How it works
   (() => {
-    const ch = new URLSearchParams(location.search).get("ch"); if (!ch) return;
-    document.body.classList.add("ch" + ch);
+    const ch = new URLSearchParams(location.search).get("ch") ?? "Q"; if (!ch || ch === "0") return;
+    document.body.classList.add("ch" + ch); if (ch === "M") document.body.classList.add("chC");
     addEventListener("load", () => {
       const pn = document.querySelector(".ms9 .panel"), ts = document.querySelector(".ms9 .tasks"); if (!pn || !ts) return;
       if (ch === "A") {
         const side = document.createElement("div"); side.className = "side"; side.append(ts);
         const main = document.createElement("div"); main.className = "main"; while (pn.firstChild) main.append(pn.firstChild);
         pn.append(side, main);
+      }
+      if (ch === "Q") {
+        // plus de graphique : les cinq tâches dites par le visiteur, en citations posées librement
+        pn.style.display = "none"; const ft = document.querySelector(".ms9 .ft"); if (ft) ft.style.display = "none";
+        const q = [["I can't eat gluten or milk.", "Tailor moves the pizzas without those allergens to the top."],
+          ["Ten pizzas for 6 pm, please.", "Tailor brings delivery times and large orders forward."],
+          ["Are you open on Monday?", "Tailor surfaces Monday's hours near the top."],
+          ["Anywhere to stay nearby?", "Tailor surfaces the address and places nearby."],
+          ["Can I pick it up instead?", "Tailor brings the pickup option forward."]];
+        const box = document.createElement("div"); box.className = "quotes";
+        box.innerHTML = q.map(([a, b], i) => `<figure class="q q${i + 1}"><blockquote>“${a}”</blockquote><figcaption>${b}</figcaption></figure>`).join("")
+          + `<p class="qend">No results yet. The first runs are being measured, and each one will be published here and on GitHub, with its raw logs. <a>See the test plan</a></p>`;
+        pn.before(box);
+      }
+      if (ch === "N") {
+        // sans carte : les tâches en grands mots, la phrase de la tâche et le tampon, puis le graphique posé sur la page
+        const tks = [...ts.querySelectorAll(".tk")], may = tks.map((t) => t.querySelector("p").textContent);
+        const sub = document.createElement("div"); sub.className = "nsub"; sub.innerHTML = `<p></p><span class="stamp">Sample data</span>`; ts.after(sub);
+        const set = (i) => { sub.querySelector("p").textContent = may[i] + "."; };
+        tks.forEach((t, i) => t.addEventListener("click", () => set(i))); set(0);
       }
       if (ch === "P") {
         // pile de cinq rapports imprimés : la feuille de devant montre la tâche, les autres dépassent derrière et se ramènent d'un clic
@@ -1858,7 +1930,14 @@
         };
         show();
       }
-      if (ch === "C") {
+      if (ch === "S") {
+        // un seul graphique ; la tâche se choisit dans une liste déroulante, dans la phrase du titre
+        const tks = [...ts.querySelectorAll(".tk")]; ts.style.display = "none";
+        const h3 = pn.querySelector(".top h3");
+        h3.innerHTML = `Visitors who finished <select>${tks.map((t, i) => `<option value="${i}">${t.querySelector("h4").textContent.toLowerCase()}</option>`).join("")}</select>`;
+        h3.querySelector("select").onchange = (e) => tks[+e.target.value].click();
+      }
+      if (ch === "C" || ch === "M") {
         const tks = [...ts.querySelectorAll(".tk")];
         let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
         const W = 240, H = 110, curve = (mid, k) => { let d = ""; for (let x = 0; x <= W; x += 4) { const t = x / W, y = H - H / (1 + Math.exp(-k * (t - mid))); d += (x ? " L" : "M") + x + " " + y.toFixed(1); } return d; };
