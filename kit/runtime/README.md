@@ -31,6 +31,10 @@ this site's model, within this site's step limit.
 
 Edited files. Each one has a line near its top saying that it was changed:
 
+- Tailor: `runner.js` and `llm.js` pass the network's `llm_config.max_tokens` to the router
+  as `max_tokens`. Without it, OpenRouter reserves the model's whole output window against
+  the key's credit and refuses small keys with HTTP 402.
+
 - `runner.js` offers each local-only action listed in the manifest's `actions.agentTools`
   as a `website_<name>` tool and runs it through the site's action registry. Actions with
   the `irreversible` effect ask the visitor first. A partner network never gets this

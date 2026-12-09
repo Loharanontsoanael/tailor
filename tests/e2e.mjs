@@ -76,6 +76,7 @@ try {
     const log = await (await fetch(`http://127.0.0.1:${MODEL}/v1/log`)).json();
     assert.ok(log.length >= 4, `expected several model calls, got ${log.length}`);
     assert.ok(log.every((l) => l.auth), "every call carries the key");
+    assert.ok(log.every((l) => l.maxTokens === 2000), "every call caps the answer length");
     const first = log[0].lastUser;
     assert.match(first, /Signals from one visitor on Little Oven Pizza/);
     assert.match(first, /gluten-free/);

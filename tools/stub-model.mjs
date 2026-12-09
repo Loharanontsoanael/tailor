@@ -46,9 +46,9 @@ createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c));
   req.on("end", () => {
-    const { messages = [], tools = [] } = JSON.parse(body || "{}");
+    const { messages = [], tools = [], max_tokens } = JSON.parse(body || "{}");
     const d = decide(messages, tools);
-    log.push({ auth: !!req.headers.authorization, tools: tools.map((t) => t.function.name), lastUser: messages.filter((m) => m.role === "user").at(-1)?.content?.slice(0, 400), decision: d });
+    log.push({ auth: !!req.headers.authorization, maxTokens: max_tokens, tools: tools.map((t) => t.function.name), lastUser: messages.filter((m) => m.role === "user").at(-1)?.content?.slice(0, 400), decision: d });
     res.writeHead(200, { ...cors, "Content-Type": "text/event-stream" });
     const send = (o) => res.write(`data: ${JSON.stringify({ model: "tailor-stub", ...o })}\n\n`);
     if (d.call) {
