@@ -30,6 +30,6 @@ export function registerActions(actions) {
         reason: { type: "string", minLength: 1, maxLength: 120, description: "Why, written to the visitor and based only on their signals, starting with “because you” or “because it is”. Examples: because you selected “gluten-free” and read the allergens. because it is Monday and you started an order." },
       },
     },
-    execute: ({ change, choice, reason }) => changes.apply(change, choice, reason),
+    execute: ({ change, choice, reason }) => state.open ? changes.apply(change, choice, reason) : { ok: false, reason: "This run has ended. Change nothing more." },
   });
 }

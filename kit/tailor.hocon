@@ -10,7 +10,8 @@
     "llm_config": {
         "model_name": "openai/gpt-4.1-mini",
         # Each answer is a few lines or one tool call. A cap also keeps small keys working.
-        "max_tokens": 2000,
+        # The site's relay caps answers at 1000 tokens: stay under it.
+        "max_tokens": 1000,
         # The page has to react within seconds: a short think is enough to pick from a few changes.
         "reasoning_effort": "low"
     },

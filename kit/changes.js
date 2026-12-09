@@ -28,6 +28,7 @@ export class ChangeSet {
     }
     this.applied = []; // {n, id, choice, reason, label, undo, anchor}
     this.refused = [];
+    this.undone = new Set(); // "change/choice" the visitor took back: never offered again on this page view
     this.seq = 0;
     this.listeners = new Set();
   }
@@ -75,7 +76,7 @@ export class ChangeSet {
       change: def.id,
       what: def.description || def.kind,
       // Only what could still change: not what the visitor already picked, not the value already set.
-      choices: this.choices(def).filter((c) => this.possible(def, c)).map(({ id, label }) => ({ choice: id, label })),
+      choices: this.choices(def).filter((c) => this.possibleNow(def, c)).map(({ id, label }) => ({ choice: id, label })),
       applied: this.applied.filter((a) => a.id === def.id).map((a) => a.choice),
     }));
   }
@@ -86,12 +87,14 @@ export class ChangeSet {
     return !this.applied.some((a) => a.id === def.id && a.choice === c.id);
   }
 
+  possibleNow(def, c) { return !this.undone.has(`${def.id}/${c.id}`) && this.possible(def, c); }
+
   // The page's text near each choice, so the model can match a need to a pizza or a section.
   // Short on purpose: it goes to the model.
   details() {
     const out = {};
     for (const def of this.defs.values()) {
-      for (const c of this.choices(def).filter((x) => this.possible(def, x))) {
+      for (const c of this.choices(def).filter((x) => this.possibleNow(def, x))) {
         let text = c.el.textContent.replace(/\s+/g, " ").trim().slice(0, def.kind === "move_section" ? 200 : 140);
         // A label says whether its field is still empty, never what was typed in it.
         const field = c.el.tagName === "LABEL" && c.el.htmlFor && this.doc.getElementById(c.el.htmlFor);
@@ -117,6 +120,16 @@ export class ChangeSet {
     const why = String(reason || "").replace(/\s+/g, " ").trim();
     if (!why || why.length > MAX_REASON) return { ok: false, reason: `Give a reason of 1 to ${MAX_REASON} characters, written to the visitor.` };
     if (this.applied.some((a) => a.id === id && a.choice === choice)) return { ok: false, reason: "This change is already on the page." };
+    if (this.undone.has(`${id}/${choice}`)) return { ok: false, reason: "The visitor undid this change. Do not make it again." };
+    if (!/^because\b/i.test(why)) return { ok: false, reason: "Start the reason with “because”, written to the visitor." };
+    // Moving a node takes focus away from whatever inside it the visitor was using: give it back.
+    const active = this.doc.activeElement;
+    const res = this.change(def, c, id, choice, why);
+    if (active && active !== this.doc.body && active.isConnected && this.doc.activeElement !== active) active.focus({ preventScroll: true });
+    return res;
+  }
+
+  change(def, c, id, choice, why) {
 
     let undo, anchor = c.el;
     if (def.kind === "move_to_top") {
@@ -158,7 +171,10 @@ export class ChangeSet {
     const i = this.applied.findIndex((a) => a.n === n);
     if (i < 0) return false;
     const [entry] = this.applied.splice(i, 1);
+    const active = this.doc.activeElement;
     entry.undo();
+    if (active && active !== this.doc.body && active.isConnected && this.doc.activeElement !== active) active.focus({ preventScroll: true });
+    this.undone.add(`${entry.id}/${entry.choice}`);
     this.emit();
     return true;
   }

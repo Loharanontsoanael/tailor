@@ -16,6 +16,7 @@ const RUN = {
   idleMs: 1500,        // run only once they pause
   minWeight: 3,        // new signals needed since the last run
   gapMs: 15000,        // between two runs
+  timeoutMs: 45000,    // a run that takes longer is dropped, and changes nothing after that
   maxRuns: 3,          // per page view
 };
 const DEFAULT_ROUTER = "https://openrouter.ai/api/v1";
@@ -31,6 +32,7 @@ class Kit {
     this.timer = null;
     this.sent = [];        // what left the tab, shown in the panel
     this.error = "";
+    this.RUN = RUN;        // the tests shorten the waits
   }
 
   async start() {
@@ -43,6 +45,7 @@ class Kit {
     state.changes = new ChangeSet(config);
     this.changes = state.changes; // read by the tests and the panel
     state.signals = new SignalLog(config.signals || {}).start();
+    this.sigs = state.signals;
     state.changes.onChange(() => { this.drawNotes(); this.drawPanel(); });
     state.signals.onSignal(() => this.schedule());
     // A site may pay for its visitors' runs through its own relay (manifest llm_router.publisher_funded).
@@ -100,7 +103,10 @@ class Kit {
     this.drawPanel();
     try {
       this.engine.resetHistory();   // each run stands alone: no chat history to pay for
-      const result = await this.engine.runTurn(request);
+      state.open = true;
+      let timer;
+      const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error("The model took too long to answer. Nothing more will change on this run.")), RUN.timeoutMs); });
+      const result = await Promise.race([this.engine.runTurn(request), late]).finally(() => { clearTimeout(timer); state.open = false; });
       this.sent[0].answer = String(result?.text || "").trim().slice(0, 200);
       this.sent[0].ms = Math.round(performance.now() - this.sent[0].t0);
       // One line per model call, for timing: which agent, how long, which tools it called.
@@ -108,7 +114,8 @@ class Kit {
         .map((s) => ({ ms: Math.round(s.durationMs || 0), tools: s.toolCalls || [] }));
       this.error = "";
     } catch (err) {
-      this.error = String(err.message || err).slice(0, 240);
+      // "LLM HTTP 429: Today's free allowance…" reads better without the code.
+      this.error = String(err.message || err).replace(/^LLM HTTP \d+:\s*/, "").slice(0, 240);
     } finally {
       this.running = false;
       this.drawPanel();
@@ -167,9 +174,9 @@ class Kit {
           <p class="tp-muted">Your key stays in this browser and is sent only to the provider above.</p>
         </form>`;
     body.innerHTML = `
-      <p class="tp-lead">Tailor rearranges this page for you, from what you do on it. It runs in your browser. ${site
-        ? `This site pays for the AI model: a short summary with no identity goes through the site's relay to ${esc(s.model)}. Nothing else leaves the page.`
-        : `It runs on your own AI key. Only a short summary with no identity goes to the model you pick, and nothing goes to Tailor or to this site.`}</p>
+      <p class="tp-lead">Tailor rearranges this page for you, from what you do on it. ${site
+        ? `It runs in your browser, and this site pays for the AI model: a short summary with no identity goes through the site's relay to ${esc(s.model)}. Nothing else leaves the page.`
+        : `It runs in your browser, on your own AI key. Only a short summary with no identity goes to the model you pick, and nothing goes to Tailor or to this site.`}</p>
       ${on ? `
         <p class="tp-h">Changes on this page</p>
         ${changes.length ? `<ul class="tp-list">${changes.map((a) => `<li>${esc(a.label)}: ${esc(a.reason)}</li>`).join("")}</ul><button type="button" class="tp-undo">Undo all</button>` : `<p class="tp-muted">None yet.</p>`}

@@ -9,7 +9,7 @@
     "build": "node tools/build.mjs",
     "serve": "node tools/serve.mjs",
     "stub": "node tools/stub-model.mjs",
-    "test": "node tests/e2e.mjs && node tests/relay.mjs && node tests/visitors.mjs && node tests/visitors.mjs --site-pays",
+    "test": "node tests/e2e.mjs && node tests/relay.mjs && node tests/robust.mjs && node tests/visitors.mjs && node tests/visitors.mjs --site-pays",
     "test:real": "node tests/visitors.mjs --real && node tests/visitors.mjs --real --site-pays",
     "relay": "node tools/relay-local.mjs"
   },

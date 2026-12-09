@@ -50,9 +50,13 @@ export default {
     }
     if (env.DAILY) {
       const day = `${new Date().toISOString().slice(0, 10)}:${ip}`;
-      const used = Number(await env.DAILY.get(day)) || 0;
-      if (used >= PER_DAY) return text(429, OUT_OF_ALLOWANCE, h);
-      await env.DAILY.put(day, String(used + 1), { expirationTtl: 172800 });
+      // If the counter store fails (its own free quota, an outage), let the call through:
+      // the credit limit on the provider key is still the hard cap.
+      try {
+        const used = Number(await env.DAILY.get(day)) || 0;
+        if (used >= PER_DAY) return text(429, OUT_OF_ALLOWANCE, h);
+        await env.DAILY.put(day, String(used + 1), { expirationTtl: 172800 });
+      } catch {}
     }
 
     // Only the fields the runtime sends; the relay sets the length cap itself.
