@@ -65,7 +65,7 @@ export class LlmClient {
   // messages: [{role, content, tool_calls?, tool_call_id?, name?}]
   // tools: [{type:'function', function:{name, description, parameters}}]
   // onContentDelta: (text) => void  — streamed natural-language tokens
-  async chat({ model, messages, tools, origin, parentSpan, onContentDelta, signal, maxTokens }) {
+  async chat({ model, messages, tools, origin, parentSpan, onContentDelta, signal, maxTokens, reasoningEffort }) {
     model = normalizeModelName(model);
     // A real (non-mock) router with no API key: refuse rather than forward the
     // placeholder "demo" to a live provider (which returns a confusing 401). This
@@ -93,6 +93,11 @@ export class LlmClient {
     };
     // Without a cap, some routers reserve the model's whole output window against the key's credit.
     if (Number.isInteger(maxTokens) && maxTokens > 0) body.max_tokens = maxTokens;
+    // OpenRouter names it reasoning.effort; OpenAI-style routers take reasoning_effort.
+    if (["minimal", "low", "medium", "high"].includes(reasoningEffort)) {
+      if (hostOf(this.baseUrl) === "openrouter.ai") body.reasoning = { effort: reasoningEffort };
+      else body.reasoning_effort = reasoningEffort;
+    }
     if (tools && tools.length) {
       body.tools = tools;
       body.tool_choice = "auto";

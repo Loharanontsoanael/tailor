@@ -82,12 +82,16 @@ class Kit {
     this.running = true; this.runs++; this.lastRunAt = performance.now(); this.weightAtLastRun = state.signals.weight;
     const done = state.changes.applied.map((a) => `${a.id} ${a.choice}`).join(", ");
     const request = `Signals from one visitor on ${state.changes.site}, with no identity:\n${state.signals.summary()}${done ? `\nAlready changed: ${done}.` : ""}`;
-    this.sent.unshift({ at: new Date().toLocaleTimeString(), text: request });
+    this.sent.unshift({ at: new Date().toLocaleTimeString(), text: request, t0: performance.now() });
     this.drawPanel();
     try {
       this.engine.resetHistory();   // each run stands alone: no chat history to pay for
       const result = await this.engine.runTurn(request);
       this.sent[0].answer = String(result?.text || "").trim().slice(0, 200);
+      this.sent[0].ms = Math.round(performance.now() - this.sent[0].t0);
+      // One line per model call, for timing: which agent, how long, which tools it called.
+      this.sent[0].calls = [...this.engine.trace.spans.values()].filter((s) => s.kind === "model_call" && s.startedAt >= this.sent[0].t0)
+        .map((s) => ({ ms: Math.round(s.durationMs || 0), tools: s.toolCalls || [] }));
       this.error = "";
     } catch (err) {
       this.error = String(err.message || err).slice(0, 240);

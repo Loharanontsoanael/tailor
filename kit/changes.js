@@ -77,7 +77,7 @@ export class ChangeSet {
     const out = {};
     for (const def of this.defs.values()) {
       for (const c of this.choices(def)) {
-        const text = c.el.textContent.replace(/\s+/g, " ").trim().slice(0, def.kind === "move_section" ? 240 : 200);
+        const text = c.el.textContent.replace(/\s+/g, " ").trim().slice(0, def.kind === "move_section" ? 200 : 140);
         out[`${def.id}/${c.id}`] = text;
       }
     }
