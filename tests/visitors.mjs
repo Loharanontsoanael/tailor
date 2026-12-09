@@ -116,6 +116,12 @@ const VISITORS = [
   },
 ];
 
+// A server left running on one of these ports would answer instead of ours: stop early.
+import { createConnection } from "node:net";
+for (const port of [SITE, STUB, RELAY]) {
+  const busy = await new Promise((r) => { const c = createConnection(port, "127.0.0.1"); c.on("connect", () => { c.destroy(); r(true); }); c.on("error", () => r(false)); });
+  if (busy) { console.error(`Port ${port} is already in use: stop that server first (lsof -nP -iTCP:${port}).`); process.exit(2); }
+}
 const procs = [spawn("node", ["tools/serve.mjs", "--port", String(SITE), ...(SITE_PAYS ? ["--relay", `http://127.0.0.1:${RELAY}/v1`] : [])])];
 if (!REAL) procs.push(spawn("node", ["tools/stub-model.mjs", "--port", String(STUB)]));
 if (SITE_PAYS) procs.push(spawn("node", ["tools/relay-local.mjs", "--port", String(RELAY), "--origin", `http://127.0.0.1:${SITE}`, "--per-minute", "100", ...(REAL ? [] : ["--upstream", `http://127.0.0.1:${STUB}/v1`])]));
