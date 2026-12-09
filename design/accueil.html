@@ -925,6 +925,30 @@
     .asB .ascend .pen .n { position: static; width: auto; margin: 22px 0 0 10%; font-size: 17px; }
     .asB .ascend .ref { margin-top: 36px; }
   }
+
+  /* enW : la fenêtre sombre de fin, qui répond au hero ; le pied de page dans sa marche */
+  .enW .end { position: relative; padding: 140px 0 0; text-align: left; background: var(--deep); color: #fff; }
+  .enW .end .ecut { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+  .enW .end > .wrap { position: relative; z-index: 1; padding-bottom: 200px; }
+  .enW .end h2 { font-size: 96px; line-height: 1; letter-spacing: -.03em; color: #fff; max-width: none; }
+  .enW .end .lead { margin: 24px 0 0; max-width: 600px; color: #b9c2bf; }
+  .enW .end .code { margin: 56px 0 0; padding: 0; background: none; font: 16px/30px "Geist Mono", monospace; color: #d4dad8; white-space: pre; overflow-x: auto; }
+  .enW .end .code .k { color: #8ea0ff; } .enW .end .code .s { color: #fff; }
+  .enW .end .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 40px; }
+  .enW .end .pill.ghost { background: none; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .enW .end .copy { margin-left: 8px; padding: 0; background: none; border: 0; font: 600 16px Satoshi, sans-serif; color: #fff; text-decoration: underline; text-decoration-color: var(--lav); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+  .enW footer { position: relative; z-index: 1; border: 0; background: none; }
+  .enW footer .wrap { height: 96px; }
+  .enW footer .fl { display: flex; align-items: center; gap: 32px; }
+  @media (max-width: 760px) {
+    .enW .end { padding-top: 72px; }
+    .enW .end > .wrap { padding: 0 32px 72px; }
+    .enW .end h2 { font-size: 40px !important; }
+    .enW .end .code { font-size: 12px; line-height: 24px; }
+    .enW .end .copy { margin-left: 0; }
+    .enW footer .wrap { height: auto; padding: 28px 20px; }
+    .enW footer .fl { flex-wrap: wrap; gap: 12px 24px; }
+  }
 </style>
 </head>
 <body>
@@ -2101,6 +2125,39 @@
       else { n1.style.top = n2.style.top = ""; }
     };
     addEventListener("load", draw); addEventListener("resize", draw); document.fonts && document.fonts.ready.then(draw); setTimeout(draw, 1200);
+  })();
+</script>
+<script>
+  // Fin de page : une dernière fenêtre sombre qui répond au hero ; le pied de page se loge dans sa marche en bas à gauche
+  (() => {
+    const en = new URLSearchParams(location.search).get("en") ?? "W"; if (en === "0") return;
+    const end = document.querySelector("section.end"), foot = document.querySelector("footer"); if (!end || !foot) return;
+    document.body.classList.add("enW");
+    const k = (t) => `<span class="k">${t}</span>`, st = (t) => `<span class="s">${t}</span>`;
+    end.innerHTML = `<div class="wrap"><h2>Add Tailor to your site.</h2>
+      <p class="lead">Two lines in your page, and a list of the changes you allow. Open source under the MIT license, built for the Open Agentic Web, MVP Profile 0.3.</p>
+      <pre class="code">&lt;${k("script")} ${k("type")}=${st('"module"')} ${k("src")}=${st('"https://tailor.example/kit.js"')}&gt;&lt;/${k("script")}&gt;
+&lt;${k("link")} ${k("rel")}=${st('"tailor-changes"')} ${k("href")}=${st('"/tailor.json"')}&gt;</pre>
+      <div class="act"><span class="pill dark">Add it to your site</span><span class="pill ghost">See the code on GitHub</span><button class="copy" type="button">Copy the two lines</button></div></div>`;
+    end.append(foot);
+    const cp = end.querySelector(".copy");
+    cp.onclick = () => { navigator.clipboard?.writeText(end.querySelector(".code").textContent).then(() => { cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy the two lines", 1600); }); };
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("class", "ecut"); path.setAttribute("fill", "#fff"); path.setAttribute("fill-rule", "evenodd"); svg.append(path); end.prepend(svg);
+    const draw = () => {
+      const W = end.offsetWidth, H = Math.ceil(end.getBoundingClientRect().height) + 2, wide = innerWidth > 760, m = wide ? 12 : 8, r = wide ? 28 : 20;
+      // la marche en bas : à gauche de sx, la fenêtre s'arrête plus haut, au-dessus du pied de page
+      const step = wide ? foot.offsetHeight + 8 : 0, sx = wide ? Math.round(foot.querySelector(".wrap").getBoundingClientRect().left - end.getBoundingClientRect().left + foot.querySelector(".fl").offsetWidth + 56) : 0;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+      const B = H - m - (wide ? 0 : foot.offsetHeight);
+      let d = `M0 0 H${W} V${H} H0 Z M${m + r} ${m} H${W - m - r} Q${W - m} ${m} ${W - m} ${m + r} V${B - r} Q${W - m} ${B} ${W - m - r} ${B} `;
+      d += step ? `H${sx + r} Q${sx} ${B} ${sx} ${B - r} V${B - step + r} Q${sx} ${B - step} ${sx - r} ${B - step} H${m + r} Q${m} ${B - step} ${m} ${B - step - r} `
+                : `H${m + r} Q${m} ${B} ${m} ${B - r} `;
+      d += `V${m + r} Q${m} ${m} ${m + r} ${m} Z`;
+      path.setAttribute("d", d);
+    };
+    const wrapF = foot.querySelector(".wrap"); wrapF.innerHTML = `<div class="fl"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span>MIT license</span><span>GitHub</span></div>`;
+    draw(); addEventListener("resize", draw); addEventListener("load", draw); document.fonts && document.fonts.ready.then(draw); setTimeout(draw, 1500);
   })();
 </script>
 </body>
