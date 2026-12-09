@@ -75,7 +75,7 @@ export default {
       // Never the browser's Authorization header: only the site's key.
       up = await fetch(`${String(env.PROVIDER_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "")}/chat/completions`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${env.PROVIDER_KEY}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${String(env.PROVIDER_KEY || "").trim()}`, "Content-Type": "application/json" },
         body: JSON.stringify(out),
       });
     } catch {

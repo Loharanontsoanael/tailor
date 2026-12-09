@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tailor — maquette de la page d'accueil</title>
+<title>Tailor — Pages that rearrange themselves for whoever is reading</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
@@ -199,7 +199,8 @@
 
   /* Démo T : un onglet blanc découpé en bas à droite du hero, le titre de la démo commence dedans et descend dans la page blanche */
   .dT { position: relative; z-index: 6; margin-top: -88px; padding: 0 0 120px; text-align: left; background: none; }
-  .dT h2 { margin-left: 744px; width: 620px; font-size: 40px; line-height: 1.08; }
+  /* Sits in the hero's notch, which starts at 48.6% of the width (draw(), n = W * .486): 744px at 1440. */
+  .dT h2 { margin-left: calc(48.6% + 44px); width: min(620px, calc(51.4% - 88px)); font-size: 40px; line-height: 1.08; }
   .dT .cols { display: grid; grid-template-columns: 600px 600px; gap: 72px; margin: 64px 0 0 72px; }
   .dT .col .pg { height: 584px; background: #fff url(shots/pizza-before-epure.png) -162px -116px / 1371px auto no-repeat; }
   .dT .col.after .pg { background-image: url(shots/pizza-M-epure.png); }
