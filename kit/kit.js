@@ -106,7 +106,9 @@ class Kit {
   drawNotes() {
     document.querySelectorAll(".tailor-note").forEach((n) => n.remove());
     for (const a of state.changes.applied) {
-      const note = document.createElement("p");
+      // A div, not a p: the site's own "nth-of-type" rules and tailor.json selectors stay true.
+      const note = document.createElement("div");
+      note.setAttribute("role", "note");
       note.className = "tailor-ui tailor-note";
       const verb = { move_to_top: "Moved up for you", move_section: "Moved up for you", highlight: "Highlighted for you", preselect: "Selected for you" }[a.kind];
       note.innerHTML = `<i aria-hidden="true"></i><span><b></b> <span class="why"></span></span><button type="button">Undo</button>`;

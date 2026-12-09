@@ -13,3 +13,4 @@ design/polices-texte/
 # captures de sites tiers pour l'inspiration
 design/inspi-*/
 node_modules/
+.env.local

@@ -8,11 +8,11 @@ const log = [];
 
 // Which task the signals point to, and the changes that serve it.
 const RULES = [
-  { need: "find a pizza without gluten and milk", match: /gluten|allergen|milk/i, apply: [["pizza_first", "garden-veggie"], ["point_out", "allergens"]] },
-  { need: "order many pizzas for a set time", match: /order time|ten pizzas|18:00|large/i, apply: [["point_out", "order_time"]] },
-  { need: "check the opening hours", match: /monday|hours|open/i, apply: [["find_us_first", "find_us"], ["point_out", "opening_hours"]] },
-  { need: "find somewhere to stay nearby", match: /stay|guesthouse|room|boat/i, apply: [["find_us_first", "find_us"], ["point_out", "neighbors"]] },
-  { need: "collect the order themselves", match: /pickup|pick it up|collect/i, apply: [["pickup_or_delivery", "pickup"]] },
+  { need: "check whether the restaurant is open today", match: /local time: Monday/, why: "because it is Monday and you started an order", apply: [["find_us_first", "find_us"], ["point_out", "opening_hours"]] },
+  { need: "find out whether pickup is easier than delivery", match: /delivery address and left it empty/, why: "because you left the delivery address empty", apply: [["point_out", "pickup_or_delivery"], ["find_us_first", "find_us"]] },
+  { need: "order many pizzas for a set time", match: /\((?:[5-9]|\d{2,}) times\)/, why: "because you added many pizzas", apply: [["point_out", "order_time"]] },
+  { need: "find a pizza without gluten and milk", match: /gluten|allergen|milk/i, why: "because you selected “gluten-free”", apply: [["pizza_first", "garden-veggie"], ["point_out", "allergens"]] },
+  { need: "find somewhere to stay nearby", match: /staying|rooms|guesthouse|boat/i, why: "because you selected “Staying over”", apply: [["point_out", "neighbors"]] },
 ];
 
 function decide(messages, tools) {
@@ -33,7 +33,7 @@ function decide(messages, tools) {
   const todo = rule.apply.filter(([c, ch]) => !already.includes(`${c} ${ch}`));
   if (applied < todo.length) {
     const [change, choice] = todo[applied];
-    return { call: ["website_apply_change", { change, choice, reason: `because you ${rule.need.replace(/^find/, "looked for").replace(/^check/, "checked")}` .slice(0, 90) }] };
+    return { call: ["website_apply_change", { change, choice, reason: rule.why }] };
   }
   return { content: `Changed: ${todo.map((t) => t.join(" ")).join(", ") || "nothing"}` };
 }

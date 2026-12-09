@@ -23,7 +23,13 @@ export class SignalLog {
   onSignal(fn) { this.listeners.add(fn); }
   bump(w = 1) { this.weight += w; for (const fn of this.listeners) fn(this.weight); }
   note(text, w = 1) {
-    if (this.events.some((e) => e.text === text)) return;
+    const same = this.events.find((e) => e.text === text);
+    if (same) {
+      same.times = (same.times || 1) + 1;
+      // A repeat says more at 2, 5 and 10 times, not at every click.
+      if ([2, 5, 10].includes(same.times)) this.bump(w);
+      return;
+    }
     this.events.push({ t: Math.round((performance.now() - this.t0) / 1000), text });
     if (this.events.length > 30) this.events.shift();
     this.bump(w);
@@ -34,6 +40,7 @@ export class SignalLog {
     this.watchItems();
     this.watchSelection();
     this.watchFields();
+    this.watchFocus();
     this.watchClicks();
     this.doc.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") { this.findInPage++; this.note("opened the browser's find in page"); }
@@ -98,6 +105,23 @@ export class SignalLog {
     });
   }
 
+  // Free-text fields: only that the visitor went into one and whether they left it empty.
+  // What they typed is never read.
+  watchFocus() {
+    for (const [label, sel] of Object.entries(this.cfg.focus || {})) {
+      const el = this.doc.querySelector(sel);
+      if (!el) continue;
+      let since = 0;
+      el.addEventListener("focus", (e) => { if (e.isTrusted) since = performance.now(); });
+      el.addEventListener("blur", (e) => {
+        if (!e.isTrusted || !since) return;
+        const s = Math.round((performance.now() - since) / 1000);
+        if (s >= 2) this.note(`spent ${s} s in ${label} and left it ${el.value.trim() ? "filled in" : "empty"}`, 2);
+        since = 0;
+      });
+    }
+  }
+
   // Only choice fields, never free text: which option, or a time of day.
   watchFields() {
     for (const [label, sel] of Object.entries(this.cfg.fields || {})) {
@@ -130,7 +154,11 @@ export class SignalLog {
     if (secs.length) lines.push(`Time reading each part of the page: ${secs.map(([id, ms]) => `${id} ${s(ms)}`).join(", ")}.`);
     const items = [...this.items].filter(([, ms]) => ms >= 800).sort((a, b) => b[1] - a[1]);
     if (items.length) lines.push(`Lingered on: ${items.map(([n, ms]) => `${n} ${s(ms)}`).join(", ")}.`);
-    for (const e of this.events) lines.push(`At ${e.t} s, ${e.text}.`);
-    return lines.length ? lines.join("\n") : "No signals yet.";
+    for (const e of this.events) lines.push(`At ${e.t} s, ${e.text}${e.times > 1 ? ` (${e.times} times)` : ""}.`);
+    if (!lines.length) return "No signals yet.";
+    // Day and hour on the visitor's clock, rounded to the quarter hour. No date, no time zone.
+    const now = new Date(), m = Math.floor(now.getMinutes() / 15) * 15;
+    lines.unshift(`Visitor's local time: ${now.toLocaleDateString("en-US", { weekday: "long" })}, ${String(now.getHours()).padStart(2, "0")}:${String(m).padStart(2, "0")}.`);
+    return lines.join("\n");
   }
 }
