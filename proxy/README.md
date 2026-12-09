@@ -35,7 +35,9 @@ dollars. With `openai/gpt-4.1-mini`, a Tailor run costs about a tenth of a cent.
    npx wrangler deploy
    ```
 
-4. In `kit/agent-manifest.json`:
+4. Point the kit at it. `node tools/dist.mjs --relay https://tailor-relay.<account>.workers.dev/v1`
+   writes this into `dist/tailor/agent-manifest.json`; for a site that copies `kit/`, set it in
+   `kit/agent-manifest.json`:
 
    ```json
    "llm_router": {

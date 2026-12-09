@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 PROVIDER_URL = "https://openrouter.ai/api/v1"
 # The site's own origins, set before deploying.
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://tailor.loharanontsoasn.workers.dev"
 # Same model as kit/tailor.hocon.
 ALLOWED_MODELS = "openai/gpt-4.1-mini"
 

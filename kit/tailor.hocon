@@ -1,6 +1,6 @@
 # Tailor's agent network. Source of truth for tailor.network.json (build: node ../tools/build.mjs).
 # Two agents: need_reader reads the visitor's signals, tailor picks and applies the changes.
-# Both run in the visitor's browser, on the model and key the visitor chose.
+# Both run in the visitor's browser, on the site's model (paid through its relay) or on the visitor's own key.
 {
     "metadata": {
         "description": "Rearranges a page for one visitor, from what they do on it, using only the changes the site allows. Every change says why and can be undone."
