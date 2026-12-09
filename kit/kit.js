@@ -45,9 +45,20 @@ class Kit {
     state.signals = new SignalLog(config.signals || {}).start();
     state.changes.onChange(() => { this.drawNotes(); this.drawPanel(); });
     state.signals.onSignal(() => this.schedule());
+    // A site may pay for its visitors' runs through its own relay (manifest llm_router.publisher_funded).
+    try {
+      const r = (await (await fetch(`${BASE}/agent-manifest.json`)).json()).llm_router || {};
+      this.funded = r.publisher_funded === true && r.mock !== true && !!r.base_url;
+    } catch { this.funded = false; }
     this.mountPanel();
-    if (this.setup().key) await this.connect();
+    if (this.wanted()) await this.connect();
   }
+
+  // On with the visitor's own key, or on the site's relay unless the visitor turned Tailor off.
+  wanted() { return !!this.setup().key || (this.funded && !this.turnedOff()); }
+  turnedOff() { try { return localStorage.getItem("tailor-off") === "1"; } catch { return false; } }
+  setOff(off) { try { off ? localStorage.setItem("tailor-off", "1") : localStorage.removeItem("tailor-off"); } catch {} }
+  paidBySite() { return this.funded && !this.setup().key; }
 
   setup() {
     const t = loadTabByokSetup(getSelectedByokProfile());
@@ -56,7 +67,9 @@ class Kit {
 
   async connect() {
     const s = this.setup();
-    this.engine = new Engine({ originUrl: BASE, trace: new TraceBus(), sandboxWorkerUrl: `${BASE}/runtime/sandbox-worker.js`, byokKey: s.key, routerOverride: s.router, modelOverride: s.model });
+    // No key: the runtime uses the manifest's router, which the site pays for, and the network's model.
+    const own = s.key ? { byokKey: s.key, routerOverride: s.router, modelOverride: s.model } : { byokKey: "", routerOverride: "", modelOverride: "" };
+    this.engine = new Engine({ originUrl: BASE, trace: new TraceBus(), sandboxWorkerUrl: `${BASE}/runtime/sandbox-worker.js`, ...own });
     try {
       await this.engine.loadTop();
       this.error = "";
@@ -144,33 +157,42 @@ class Kit {
     if (body.hidden) return;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const changes = state.changes?.applied || [];
-    body.innerHTML = `
-      <p class="tp-lead">Tailor rearranges this page for you, from what you do on it. It runs in your browser, on your own AI key. Only a short summary with no identity goes to the model you pick, and nothing goes to Tailor or to this site.</p>
-      ${on ? `
-        <p class="tp-h">Changes on this page</p>
-        ${changes.length ? `<ul class="tp-list">${changes.map((a) => `<li>${esc(a.label)}: ${esc(a.reason)}</li>`).join("")}</ul><button type="button" class="tp-undo">Undo all</button>` : `<p class="tp-muted">None yet.</p>`}
-        <p class="tp-h">Sent to ${esc(s.model)}</p>
-        ${this.sent.length ? this.sent.map((x) => `<pre>${esc(x.text)}</pre>${x.answer ? `<p class="tp-muted">Answer: ${esc(x.answer)}</p>` : ""}`).join("") : `<p class="tp-muted">Nothing yet.</p>`}
-        <button type="button" class="tp-off">Turn off and delete my key</button>` : `
+    const site = this.paidBySite();
+    const form = `
         <form class="tp-form">
           <label>Provider URL<input name="router" value="${esc(s.router)}" required></label>
           <label>Model<input name="model" value="${esc(s.model)}" required></label>
           <label>API key<input name="key" type="password" autocomplete="off" required></label>
-          <button type="submit">Turn on Tailor</button>
+          <button type="submit">${site || this.funded ? "Use my own key" : "Turn on Tailor"}</button>
           <p class="tp-muted">Your key stays in this browser and is sent only to the provider above.</p>
-        </form>`}
+        </form>`;
+    body.innerHTML = `
+      <p class="tp-lead">Tailor rearranges this page for you, from what you do on it. It runs in your browser. ${site
+        ? `This site pays for the AI model: a short summary with no identity goes through the site's relay to ${esc(s.model)}. Nothing else leaves the page.`
+        : `It runs on your own AI key. Only a short summary with no identity goes to the model you pick, and nothing goes to Tailor or to this site.`}</p>
+      ${on ? `
+        <p class="tp-h">Changes on this page</p>
+        ${changes.length ? `<ul class="tp-list">${changes.map((a) => `<li>${esc(a.label)}: ${esc(a.reason)}</li>`).join("")}</ul><button type="button" class="tp-undo">Undo all</button>` : `<p class="tp-muted">None yet.</p>`}
+        <p class="tp-h">Sent to ${esc(s.model)}${site ? ", paid for by this site" : ""}</p>
+        ${this.sent.length ? this.sent.map((x) => `<pre>${esc(x.text)}</pre>${x.answer ? `<p class="tp-muted">Answer: ${esc(x.answer)}</p>` : ""}`).join("") : `<p class="tp-muted">Nothing yet.</p>`}
+        ${site ? `<button type="button" class="tp-off">Turn off Tailor</button><details class="tp-own"><summary>Use my own key</summary>${form}</details>` : `<button type="button" class="tp-off">Turn off and delete my key</button>`}` : `
+        ${this.funded ? `<button type="button" class="tp-on">Turn on Tailor, paid for by this site</button><details class="tp-own"><summary>Or use my own key</summary>${form}</details>` : form}`}
       ${this.error ? `<p class="tp-error" role="alert">${esc(this.error)}</p>` : ""}`;
     body.querySelector(".tp-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
       upsertByokProfile({ name: "Tailor", router: String(f.get("router")).trim(), model: String(f.get("model")).trim(), key: String(f.get("key")).trim() });
+      this.setOff(false);
       await this.connect();
     });
+    body.querySelector(".tp-on")?.addEventListener("click", async () => { this.setOff(false); await this.connect(); });
     body.querySelector(".tp-undo")?.addEventListener("click", () => state.changes.undoAll());
     body.querySelector(".tp-off")?.addEventListener("click", () => {
       const p = getSelectedByokProfile();
       if (p) deleteByokProfile(p.id);
       try { for (const k of ["nsweb-byok-tab-key", "nsweb-byok-router", "nsweb-byok-model", "nsweb-byok-key"]) sessionStorage.removeItem(k); } catch {}
+      // Off means off, on the site's relay too, until the visitor turns it back on.
+      if (this.funded) this.setOff(true);
       this.engine = null; clearTimeout(this.timer);
       this.drawPanel();
     });

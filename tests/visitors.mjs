@@ -10,6 +10,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { chromium } from "playwright";
 
 const REAL = process.argv.includes("--real");
+// --site-pays: the visitor has no key; the site pays through proxy/worker.js run locally.
+const SITE_PAYS = process.argv.includes("--site-pays");
+const RELAY = 8098;
 const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
 const SITE = 8096, STUB = 8097;
 
@@ -113,21 +116,23 @@ const VISITORS = [
   },
 ];
 
-const procs = [spawn("node", ["tools/serve.mjs", "--port", String(SITE)])];
+const procs = [spawn("node", ["tools/serve.mjs", "--port", String(SITE), ...(SITE_PAYS ? ["--relay", `http://127.0.0.1:${RELAY}/v1`] : [])])];
 if (!REAL) procs.push(spawn("node", ["tools/stub-model.mjs", "--port", String(STUB)]));
+if (SITE_PAYS) procs.push(spawn("node", ["tools/relay-local.mjs", "--port", String(RELAY), "--origin", `http://127.0.0.1:${SITE}`, "--per-minute", "100", ...(REAL ? [] : ["--upstream", `http://127.0.0.1:${STUB}/v1`])]));
 const stop = () => procs.forEach((x) => x.kill());
 process.on("exit", stop);
 await new Promise((r) => setTimeout(r, 600));
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const rows = [];
+let relayLog = [];
 try {
   for (const v of VISITORS.filter((v) => !ONLY || v.id === ONLY)) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
     const p = await ctx.newPage();
     await p.clock.setFixedTime(v.when);
     const now = new Date().toISOString();
-    await p.addInitScript(([s, n]) => localStorage.setItem("nsweb-byok-profiles-v1", JSON.stringify({ version: 1, selectedId: "v", updatedAt: n, profiles: [{ id: "v", name: "visitor", key: s.key, model: s.model, router: s.router, runner: false, updatedAt: n }] })), [setup, now]);
+    if (!SITE_PAYS) await p.addInitScript(([s, n]) => localStorage.setItem("nsweb-byok-profiles-v1", JSON.stringify({ version: 1, selectedId: "v", updatedAt: n, profiles: [{ id: "v", name: "visitor", key: s.key, model: s.model, router: s.router, runner: false, updatedAt: n }] })), [setup, now]);
     await p.goto(`http://127.0.0.1:${SITE}/`);
     await p.waitForFunction(() => window.tailor?.engine);
     await v.act(p);
@@ -145,10 +150,12 @@ try {
     await ctx.close();
   }
 } finally {
+  if (SITE_PAYS) relayLog = await (await fetch(`http://127.0.0.1:${RELAY}/log`)).json().catch(() => []);
   await browser.close();
   stop();
 }
 
+if (SITE_PAYS) console.log(`relay calls with a browser Authorization header: ${relayLog.filter((l) => l.browserAuth).length} of ${relayLog.length}, max_tokens ${[...new Set(relayLog.map((l) => l.maxTokens))].join(", ")}`);
 for (const { v, run, res } of rows) {
   console.log(`${res.ok ? "ok  " : "FAIL"} ${v.task}  (first change ${(run.react / 1000).toFixed(1)} s after the visitor's last move)`);
   console.log(`     ${res.detail}`);

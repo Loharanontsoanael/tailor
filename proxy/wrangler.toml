@@ -1,0 +1,26 @@
+name = "tailor-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROVIDER_URL = "https://openrouter.ai/api/v1"
+# The site's own origins, set before deploying.
+ALLOWED_ORIGINS = ""
+# Same model as kit/tailor.hocon.
+ALLOWED_MODELS = "openai/gpt-4.1-mini"
+
+# 20 calls a minute per visitor IP: a Tailor run is 4 calls, at most 3 runs per page view.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+# Optional daily cap per visitor IP: create the namespace with
+#   npx wrangler kv namespace create DAILY
+# and paste its id here.
+# [[kv_namespaces]]
+# binding = "DAILY"
+# id = ""
+
+# The provider key is a secret, never in this file:
+#   npx wrangler secret put PROVIDER_KEY

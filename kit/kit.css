@@ -29,3 +29,6 @@
 .tailor-panel input { padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 8px; font: inherit; font-weight: 400; }
 .tailor-panel .tp-body button { justify-self: start; padding: 8px 14px; border: 0; border-radius: 999px; background: #2440e6; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
 .tailor-panel .tp-body .tp-off, .tailor-panel .tp-body .tp-undo { margin-top: 8px; background: none; color: #2440e6; padding: 0; }
+.tailor-panel .tp-own { margin-top: 14px; }
+.tailor-panel .tp-own summary { color: #2440e6; font-weight: 600; cursor: pointer; }
+.tailor-panel .tp-own .tp-form { margin-top: 12px; }
