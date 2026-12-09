@@ -21,7 +21,7 @@ function env() {
 const E = env();
 if (REAL && !E.OPENROUTER_API_KEY) { console.error("--real needs OPENROUTER_API_KEY in .env.local"); process.exit(2); }
 const setup = REAL
-  ? { key: E.OPENROUTER_API_KEY, router: "https://openrouter.ai/api/v1", model: E.TAILOR_MODEL || "openai/gpt-5-mini" }
+  ? { key: E.OPENROUTER_API_KEY, router: "https://openrouter.ai/api/v1", model: E.TAILOR_MODEL || "openai/gpt-4.1-mini" }
   : { key: "test-key", router: `http://127.0.0.1:${STUB}/v1`, model: "tailor-stub" };
 
 // Fixed day and hour for each visitor: Tuesday to Sunday the restaurant is open 12 pm to 9 pm.
@@ -98,7 +98,8 @@ const VISITORS = [
     async act(p) {
       await p.locator("#menu").scrollIntoViewIfNeeded();
       await p.click("#menu-items .menu-item:nth-child(4) button");
-      await p.selectOption("#fulfillment", "delivery");
+      // Real keys, as a person would: the page sees a trusted change.
+      await p.focus("#fulfillment"); await p.keyboard.type("D"); await p.keyboard.press("Tab");
       await p.click("#address"); await p.waitForTimeout(6000);
       await p.click("#cart-heading");
       await p.waitForTimeout(1000);
@@ -133,10 +134,10 @@ try {
     await p.mouse.move(2, 2);
     // Real time, from the visitor's last move to the first change on the page (the page's own clock is frozen).
     const t0 = Date.now();
-    await p.waitForSelector(".tailor-note", { timeout: 90000 }).catch(() => {});
+    await p.waitForFunction(() => document.querySelector(".tailor-note") || window.tailor.error || window.tailor.sent[0]?.answer !== undefined, null, { timeout: 90000 }).catch(() => {});
     const react = Date.now() - t0;
     await p.waitForFunction(() => window.tailor.sent[0]?.answer !== undefined || window.tailor.error, null, { timeout: 60000 }).catch(() => {});
-    const run = await p.evaluate(() => ({ ms: window.tailor.sent[0]?.ms, sent: window.tailor.sent[0]?.text, answer: window.tailor.sent[0]?.answer, error: window.tailor.error, notes: [...document.querySelectorAll(".tailor-note")].map((n) => n.textContent.replace("Undo", "").trim()) }));
+    const run = await p.evaluate(() => ({ refused: window.tailor.changes.refused.map((r) => `${r.id}/${r.choice}: ${r.reason}`), calls: window.tailor.sent.slice().reverse().map((x) => (x.calls || []).map((c) => `${(c.ms / 1000).toFixed(1)}s ${c.tools.join("+") || "text"}`).join(", ")), ms: window.tailor.sent[0]?.ms, sent: window.tailor.sent[0]?.text, answer: window.tailor.sent[0]?.answer, error: window.tailor.error, notes: [...document.querySelectorAll(".tailor-note")].map((n) => n.textContent.replace("Undo", "").trim()) }));
     const res = await v.check(p);
     run.react = react;
     rows.push({ v, run, res });
@@ -152,6 +153,8 @@ for (const { v, run, res } of rows) {
   console.log(`${res.ok ? "ok  " : "FAIL"} ${v.task}  (first change ${(run.react / 1000).toFixed(1)} s after the visitor's last move)`);
   console.log(`     ${res.detail}`);
   for (const n of run.notes) console.log(`     note: ${n}`);
+  run.calls.forEach((c, i) => console.log(`     run ${i + 1}: ${c}`));
+  for (const r of run.refused) console.log(`     refused ${r}`);
   if (run.error) console.log(`     error: ${run.error}`);
   if (!res.ok || process.argv.includes("--verbose")) console.log(`     sent:\n       ${String(run.sent).split("\n").join("\n       ")}\n     answer: ${run.answer}`);
 }

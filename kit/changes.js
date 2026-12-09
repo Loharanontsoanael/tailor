@@ -5,6 +5,8 @@
 export const KINDS = ["move_to_top", "move_section", "highlight", "preselect"];
 const MAX_REASON = 120;
 
+// The visitor clicked inside this item (signals.js marks it): they found it already.
+const picked = (el) => !!(el.dataset.tailorPicked || el.querySelector("[data-tailor-picked]"));
 const slug = (text) => String(text || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 60);
 
 export class ChangeSet {
@@ -19,7 +21,13 @@ export class ChangeSet {
       if (this.defs.has(def.id)) throw new Error(`Duplicate change id: ${def.id}`);
       this.defs.set(def.id, def);
     }
+    // Each preselect field's value as the site served it: once it differs, someone chose.
+    this.initial = new Map();
+    for (const def of this.defs.values()) {
+      if (def.kind === "preselect") { const f = doc.querySelector(def.field); if (f) this.initial.set(def.id, f.value); }
+    }
     this.applied = []; // {n, id, choice, reason, label, undo, anchor}
+    this.refused = [];
     this.seq = 0;
     this.listeners = new Set();
   }
@@ -66,9 +74,16 @@ export class ChangeSet {
     return [...this.defs.values()].map((def) => ({
       change: def.id,
       what: def.description || def.kind,
-      choices: this.choices(def).map(({ id, label }) => ({ choice: id, label })),
+      // Only what could still change: not what the visitor already picked, not the value already set.
+      choices: this.choices(def).filter((c) => this.possible(def, c)).map(({ id, label }) => ({ choice: id, label })),
       applied: this.applied.filter((a) => a.id === def.id).map((a) => a.choice),
     }));
+  }
+
+  possible(def, c) {
+    if (def.kind === "move_to_top") return !picked(c.el) && c.el.parentElement?.firstElementChild !== c.el;
+    if (def.kind === "preselect") return c.el.value !== c.id && !c.el.dataset.tailorTouched && (this.applied.some((a) => a.id === def.id) || c.el.value === this.initial.get(def.id));
+    return !this.applied.some((a) => a.id === def.id && a.choice === c.id);
   }
 
   // The page's text near each choice, so the model can match a need to a pizza or a section.
@@ -76,8 +91,11 @@ export class ChangeSet {
   details() {
     const out = {};
     for (const def of this.defs.values()) {
-      for (const c of this.choices(def)) {
-        const text = c.el.textContent.replace(/\s+/g, " ").trim().slice(0, def.kind === "move_section" ? 200 : 140);
+      for (const c of this.choices(def).filter((x) => this.possible(def, x))) {
+        let text = c.el.textContent.replace(/\s+/g, " ").trim().slice(0, def.kind === "move_section" ? 200 : 140);
+        // A label says whether its field is still empty, never what was typed in it.
+        const field = c.el.tagName === "LABEL" && c.el.htmlFor && this.doc.getElementById(c.el.htmlFor);
+        if (field) text += field.tagName === "SELECT" ? ` [set to: ${field.selectedOptions[0]?.textContent.trim()}]` : field.value.trim() ? " [filled in]" : " [still empty]";
         out[`${def.id}/${c.id}`] = text;
       }
     }
@@ -85,6 +103,13 @@ export class ChangeSet {
   }
 
   apply(id, choice, reason) {
+    const res = this.tryApply(id, choice, reason);
+    // Kept for the panel and the tests: what the model asked and why it was refused.
+    if (!res.ok) { this.refused.push({ id, choice, reason: res.reason }); if (this.refused.length > 20) this.refused.shift(); }
+    return res;
+  }
+
+  tryApply(id, choice, reason) {
     const def = this.defs.get(id);
     if (!def) return { ok: false, reason: `This site does not allow a change called ${id}.` };
     const c = this.choices(def).find((x) => x.id === choice);
@@ -97,6 +122,7 @@ export class ChangeSet {
     if (def.kind === "move_to_top") {
       const list = c.el.parentElement, next = c.el.nextElementSibling;
       if (list.firstElementChild === c.el) return { ok: false, reason: `${c.label} is already first.` };
+      if (picked(c.el)) return { ok: false, reason: `The visitor already picked ${c.label}. Help with their next step instead.` };
       list.prepend(c.el);
       undo = () => list.insertBefore(c.el, next && next.parentElement === list ? next : null);
     } else if (def.kind === "move_section") {
@@ -115,7 +141,8 @@ export class ChangeSet {
       const field = c.el, before = field.value;
       if (before === choice) return { ok: false, reason: `${c.label} is already selected.` };
       // Never override what the visitor picked themselves.
-      if (field.dataset.tailorTouched) return { ok: false, reason: "The visitor already chose here. Leave it." };
+      const mine = this.applied.some((a) => a.id === id);
+      if (field.dataset.tailorTouched || (!mine && field.value !== this.initial.get(id))) return { ok: false, reason: "The visitor already chose here. Leave it." };
       field.value = choice;
       field.dispatchEvent(new Event("change", { bubbles: true }));
       undo = () => { field.value = before; field.dispatchEvent(new Event("change", { bubbles: true })); };

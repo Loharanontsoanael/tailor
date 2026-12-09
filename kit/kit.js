@@ -19,7 +19,7 @@ const RUN = {
   maxRuns: 3,          // per page view
 };
 const DEFAULT_ROUTER = "https://openrouter.ai/api/v1";
-const DEFAULT_MODEL = "openai/gpt-5-mini";
+const DEFAULT_MODEL = "openai/gpt-4.1-mini";
 
 class Kit {
   constructor() {
@@ -41,6 +41,7 @@ class Kit {
     document.head.append(css);
     const config = await (await fetch(link.href, { credentials: "same-origin" })).json();
     state.changes = new ChangeSet(config);
+    this.changes = state.changes; // read by the tests and the panel
     state.signals = new SignalLog(config.signals || {}).start();
     state.changes.onChange(() => { this.drawNotes(); this.drawPanel(); });
     state.signals.onSignal(() => this.schedule());

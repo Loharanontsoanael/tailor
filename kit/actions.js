@@ -27,7 +27,7 @@ export function registerActions(actions) {
       properties: {
         change: { type: "string", enum: ids, description: "A change id from website_get_changes." },
         choice: { type: "string", enum: choices.length ? choices : ["none"], description: "One of that change's choices." },
-        reason: { type: "string", minLength: 1, maxLength: 120, description: "Why, written to the visitor and based only on what they did on this page, starting with “because you”. Example: because you selected “gluten-free” and read the allergens." },
+        reason: { type: "string", minLength: 1, maxLength: 120, description: "Why, written to the visitor and based only on their signals, starting with “because you” or “because it is”. Examples: because you selected “gluten-free” and read the allergens. because it is Monday and you started an order." },
       },
     },
     execute: ({ change, choice, reason }) => changes.apply(change, choice, reason),

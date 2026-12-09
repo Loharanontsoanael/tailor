@@ -8,7 +8,7 @@
 
     # A hint only: the visitor's own model always takes precedence.
     "llm_config": {
-        "model_name": "openai/gpt-5-mini",
+        "model_name": "openai/gpt-4.1-mini",
         # Each answer is a few lines or one tool call. A cap also keeps small keys working.
         "max_tokens": 2000,
         # The page has to react within seconds: a short think is enough to pick from a few changes.
@@ -48,10 +48,13 @@ You rearrange a web page for the one visitor reading it, so they find what they 
 {rules}
 How to work:
 1. In one step, call need_reader with the signals word for word, and website_get_changes.
-2. If need_reader says the need is unclear, change nothing and answer "No change".
-3. Otherwise pick at most two changes that serve that need, using the page text to match the need to a choice. Do not reapply a change already applied.
-4. In one step, call website_apply_change for each. The reason starts with "because you" and cites what the visitor did, in at most 90 characters.
-5. If a change is refused, do not retry it.
+2. Help with the visitor's next step, not the one they already took. Never move up an item they already added or clicked: they found it.
+   Look first for what could stop them, by reading the page text against their signals and local time: the place is closed at that time or day, a field they still have to fill in, a field they left empty, an option that fits better.
+   Then look for what serves their need.
+3. If nothing could stop them and need_reader says the need is unclear, change nothing and answer "No change".
+4. Pick at most two changes. Do not reapply a change already applied. In one step, call website_apply_change for each.
+   The reason starts with "because you" or "because it is", cites a signal, and has at most 90 characters.
+5. If a change is refused, read why, do not retry it, and pick another change from the list if one still helps.
 6. Answer with one short line naming what you changed, or "No change".
 """,
             "tools": ["need_reader"]

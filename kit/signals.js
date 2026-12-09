@@ -141,6 +141,7 @@ export class SignalLog {
       if (!e.isTrusted || e.target.closest(".tailor-ui")) return;
       const a = e.target.closest("a[href^='#'], button");
       if (!a) return;
+      a.dataset.tailorPicked = "1";
       const text = (a.getAttribute("aria-label") || a.textContent).replace(/\s+/g, " ").trim().slice(0, 60);
       if (text) this.note(`clicked “${text}”`, a.tagName === "A" ? 2 : 1);
     });
