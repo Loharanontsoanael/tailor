@@ -41,7 +41,7 @@ dollars. With `openai/gpt-4.1-mini`, a Tailor run costs about a tenth of a cent.
 
    ```json
    "llm_router": {
-     "base_url": "https://tailor-relay.<account>.workers.dev",
+     "base_url": "https://tailor-relay.<account>.workers.dev/v1",
      "publisher_funded": true,
      "mock": false,
      "byok_router": "https://openrouter.ai/api/v1"
