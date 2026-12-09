@@ -949,6 +949,28 @@
     .enW footer .wrap { height: auto; padding: 28px 20px; }
     .enW footer .fl { flex-wrap: wrap; gap: 12px 24px; }
   }
+
+  /* tablette et petit portable */
+  @media (min-width: 761px) and (max-width: 1399px) {
+    .hero .foot { left: 48px; right: auto; bottom: 28px; flex-direction: column; gap: 4px; } .hero .foot .r { display: none; }
+    .hero .copy { left: 48px; }
+    .dT h2 { margin-left: calc(48.6% + 40px); width: calc(51.4% - 80px); font-size: 32px; }
+    .dT .live { margin: 56px 0 0; }
+    .lv .why { margin-left: 48px; margin-right: 48px; }
+    .lv .list { overflow-anchor: none; display: flex; overflow-x: auto; gap: 16px; padding: 4px 48px 8px; }
+    .lv .list > * { flex: 0 0 300px; scroll-snap-align: start; }
+    .hw13 .row { justify-content: flex-start; margin: 72px 0 0; padding: 0 48px; width: auto !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 48px; }
+    .hw13 .ex { flex: 0 0 380px; scroll-snap-align: start; }
+    .hw13 .snip { margin-left: auto; margin-right: auto; max-width: min(860px, calc(100% - 96px)); overflow-x: auto; }
+    .pwin .privacy h2 { max-width: calc(50vw - 110px); font-size: 40px; }
+    .pvA .privacy .lamp { height: auto; }
+    .pvA .privacy .lamp .dim { position: relative; inset: auto; }
+    .pvA .privacy .lamp span { position: static !important; display: block; margin: 0 0 20px; font-size: 22px; white-space: normal; }
+    .pvA .privacy .lamp span:nth-child(3n+2) { margin-left: 24%; } .pvA .privacy .lamp span:nth-child(3n) { margin-left: 10%; }
+    .asB .ascend .pen { padding-right: 290px; } .asB .ascend .pen .n { width: 250px; }
+    .asB .ascend .pen .big { font-size: 34px; }
+    .enW .end h2 { font-size: 72px; }
+  }
 </style>
 </head>
 <body>
@@ -2158,6 +2180,23 @@
     };
     const wrapF = foot.querySelector(".wrap"); wrapF.innerHTML = `<div class="fl"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span>MIT license</span><span>GitHub</span></div>`;
     draw(); addEventListener("resize", draw); addEventListener("load", draw); document.fonts && document.fonts.ready.then(draw); setTimeout(draw, 1500);
+  })();
+</script>
+<script>
+  // Hero : la forme de la fenêtre suit la largeur de l'écran (elle était dessinée pour 1440 px)
+  (() => {
+    const hero = document.querySelector(".hero"), svg = hero && hero.querySelector(".cut"), path = svg && svg.querySelector("path");
+    if (!path || !document.body.classList.contains("tcut")) return;
+    const draw = () => {
+      if (innerWidth <= 760) return;
+      const W = hero.offsetWidth, H = 900, a = 604, b = W - 302, n = Math.round(W * .486);
+      svg.setAttribute("width", W); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      // l'onglet du haut entre les liens et les boutons de la barre ; s'il n'a plus la place, le haut reste droit
+      const top = b - a >= 200 ? `H${a - 28} Q${a} 86 ${a} 58 V40 Q${a} 12 ${a + 28} 12 H${b - 28} Q${b} 12 ${b} 40 V54 Q${b} 82 ${b + 28} 82 H${W - 40} Q${W - 12} 82 ${W - 12} 110`
+                               : `H${W - 40} Q${W - 12} 86 ${W - 12} 114`;
+      path.setAttribute("d", `M0 0 H${W} V${H} H0 Z M40 86 ${top} V756 Q${W - 12} 784 ${W - 40} 784 H${n + 28} Q${n} 784 ${n} 812 V860 Q${n} 888 ${n - 28} 888 H40 Q12 888 12 860 V114 Q12 86 40 86 Z`);
+    };
+    draw(); addEventListener("resize", draw);
   })();
 </script>
 </body>
