@@ -1,0 +1,31 @@
+/* Tailor's own marks on a site. They take the site's font and text color, and add one blue. */
+.tailor-ui { --t-blue: #2440e6; font: inherit; }
+.tailor-ui i { display: inline-block; flex: none; width: 10px; height: 11px; background:
+  linear-gradient(var(--t-blue), var(--t-blue)) 0 0 / 100% 3px no-repeat,
+  linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat; }
+
+.tailor-note { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 14px; line-height: 1.4; animation: tailor-in .35s ease-out; }
+.tailor-note > span { flex: 1; opacity: .8; }
+.tailor-note b { font-weight: 700; opacity: 1; }
+.tailor-note button { flex: none; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--t-blue); cursor: pointer; }
+.tailor-note button:hover { text-decoration: underline; text-underline-offset: 3px; }
+@keyframes tailor-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .tailor-note { animation: none; } }
+
+.tailor-highlight { outline: 2px solid #2440e6; outline-offset: 4px; border-radius: 4px; }
+
+.tailor-panel { position: fixed; z-index: 2147483000; right: 16px; bottom: 16px; max-width: min(380px, calc(100vw - 32px)); color: #16171b; font: 14px/1.45 system-ui, sans-serif; }
+.tailor-panel .tp-toggle { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 10px 14px; border: 1px solid #d4d4d8; border-radius: 999px; background: #fff; color: inherit; font: 600 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 20px -10px rgba(22,23,27,.35); }
+.tailor-panel { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+.tailor-panel .tp-body { width: 100%; max-height: 70vh; overflow: auto; padding: 18px; border: 1px solid #d4d4d8; border-radius: 14px; background: #fff; box-shadow: 0 18px 40px -18px rgba(22,23,27,.35); }
+.tailor-panel .tp-body p { margin: 0 0 12px; }
+.tailor-panel .tp-h { margin-top: 16px !important; font-weight: 700; }
+.tailor-panel .tp-muted { color: #6b6e76; }
+.tailor-panel .tp-error { color: #b3261e; }
+.tailor-panel .tp-list { margin: 0 0 10px; padding-left: 18px; }
+.tailor-panel pre { margin: 0 0 8px; padding: 10px; border-radius: 8px; background: #f4f4f6; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+.tailor-panel form { display: grid; gap: 10px; }
+.tailor-panel label { display: grid; gap: 4px; font-weight: 600; }
+.tailor-panel input { padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 8px; font: inherit; font-weight: 400; }
+.tailor-panel .tp-body button { justify-self: start; padding: 8px 14px; border: 0; border-radius: 999px; background: #2440e6; color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+.tailor-panel .tp-body .tp-off, .tailor-panel .tp-body .tp-undo { margin-top: 8px; background: none; color: #2440e6; padding: 0; }

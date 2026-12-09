@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "site": "Little Oven Pizza",
+  "signals": {
+    "sections": { "menu": "#menu", "your order": "#cart", "find us": "#visit" },
+    "items": { "list": "#menu-items", "item": ".menu-item", "name": "h3" },
+    "fields": { "pickup or delivery": "#fulfillment", "the order time": "#order-time" }
+  },
+  "changes": [
+    {
+      "id": "pizza_first",
+      "kind": "move_to_top",
+      "description": "Move one pizza to the top of the menu.",
+      "list": "#menu-items",
+      "item": ".menu-item",
+      "name": "h3"
+    },
+    {
+      "id": "find_us_first",
+      "kind": "move_section",
+      "description": "Move Find us (address, opening hours, and the neighbors for rooms and boat trips) right under the welcome.",
+      "after": ".intro",
+      "targets": { "find_us": "#visit" }
+    },
+    {
+      "id": "point_out",
+      "kind": "highlight",
+      "description": "Highlight one sentence of the page.",
+      "targets": {
+        "opening_hours": { "element": "#opening-hours", "label": "Opening hours" },
+        "neighbors": { "element": "#around-note", "label": "Rooms and boat trips nearby" },
+        "allergens": { "element": "#menu > p:nth-of-type(2)", "label": "Gluten-free crust and shared kitchen" },
+        "order_time": { "element": "label[for='order-time']", "label": "When would you like it?" }
+      }
+    },
+    {
+      "id": "pickup_or_delivery",
+      "kind": "preselect",
+      "description": "Preselect pickup or delivery in the order form, unless the visitor already chose.",
+      "field": "#fulfillment",
+      "values": ["pickup", "delivery"]
+    }
+  ]
+}

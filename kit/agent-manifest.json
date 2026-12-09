@@ -1,0 +1,34 @@
+{
+  "brand": "Tailor",
+  "networks": [
+    {
+      "name": "tailor",
+      "front_man": "tailor",
+      "hocon": "./tailor.network.json",
+      "description": "Rearranges a page for one visitor, from what they do on it, using only the changes the site allows.",
+      "tags": ["adaptive-page"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "",
+    "mock": false,
+    "byok_router": ""
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Tailor contacts no other site. It runs on the visitor's own model and key, and only on this page."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./actions.js",
+    "agentTools": ["get_changes", "apply_change"]
+  }
+}
