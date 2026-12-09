@@ -977,6 +977,15 @@
 
   /* fondu au bord des rangées qui défilent, au lieu d'une coupure nette ; il disparaît du côté où la rangée est au bout */
   .fade { --fl: 0px; --fr: 0px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
+
+  /* ordinateur : les quatre cartes visibles d'un coup, décalées en hauteur ; le défilement reste pour la tablette et le téléphone */
+  @media (min-width: 1300px) {
+    .hw13 .row { overflow: visible !important; align-items: flex-start; gap: 20px !important; margin: 72px auto 0 !important; padding: 0 0 56px !important; max-width: min(1320px, calc(100% - 72px)); width: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
+    .hw13 .ex { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+    .hw13 .ex:nth-child(even) { margin-top: 56px; }
+    .hw13 .ex { padding: 22px !important; height: 352px !important; }
+    .hw13 .ex h4, .hw13 .ex h4 + span { font-size: 19px !important; line-height: 25px !important; }
+  }
 </style>
 </head>
 <body>
