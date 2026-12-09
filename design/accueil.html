@@ -974,6 +974,9 @@
     .asB .ascend .pen .big { font-size: 34px; }
     .enW .end h2 { font-size: 72px; }
   }
+
+  /* fondu au bord des rangées qui défilent, au lieu d'une coupure nette ; il disparaît du côté où la rangée est au bout */
+  .fade { --fl: 0px; --fr: 0px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
 </style>
 </head>
 <body>
@@ -2200,6 +2203,18 @@
       path.setAttribute("d", `M0 0 H${W} V${H} H0 Z M40 86 ${top} V756 Q${W - 12} 784 ${W - 40} 784 H${n + 28} Q${n} 784 ${n} 812 V860 Q${n} 888 ${n - 28} 888 H40 Q12 888 12 860 V114 Q12 86 40 86 Z`);
     };
     draw(); addEventListener("resize", draw);
+  })();
+</script>
+<script>
+  (() => {
+    const rows = [...document.querySelectorAll(".hw13 .row, .lv .list")];
+    const upd = (el) => {
+      const w = innerWidth > 760 ? 140 : 56, max = el.scrollWidth - el.clientWidth;
+      el.style.setProperty("--fl", Math.min(w, el.scrollLeft) + "px");
+      el.style.setProperty("--fr", Math.min(w, Math.max(0, max - el.scrollLeft)) + "px");
+    };
+    rows.forEach((el) => { el.classList.add("fade"); el.addEventListener("scroll", () => upd(el), { passive: true }); new ResizeObserver(() => upd(el)).observe(el); upd(el); });
+    addEventListener("load", () => rows.forEach(upd));
   })();
 </script>
 </body>
