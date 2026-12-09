@@ -42,6 +42,8 @@ function button(text, label, action) {
 function renderMenu() {
   for (const item of menu) {
     const article = element("article", undefined, "menu-item");
+    // The picture follows the pizza, not its place: Tailor may reorder the menu.
+    article.dataset.pizza = item.id;
     const heading = element("div", undefined, "item-heading");
     heading.append(element("h3", item.name), element("strong", money(item.price)));
     const actions = element("div", undefined, "item-actions");

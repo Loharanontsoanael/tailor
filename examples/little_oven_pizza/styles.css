@@ -171,11 +171,11 @@ p { margin: 12px 0; text-wrap: pretty; }
   background: var(--paper-deep) center / 86% no-repeat;
 }
 .menu-item > * { grid-column: 2; }
-/* The pictures follow the menu order in script.js. */
-.menu-item:nth-child(1)::before { background-image: url("img/pizza-margherita.svg"); }
-.menu-item:nth-child(2)::before { background-image: url("img/pizza-pepperoni.svg"); }
-.menu-item:nth-child(3)::before { background-image: url("img/pizza-garden-veggie.svg"); }
-.menu-item:nth-child(4)::before { background-image: url("img/pizza-roasted-veg.svg"); }
+/* Each picture belongs to its pizza (data-pizza, set in script.js), wherever the menu puts it. */
+.menu-item[data-pizza="margherita"]::before { background-image: url("img/pizza-margherita.svg"); }
+.menu-item[data-pizza="pepperoni"]::before { background-image: url("img/pizza-pepperoni.svg"); }
+.menu-item[data-pizza="garden"]::before { background-image: url("img/pizza-garden-veggie.svg"); }
+.menu-item[data-pizza="vegan"]::before { background-image: url("img/pizza-roasted-veg.svg"); }
 .menu-item p { margin: 4px 0; }
 .item-heading, .item-actions, .cart-line, .total { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .item-heading { align-items: baseline; }

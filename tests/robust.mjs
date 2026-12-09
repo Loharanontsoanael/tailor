@@ -64,6 +64,16 @@ const checks = [
     const offered = await p.evaluate(() => JSON.stringify(window.tailor.changes.catalog()));
     assert.ok(!offered.includes("garden-veggie"), "an undone change is still offered to the model");
   }],
+  ["each pizza keeps its own picture when Tailor moves it", async () => {
+    const p = await open();
+    const pic = () => p.evaluate(() => [...document.querySelectorAll("#menu-items .menu-item")].map((el) => [el.querySelector("h3").textContent, getComputedStyle(el, "::before").backgroundImage.split("/").pop().replace(/[")]/g, "")]));
+    const before = Object.fromEntries(await pic());
+    await p.evaluate(() => window.tailor.changes.apply("pizza_first", "garden-veggie", "because you selected “gluten-free”"));
+    const after = await pic();
+    assert.equal(after[0][0], "Garden Veggie");
+    for (const [name, img] of after) assert.equal(img, before[name], `${name} shows ${img}`);
+    assert.ok(after.every(([, img]) => img.endsWith(".svg")), "a pizza has no picture");
+  }],
   ["a model that takes too long is dropped, and its late answer changes nothing", async () => {
     const p = await open();
     await p.evaluate(() => { window.tailor.RUN.timeoutMs = 5; });
