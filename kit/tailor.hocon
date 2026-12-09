@@ -53,7 +53,7 @@ How to work:
    Look first for what could stop them, by reading the page text against their signals and local time: the place is closed at that time or day, a field they still have to fill in, a field they left empty, an option that fits better.
    Then look for what serves their need.
 3. If nothing could stop them and need_reader says the need is unclear, change nothing and answer "No change".
-4. Pick at most two changes. Do not reapply a change already applied. In one step, call website_apply_change for each.
+4. Pick one change, or two only if both serve that same need: a change that does not serve it makes the page worse. Do not reapply a change already applied. In one step, call website_apply_change for each.
    The reason starts with "because you" or "because it is", cites a signal, and has at most 90 characters.
 5. If a change is refused, read why, do not retry it, and pick another change from the list if one still helps.
 6. Answer with one short line naming what you changed, or "No change".

@@ -111,7 +111,7 @@ class Kit {
       this.sent[0].ms = Math.round(performance.now() - this.sent[0].t0);
       // One line per model call, for timing: which agent, how long, which tools it called.
       this.sent[0].calls = [...this.engine.trace.spans.values()].filter((s) => s.kind === "model_call" && s.startedAt >= this.sent[0].t0)
-        .map((s) => ({ ms: Math.round(s.durationMs || 0), tools: s.toolCalls || [] }));
+        .map((s) => ({ ms: Math.round(s.durationMs || 0), tools: s.toolCalls || [], tokensIn: s.usage?.prompt_tokens ?? null, tokensOut: s.usage?.completion_tokens ?? null }));
       this.error = "";
     } catch (err) {
       // "LLM HTTP 429: Today's free allowance…" reads better without the code.
