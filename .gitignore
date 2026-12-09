@@ -14,3 +14,4 @@ design/polices-texte/
 design/inspi-*/
 node_modules/
 .env.local
+dist/

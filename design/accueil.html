@@ -28,7 +28,8 @@
 
   nav.over { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 80px; padding: 0 48px; background: none; border: 0; }
   /* Header en coins inversés : la photo est une fenêtre arrondie dans la page blanche, le menu et les boutons sont dans deux onglets blancs */
-  nav.over a { color: var(--body); }
+  nav.over a { color: var(--body); text-decoration: none; }
+  nav.over a:hover { color: var(--ink); }
   nav.over .logo { color: var(--ink); }
   nav.over .logo i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.6' height='14.8' viewBox='0 0 13.6 14.8'%3E%3Crect width='13.6' height='4' rx='2' fill='%232440e6'/%3E%3Crect x='5.1' y='5.3' width='3.4' height='9.5' rx='.4' fill='%2316171b'/%3E%3C/svg%3E") center / contain no-repeat; }
   nav.over .light { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(28, 23, 17, .18); }
@@ -57,6 +58,7 @@
   .hero .lead { margin: 26px 0 34px; width: 520px; font-size: 19px; line-height: 29px; color: rgba(242, 233, 223, .74); }
   .hero .row { justify-content: flex-start; }
   .hero .pill { height: 52px; padding: 0 24px; }
+  a.pill, a.btn { text-decoration: none; }
   .hero .dark { background: var(--cream); color: var(--ink); }
   .hero .light { background: none; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
   .row { display: flex; gap: 12px; justify-content: center; }
@@ -989,8 +991,8 @@
 </style>
 </head>
 <body>
-<nav class="over"><span class="logo" aria-label="Tailor"><i></i>ailor</span><a>How it works</a><a>Measurements</a><a>Privacy</a><a>Spec</a>
-  <span class="navr"><span class="pill sm light">GitHub</span><span class="pill sm dark">Add it to your site</span></span></nav>
+<nav class="over"><span class="logo" aria-label="Tailor"><i></i>ailor</span><a href="#how">How it works</a><a href="#measure">Measurements</a><a href="#privacy">Privacy</a><a href="https://github.com/Loharanontsoanael/tailor#readme">Spec</a>
+  <span class="navr"><a class="pill sm light" href="https://github.com/Loharanontsoanael/tailor">GitHub</a><a class="pill sm dark" href="#end">Add it to your site</a></span></nav>
 
 <section class="hero" id="hero">
   <div class="photo"></div><div class="grain"></div>
@@ -998,8 +1000,8 @@
     M40 86 H576 Q604 86 604 58 V40 Q604 12 632 12 H1110 Q1138 12 1138 40 V54 Q1138 82 1166 82 H1400 Q1428 82 1428 110 V860 Q1428 888 1400 888 H40 Q12 888 12 860 V114 Q12 86 40 86 Z"/></svg>
   <div class="foot"><span><b>Open source</b> MIT license</span><span><b>Built on</b> Open Agentic Web, MVP Profile 0.3</span><span class="r">Photo: Pexels</span></div>
   <div class="copy"><h1>Pages that rearrange themselves for whoever is reading.</h1>
-  <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, on their own key, and every change can be undone.</p>
-  <div class="row"><span class="pill dark">Try it on Little Oven Pizza</span><span class="pill light">Read the spec</span></div></div>
+  <p class="lead">Tailor lets a site's agents reshape the page around what each visitor is looking for. It runs in their browser, and every change can be undone.</p>
+  <div class="row"><a class="pill dark" href="/pizza/">Try it on Little Oven Pizza</a><a class="pill light" href="https://github.com/Loharanontsoanael/tailor#readme">Read the spec</a></div></div>
 </section>
 
 <section class="tile" id="demo">
@@ -1071,16 +1073,16 @@
   <div>
     <p>Sentient Ascend showed that software could search for a better web page than a designer would draw, as long as a designer sets the space it searches in. It needed thousands of tracked visitors and a central server to learn.</p>
     <p>Tailor keeps the designer's space and drops the tracking. It adapts to one visitor at a time, in their browser, and says why each time.</p>
-    <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a>Read the paper</a></p>
+    <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11387">Read the paper</a></p>
   </div>
 </div></section>
 
 <section class="end" id="end">
   <h2>Add Tailor to your site.</h2>
   <p class="lead">Open source under the MIT license. Built for the Open Agentic Web, MVP Profile 0.3.</p>
-  <div class="row"><span class="pill dark">Add it to your site</span><span class="pill light">See the code on GitHub</span></div>
+  <div class="row"><a class="pill dark" href="https://github.com/Loharanontsoanael/tailor#add-tailor-to-a-site">Add it to your site</a><a class="pill light" href="https://github.com/Loharanontsoanael/tailor">See the code on GitHub</a></div>
 </section>
-<footer><div class="wrap"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span class="r">MIT license</span><span>GitHub</span></div></footer>
+<footer><div class="wrap"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span class="r">MIT license</span><a href="https://github.com/Loharanontsoanael/tailor">GitHub</a></div></footer>
 
 <script>
   // ?only=demo montre une seule section, pour les captures séparées.
@@ -1094,7 +1096,7 @@
   const hero = document.querySelector(".hero");
   if (hero && h === "B") {
     // Le hero s'adapte lui-même au visiteur : la page fait la démo de Tailor.
-    hero.querySelector(".row").innerHTML = '<span class="pill dark">Read the spec</span><span class="pill light">Try it on Little Oven Pizza</span>';
+    hero.querySelector(".row").innerHTML = '<a class="pill dark" href="https://github.com/Loharanontsoanael/tailor#readme">Read the spec</a><a class="pill light" href="/pizza/">Try it on Little Oven Pizza</a>';
     hero.insertAdjacentHTML("beforeend", '<p class="tailored mono"><b>This page was rearranged for you.</b> You came from the Open Agentic Web list, so the spec is first. <kbd>⌘Z</kbd> <u>Undo</u></p>');
   }
   if (hero && h === "C") {
@@ -1162,7 +1164,7 @@
     demo.innerHTML = `<div class="blk"><div class="pg"></div>
       <div class="txt"><h2>One menu, rearranged for the visitor who reads allergens.</h2>
       <p>This visitor opened the allergens on three pizzas, then searched the page for “gluten”. Tailor moved the pizza they can eat to the top, said why, and kept Undo one click away.</p>
-      <span class="pill dark">Try it on Little Oven Pizza</span></div>
+      <a class="pill dark" href="/pizza/">Try it on Little Oven Pizza</a></div>
       <div class="foot"><span><b>Signals</b> three allergen panels, one search</span><span><b>Sent to the model</b> a short summary, no identity</span><span><b>Undo</b> any time</span></div></div>`;
   }
 
@@ -1752,7 +1754,7 @@
           <div class="plot">${draw(7)}</div><div class="xl"><span>Arrival</span><span>Time on the page</span></div>
           </div>
         <div class="tasks">${tasks.map((t, i) => `<div class="tk${i ? "" : " on"}" data-i="${i}"><h4>${short[i]}</h4><p>${may[i]}</p></div>`).join("")}</div>
-        <div class="ft"><span>Runs, scripts and raw logs are published on GitHub as they are measured.</span><a>See every run</a></div></div>`;
+        <div class="ft"><span>Runs, scripts and raw logs are published on GitHub as they are measured.</span><a href="https://github.com/Loharanontsoanael/tailor/tree/main/tests">See every run</a></div></div>`;
       const plot = ms.querySelector(".plot");
       ms.querySelectorAll(".tk").forEach((c) => c.addEventListener("click", () => {
         ms.querySelectorAll(".tk").forEach((x) => x.classList.toggle("on", x === c));
@@ -1765,7 +1767,7 @@
       const what = ["fewer clicks to find it", "less time to order", "fewer clicks to find them", "less time to find one", "fewer clicks to switch"];
       ms.innerHTML = `<div class="band"><h2>Measured on five tasks, with and without Tailor.</h2>
         <p class="lead">Each task is run by people and by scripted visitors on Little Oven Pizza. We publish every run, including the ones where Tailor made things worse.</p>
-        <span class="btn">See every run on GitHub</span>
+        <a class="btn" href="https://github.com/Loharanontsoanael/tailor/tree/main/tests">See every run on GitHub</a>
         ${mq === "8" ? (() => {
           // courbes d'illustration : part cumulée des visiteurs qui ont fini la tâche ; à remplacer par les vraies séries
           const W = 1296, H = 240;
@@ -2015,7 +2017,7 @@
           ["Can I pick it up instead?", "Tailor brings the pickup option forward."]];
         const box = document.createElement("div"); box.className = "quotes";
         box.innerHTML = q.map(([a, b], i) => `<figure class="q q${i + 1}"><blockquote>“${a}”</blockquote><figcaption>${b}</figcaption></figure>`).join("")
-          + `<p class="qend">No results yet. The first runs are being measured, and each one will be published here and on GitHub, with its raw logs. <a>See the test plan</a></p>`;
+          + `<p class="qend">No results yet. The first runs are being measured, and each one will be published here and on GitHub, with its raw logs. <a href="https://github.com/Loharanontsoanael/tailor/tree/main/tests">See the test plan</a></p>`;
         pn.before(box);
       }
       if (ch === "N") {
@@ -2032,7 +2034,7 @@
         const stack = document.createElement("div"); stack.className = "stack"; pn.before(stack); stack.append(pn);
         const head = document.createElement("div"); head.className = "phead";
         head.innerHTML = `<h3 class="pt"></h3><p class="pm"></p><span class="stamp">Sample data</span>`; pn.prepend(head);
-        const src = document.createElement("p"); src.className = "psrc"; src.innerHTML = `<span>Runs on Little Oven Pizza, by people and scripted visitors. Raw logs on GitHub.</span><a>See every run</a>`; pn.append(src);
+        const src = document.createElement("p"); src.className = "psrc"; src.innerHTML = `<span>Runs on Little Oven Pizza, by people and scripted visitors. Raw logs on GitHub.</span><a href="https://github.com/Loharanontsoanael/tailor/tree/main/tests">See every run</a>`; pn.append(src);
         let order = [0, 1, 2, 3, 4];
         const show = () => {
           const f = order[0]; tks[f].click();
@@ -2141,7 +2143,7 @@
         <p class="n n2">Tailor drops this. It adapts to one visitor at a time, in their browser, and says why each time.</p>
         <svg class="ink"></svg>
       </div>
-      <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a>Read the paper</a></p>`;
+      <p class="ref">Miikkulainen, Iscoe, Shagrin and others, “Sentient Ascend: AI-Based Massively Multivariate Conversion Rate Optimization”, AAAI 2018. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11387">Read the paper</a></p>`;
     const pen = sec.querySelector(".pen"), svg = pen.querySelector(".ink");
     // un trait à main levée : de petites ondulations fixes, pour que le dessin reste le même à chaque chargement
     const wob = (i) => Math.sin(i * 12.9898) * 1.6;
@@ -2175,7 +2177,7 @@
       <p class="lead">Two lines in your page, and a list of the changes you allow. Open source under the MIT license, built for the Open Agentic Web, MVP Profile 0.3.</p>
       <pre class="code">&lt;${k("script")} ${k("type")}=${st('"module"')} ${k("src")}=${st('"https://tailor.example/kit.js"')}&gt;&lt;/${k("script")}&gt;
 &lt;${k("link")} ${k("rel")}=${st('"tailor-changes"')} ${k("href")}=${st('"/tailor.json"')}&gt;</pre>
-      <div class="act"><span class="pill dark">Add it to your site</span><span class="pill ghost">See the code on GitHub</span><button class="copy" type="button">Copy the two lines</button></div></div>`;
+      <div class="act"><a class="pill dark" href="https://github.com/Loharanontsoanael/tailor#add-tailor-to-a-site">Add it to your site</a><a class="pill ghost" href="https://github.com/Loharanontsoanael/tailor">See the code on GitHub</a><button class="copy" type="button">Copy the two lines</button></div></div>`;
     end.append(foot);
     const cp = end.querySelector(".copy");
     cp.onclick = () => { navigator.clipboard?.writeText(end.querySelector(".code").textContent).then(() => { cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy the two lines", 1600); }); };
@@ -2193,7 +2195,7 @@
       d += `V${m + r} Q${m} ${m} ${m + r} ${m} Z`;
       path.setAttribute("d", d);
     };
-    const wrapF = foot.querySelector(".wrap"); wrapF.innerHTML = `<div class="fl"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span>MIT license</span><span>GitHub</span></div>`;
+    const wrapF = foot.querySelector(".wrap"); wrapF.innerHTML = `<div class="fl"><span class="logo" aria-label="Tailor"><i></i>ailor</span><span>Open Agentic Web Challenge 2027</span><span>MIT license</span><a href="https://github.com/Loharanontsoanael/tailor">GitHub</a></div>`;
     draw(); addEventListener("resize", draw); addEventListener("load", draw); document.fonts && document.fonts.ready.then(draw); setTimeout(draw, 1500);
   })();
 </script>
