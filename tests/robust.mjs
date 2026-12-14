@@ -3,17 +3,19 @@
 //   node tests/robust.mjs
 import { spawn } from "node:child_process";
 import { createConnection } from "node:net";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const SITE = 8101, STUB = 8102, RELAY = 8103, SITE2 = 8104;
-for (const port of [SITE, STUB, RELAY, SITE2]) {
+const SITE = 8101, STUB = 8102, RELAY = 8103, SITE2 = 8104, PLAIN = 8105;
+for (const port of [SITE, STUB, RELAY, SITE2, PLAIN]) {
   const busy = await new Promise((r) => { const c = createConnection(port, "127.0.0.1"); c.on("connect", () => { c.destroy(); r(true); }); c.on("error", () => r(false)); });
   if (busy) { console.error(`Port ${port} is already in use.`); process.exit(2); }
 }
 const procs = [
   spawn("node", ["tools/serve.mjs", "--port", String(SITE)]),
   spawn("node", ["tools/stub-model.mjs", "--port", String(STUB)]),
+  spawn("node", ["tools/stub-model.mjs", "--port", String(PLAIN), "--no-effort"]),
   // A relay that lets nobody through: its limit is 0 calls a minute.
   spawn("node", ["tools/relay-local.mjs", "--port", String(RELAY), "--origin", `http://127.0.0.1:${SITE2}`, "--upstream", `http://127.0.0.1:${STUB}/v1`, "--per-minute", "0"]),
   spawn("node", ["tools/serve.mjs", "--port", String(SITE2), "--relay", `http://127.0.0.1:${RELAY}/v1`]),
@@ -28,9 +30,11 @@ async function open(opts = {}) {
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 860 }, ...(opts.mobile && { isMobile: true, hasTouch: true, deviceScaleFactor: 3 }) });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(e.message));
+  // A Wednesday evening: on a real Monday, Tailor rightly points to the closing day instead.
+  await p.clock.setFixedTime(new Date("2026-12-09T18:00:00"));
   if (!opts.noKey) {
     const now = new Date().toISOString();
-    await p.addInitScript(([port, n]) => localStorage.setItem("nsweb-byok-profiles-v1", JSON.stringify({ version: 1, selectedId: "v", updatedAt: n, profiles: [{ id: "v", name: "t", key: "test-key", model: "tailor-stub", router: `http://127.0.0.1:${port}/v1`, runner: false, updatedAt: n }] })), [STUB, now]);
+    await p.addInitScript(([port, n]) => localStorage.setItem("nsweb-byok-profiles-v1", JSON.stringify({ version: 1, selectedId: "v", updatedAt: n, profiles: [{ id: "v", name: "t", key: "test-key", model: "tailor-stub", router: `http://127.0.0.1:${port}/v1`, runner: false, updatedAt: n }] })), [opts.model || STUB, now]);
   }
   await p.goto(`http://127.0.0.1:${opts.site || SITE}/`);
   await p.waitForFunction(() => window.tailor?.changes);
@@ -109,6 +113,35 @@ const checks = [
     const msg = await p.textContent(".tp-error");
     assert.match(msg, /Too many requests from this visitor/);
     assert.doesNotMatch(msg, /LLM HTTP/);
+  }],
+  ["the panel names the model the site pays for", async () => {
+    const p = await open({ site: SITE2, noKey: true });
+    await p.waitForFunction(() => window.tailor.engine);
+    await p.click(".tp-toggle");
+    const model = JSON.parse(readFileSync("kit/tailor.network.json", "utf8")).llm_config.model_name;
+    assert.ok((await p.textContent(".tp-lead")).includes(model), await p.textContent(".tp-lead"));
+  }],
+  ["a pasted key fills in its provider, and keeps what the visitor typed", async () => {
+    const p = await open({ noKey: true });
+    await p.click(".tp-toggle");
+    const pasted = async (key) => {
+      await p.fill(".tp-form [name=key]", key);
+      await p.waitForFunction(() => document.querySelector(".tp-provider").textContent);
+      await p.waitForTimeout(100);
+      return p.evaluate(() => ["router", "model"].map((n) => document.querySelector(`.tp-form [name=${n}]`).value).join(" "));
+    };
+    assert.equal(await pasted("otk_v1_eu_test"), "https://eu.api.otari.ai/api/v1 alibaba/qwen3.8-flash");
+    assert.equal(await pasted("gsk_test"), "https://api.groq.com/openai/v1 openai/gpt-oss-120b");
+    assert.equal(await pasted("sk-or-v1-test"), "https://openrouter.ai/api/v1 openai/gpt-4.1-mini");
+    await p.fill(".tp-form [name=model]", "my-model");
+    assert.equal(await pasted("sk-proj-test"), "https://api.openai.com/v1 my-model");
+  }],
+  ["a model that takes no reasoning setting still works", async () => {
+    const p = await open({ model: PLAIN });
+    await glutenVisit(p);
+    await p.waitForFunction(() => document.querySelectorAll(".tailor-note").length === 2, null, { timeout: 10000 });
+    const log = await (await fetch(`http://127.0.0.1:${PLAIN}/log`)).json();
+    assert.equal(log.filter((l) => l.refused).length >= 1, true);
   }],
   ["on a phone, nothing overflows and the panel fits the screen", async () => {
     const p = await open({ viewport: { width: 390, height: 844 }, mobile: true });

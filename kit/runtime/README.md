@@ -35,7 +35,8 @@ Edited files. Each one has a line near its top saying that it was changed:
   as `max_tokens`. Without it, OpenRouter reserves the model's whole output window against
   the key's credit and refuses small keys with HTTP 402. They also pass
   `llm_config.reasoning_effort` (`reasoning.effort` on OpenRouter), so a page that must
-  react within seconds can ask a reasoning model to think briefly.
+  react within seconds can ask a reasoning model to think briefly. When a provider refuses
+  that setting with HTTP 400, `llm.js` asks again without it.
 
 - `runner.js` offers each local-only action listed in the manifest's `actions.agentTools`
   as a `website_<name>` tool and runs it through the site's action registry. Actions with

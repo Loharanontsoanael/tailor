@@ -21,6 +21,8 @@ const RUN = {
 };
 const DEFAULT_ROUTER = "https://openrouter.ai/api/v1";
 const DEFAULT_MODEL = "openai/gpt-4.1-mini";
+// The runtime knows each provider's address and a model that works; on these two, take the one Tailor was tested with.
+const TESTED = { "https://openrouter.ai/api/v1": DEFAULT_MODEL, "https://api.openai.com/v1": "gpt-4.1-mini" };
 
 class Kit {
   constructor() {
@@ -53,6 +55,8 @@ class Kit {
       const r = (await (await fetch(`${BASE}/agent-manifest.json`)).json()).llm_router || {};
       this.funded = r.publisher_funded === true && r.mock !== true && !!r.base_url;
     } catch { this.funded = false; }
+    // The panel names the model the site pays for.
+    if (this.funded) this.siteModel = await fetch(`${BASE}/tailor.network.json`).then((r) => r.json()).then((n) => n.llm_config.model_name).catch(() => "the site's model");
     this.mountPanel();
     if (this.wanted()) await this.connect();
   }
@@ -66,6 +70,17 @@ class Kit {
   setup() {
     const t = loadTabByokSetup(getSelectedByokProfile());
     return { key: t.key || "", router: t.router || DEFAULT_ROUTER, model: t.model || DEFAULT_MODEL };
+  }
+
+  // A pasted key says who issued it: fill in that provider's address and model, unless the visitor typed their own.
+  async recognizeKey(form) {
+    const { providerForApiKey } = await import("./runtime/ui.js");
+    const p = providerForApiKey(form.elements.key.value), say = form.querySelector(".tp-provider");
+    say.textContent = p ? `${p.name} key.` : "";
+    if (!p) return;
+    const fill = (name, value) => { const el = form.elements[name]; if (!el.dataset.typed) el.value = value; };
+    fill("router", p.router);
+    fill("model", TESTED[p.router] || p.model);
   }
 
   async connect() {
@@ -164,29 +179,36 @@ class Kit {
     if (body.hidden) return;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const changes = state.changes?.applied || [];
-    const site = this.paidBySite();
+    const site = this.paidBySite(), model = site ? this.siteModel : s.model;
     const form = `
         <form class="tp-form">
+          <label>API key<input name="key" type="password" autocomplete="off" required></label>
+          <p class="tp-muted tp-provider" role="status"></p>
           <label>Provider URL<input name="router" value="${esc(s.router)}" required></label>
           <label>Model<input name="model" value="${esc(s.model)}" required></label>
-          <label>API key<input name="key" type="password" autocomplete="off" required></label>
           <button type="submit">${site || this.funded ? "Use my own key" : "Turn on Tailor"}</button>
           <p class="tp-muted">Your key stays in this browser and is sent only to the provider above.</p>
         </form>`;
     body.innerHTML = `
       <p class="tp-lead">Tailor rearranges this page for you, from what you do on it. ${site
-        ? `It runs in your browser, and this site pays for the AI model: a short summary with no identity goes through the site's relay to ${esc(s.model)}. Nothing else leaves the page.`
+        ? `It runs in your browser, and this site pays for the AI model: a short summary with no identity goes through the site's relay to ${esc(model)}. Nothing else leaves the page.`
         : `It runs in your browser, on your own AI key. Only a short summary with no identity goes to the model you pick, and nothing goes to Tailor or to this site.`}</p>
       ${on ? `
         <p class="tp-h">Changes on this page</p>
         ${changes.length ? `<ul class="tp-list">${changes.map((a) => `<li>${esc(a.label)}: ${esc(a.reason)}</li>`).join("")}</ul><button type="button" class="tp-undo">Undo all</button>` : `<p class="tp-muted">None yet.</p>`}
-        <p class="tp-h">Sent to ${esc(s.model)}${site ? ", paid for by this site" : ""}</p>
+        <p class="tp-h">Sent to ${esc(model)}${site ? ", paid for by this site" : ""}</p>
         ${this.sent.length ? this.sent.map((x) => `<pre>${esc(x.text)}</pre>${x.answer ? `<p class="tp-muted">Answer: ${esc(x.answer)}</p>` : ""}`).join("") : `<p class="tp-muted">Nothing yet.</p>`}
         ${site ? `<button type="button" class="tp-off">Turn off Tailor</button><details class="tp-own"><summary>Use my own key</summary>${form}</details>` : `<button type="button" class="tp-off">Turn off and delete my key</button>`}` : `
         ${this.funded ? `<button type="button" class="tp-on">Turn on Tailor, paid for by this site</button><details class="tp-own"><summary>Or use my own key</summary>${form}</details>` : form}`}
       ${this.error ? `<p class="tp-error" role="alert">${esc(this.error)}</p>` : ""}`;
-    body.querySelector(".tp-form")?.addEventListener("submit", async (e) => {
+    const keyForm = body.querySelector(".tp-form");
+    keyForm?.addEventListener("input", (e) => {
+      if (e.target.name === "key") this.recognizeKey(keyForm);
+      else e.target.dataset.typed = "1";
+    });
+    keyForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      await this.recognizeKey(keyForm);
       const f = new FormData(e.target);
       upsertByokProfile({ name: "Tailor", router: String(f.get("router")).trim(), model: String(f.get("model")).trim(), key: String(f.get("key")).trim() });
       this.setOff(false);

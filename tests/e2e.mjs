@@ -26,6 +26,8 @@ const check = async (name, fn) => {
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  // A Wednesday evening: on a real Monday, Tailor rightly points to the closing day instead.
+  await page.clock.setFixedTime(new Date("2026-12-09T18:00:00"));
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });

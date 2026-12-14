@@ -5,6 +5,8 @@ import { createServer } from "node:http";
 
 const port = Number(process.argv[process.argv.indexOf("--port") + 1]) || 8095;
 const log = [];
+// --no-effort: refuse reasoning_effort, as models without reasoning do.
+const NO_EFFORT = process.argv.includes("--no-effort");
 
 // Which task the signals point to, and the changes that serve it.
 const RULES = [
@@ -46,7 +48,12 @@ createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c));
   req.on("end", () => {
-    const { messages = [], tools = [], max_tokens } = JSON.parse(body || "{}");
+    const { messages = [], tools = [], max_tokens, reasoning_effort } = JSON.parse(body || "{}");
+    if (NO_EFFORT && reasoning_effort) {
+      log.push({ refused: "reasoning_effort" });
+      res.writeHead(400, { ...cors, "Content-Type": "application/json" }).end(JSON.stringify({ error: { message: "Unrecognized request argument supplied: reasoning_effort" } }));
+      return;
+    }
     const d = decide(messages, tools);
     log.push({ auth: !!req.headers.authorization, maxTokens: max_tokens, tools: tools.map((t) => t.function.name), lastUser: messages.filter((m) => m.role === "user").at(-1)?.content?.slice(0, 400), decision: d });
     res.writeHead(200, { ...cors, "Content-Type": "text/event-stream" });

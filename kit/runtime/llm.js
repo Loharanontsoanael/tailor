@@ -51,6 +51,9 @@ export function browserMockCompletion(messages = [], tools = []) {
 // BYOK key is never put in the URL and is sent only to the chosen router as
 // Authorization.
 
+// Provider and model pairs that refused reasoning_effort, for as long as the page is open.
+const noEffort = new Set();
+
 export class LlmClient {
   constructor({ baseUrl, apiKey, trace, mock, publisherFunded }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
@@ -96,7 +99,7 @@ export class LlmClient {
     // OpenRouter names it reasoning.effort; OpenAI-style routers take reasoning_effort.
     if (["minimal", "low", "medium", "high"].includes(reasoningEffort)) {
       if (hostOf(this.baseUrl) === "openrouter.ai") body.reasoning = { effort: reasoningEffort };
-      else body.reasoning_effort = reasoningEffort;
+      else if (!noEffort.has(`${this.baseUrl} ${model}`)) body.reasoning_effort = reasoningEffort;
     }
     if (tools && tools.length) {
       body.tools = tools;
@@ -130,14 +133,25 @@ export class LlmClient {
       if (hostOf(this.baseUrl) === "api.anthropic.com") {
         headers["anthropic-dangerous-direct-browser-access"] = "true";
       }
-      const resp = await fetch(`${this.baseUrl}/chat/completions`, {
+      const post = () => fetch(`${this.baseUrl}/chat/completions`, {
         method: "POST",
         headers,
         body: JSON.stringify(body),
         signal,
       });
+      let resp = await post(), refusal = null;
+      if (resp.status === 400 && body.reasoning_effort) {
+        refusal = await resp.text().catch(() => "");
+        // Some models take no effort setting, or not this level: ask again without it, and remember.
+        if (/reasoning/i.test(refusal)) {
+          noEffort.add(`${this.baseUrl} ${model}`);
+          delete body.reasoning_effort;
+          refusal = null;
+          resp = await post();
+        }
+      }
       if (!resp.ok) {
-        const txt = await resp.text().catch(() => "");
+        const txt = refusal ?? (await resp.text().catch(() => ""));
         // A publisher-funded router's plain-text refusal (its free allowance is used
         // up, say) is written for the visitor, so show it as it is. The trace keeps the
         // status, and an empty body falls back to the usual message.
