@@ -111,7 +111,7 @@ left empty; never what was typed).
 
 ```
 npm install
-npm test          # 33 checks with a scripted model, no key and no bill
+npm test          # 36 checks with a scripted model, no key and no bill
 npm run test:real # the five tasks with a real model; needs OPENROUTER_API_KEY in .env.local
 ```
 
