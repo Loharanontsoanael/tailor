@@ -16,16 +16,23 @@ page calls the Worker with no key; the Worker adds the site's key and forwards t
   `DAILY` namespace, more than 60 calls a day.
 - The browser's `Authorization` header: only the site's key reaches the provider.
 
-When a limit is hit, or the site's credit runs out, the visitor sees a plain message in
-the Tailor panel and can add their own key.
+When a limit is hit, the site's credit runs out, or a free plan's quota is reached, the
+visitor sees a plain message in the Tailor panel and can add their own key.
 
-The Origin check stops other web pages, not scripts. The real cap is the credit limit on
-the provider key itself: give the relay its own OpenRouter key, with a limit of a few
-dollars. With `openai/gpt-4.1-mini`, a Tailor run costs about a tenth of a cent.
+The Origin check stops other web pages, not scripts. The real cap is on the provider key
+itself. Any OpenAI-compatible provider works (`PROVIDER_URL`):
+
+- Groq's free plan, with no card: `openai/gpt-oss-120b`, 100 calls a day since 14 December 2026 and 8,000 tokens
+  a minute. A Tailor run is about 5 calls and 7,000 tokens, so one run a minute and 20 a day. This
+  is what the demo uses.
+- OpenRouter, with a key limited to a few dollars: `openai/gpt-4.1-mini` costs about a
+  fifth of a cent a run, with no per-minute cap.
+
+The relay passes on the provider's `x-ratelimit-*` headers, so the site can see how much is left.
 
 ## Put it online
 
-1. In OpenRouter, create a key for the relay only, with a credit limit.
+1. With the provider, create a key for the relay only, with a limit if it has one.
 2. In `wrangler.toml`, set `ALLOWED_ORIGINS` to the site's origin.
 3. From this folder:
 

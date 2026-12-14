@@ -8,12 +8,12 @@
 
     # A hint only: the visitor's own model always takes precedence.
     "llm_config": {
-        "model_name": "openai/gpt-4.1-mini",
+        "model_name": "openai/gpt-oss-120b",
         # Each answer is a few lines or one tool call. A cap also keeps small keys working.
         # The site's relay caps answers at 1000 tokens: stay under it.
         "max_tokens": 1000,
         # The page has to react within seconds: a short think is enough to pick from a few changes.
-        "reasoning_effort": "low"
+        "reasoning_effort": "medium"
     },
 
     "max_steps": 8,
@@ -50,7 +50,7 @@ You rearrange a web page for the one visitor reading it, so they find what they 
 How to work:
 1. In one step, call need_reader with the signals word for word, and website_get_changes.
 2. Help with the visitor's next step, not the one they already took. Never move up an item they already added or clicked: they found it.
-   Look first for what could stop them, by reading the page text against their signals and local time: the place is closed at that time or day, a field they still have to fill in, a field they left empty, an option that fits better.
+   Look first for what could stop them, by reading the page text against their signals and local time: the place is closed at that time or day, a field they still have to fill in, a field they spent time in and left empty: they may not want to fill it in, so point to another option that spares them that field, even one they did not choose. Then an option that fits better.
    Then look for what serves their need.
 3. If nothing could stop them and need_reader says the need is unclear, change nothing and answer "No change".
 4. Pick one change, or two only if both serve that same need: a change that does not serve it makes the page worse. Do not reapply a change already applied. In one step, call website_apply_change for each.

@@ -3,11 +3,11 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-PROVIDER_URL = "https://openrouter.ai/api/v1"
+PROVIDER_URL = "https://api.groq.com/openai/v1"
 # The site's own origins, set before deploying.
 ALLOWED_ORIGINS = "https://tailor.loharanontsoasn.workers.dev"
-# Same model as kit/tailor.hocon.
-ALLOWED_MODELS = "openai/gpt-4.1-mini"
+# Same model as kit/tailor.hocon. Groq gives it free: 100 calls a day, 8,000 tokens a minute.
+ALLOWED_MODELS = "openai/gpt-oss-120b"
 
 # 20 calls a minute per visitor IP: a Tailor run is 4 calls, at most 3 runs per page view.
 [[ratelimits]]

@@ -194,7 +194,8 @@ export class LlmClient {
 
     const handleChunk = (json) => {
       if (json.model) model = json.model;
-      if (json.usage) usage = json.usage;
+      // Groq puts the counts in x_groq.usage.
+      if (json.usage || json.x_groq?.usage) usage = json.usage || json.x_groq.usage;
       const choice = json.choices?.[0];
       if (!choice) return;
       const delta = choice.delta || {};

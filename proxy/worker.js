@@ -15,6 +15,9 @@ const MAX_TOKENS = 1000;     // per answer; Tailor's longest answer is two tool 
 const PER_DAY = 60;          // calls per visitor IP per day, if DAILY is bound (a run is 4 calls)
 const OUT_OF_ALLOWANCE = "Today's free allowance for Tailor on this site is used up. To keep going, add your own key in the Tailor panel.";
 
+const BUSY = "Tailor has reached this site's limit for now. Try again in a minute, or add your own key in the Tailor panel.";
+// The provider's quota counters, so the site owner can see how much is left.
+const quota = (up) => Object.fromEntries([...up.headers].filter(([k]) => k.startsWith("x-ratelimit-") || k === "retry-after"));
 const list = (v) => String(v || "").split(",").map((s) => s.trim()).filter(Boolean);
 
 function cors(origin, env) {
@@ -59,6 +62,7 @@ export default {
       } catch {}
     }
 
+    const providerUrl = String(env.PROVIDER_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
     // Only the fields the runtime sends; the relay sets the length cap itself.
     const out = {
       model: body.model,
@@ -67,13 +71,17 @@ export default {
       max_tokens: Math.min(Number.isInteger(body.max_tokens) && body.max_tokens > 0 ? body.max_tokens : MAX_TOKENS, MAX_TOKENS),
       ...(Array.isArray(body.tools) && { tools: body.tools }),
       ...(body.tool_choice && { tool_choice: body.tool_choice }),
-      ...(body.reasoning && { reasoning: body.reasoning }),
-      ...(body.reasoning_effort && { reasoning_effort: body.reasoning_effort }),
     };
+    // OpenRouter takes reasoning.effort; others take reasoning_effort, and some refuse "minimal".
+    const effort = body.reasoning?.effort || body.reasoning_effort;
+    if (["minimal", "low", "medium", "high"].includes(effort)) {
+      if (providerUrl.includes("openrouter.ai")) out.reasoning = { effort };
+      else out.reasoning_effort = effort === "minimal" ? "low" : effort;
+    }
     let up;
     try {
       // Never the browser's Authorization header: only the site's key.
-      up = await fetch(`${String(env.PROVIDER_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "")}/chat/completions`, {
+      up = await fetch(`${providerUrl}/chat/completions`, {
         method: "POST",
         headers: { Authorization: `Bearer ${String(env.PROVIDER_KEY || "").trim()}`, "Content-Type": "application/json" },
         body: JSON.stringify(out),
@@ -81,8 +89,10 @@ export default {
     } catch {
       return text(502, "The site's AI provider did not answer.", h);
     }
+    // 402: the site's credit is spent. 429: a free plan's quota is reached.
     if (up.status === 402) return text(429, OUT_OF_ALLOWANCE, h);
+    if (up.status === 429) return text(429, BUSY, { ...h, ...quota(up) });
     if (!up.ok) return text(up.status >= 500 ? 502 : up.status, `The site's AI provider refused the call (HTTP ${up.status}).`, h);
-    return new Response(up.body, { status: 200, headers: { ...h, "Content-Type": up.headers.get("Content-Type") || "text/event-stream", "Cache-Control": "no-store" } });
+    return new Response(up.body, { status: 200, headers: { ...h, ...quota(up), "Content-Type": up.headers.get("Content-Type") || "text/event-stream", "Cache-Control": "no-store" } });
   },
 };

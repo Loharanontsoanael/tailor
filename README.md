@@ -111,7 +111,7 @@ left empty; never what was typed).
 
 ```
 npm install
-npm test          # 32 checks with a scripted model, no key and no bill
+npm test          # 33 checks with a scripted model, no key and no bill
 npm run test:real # the five tasks with a real model; needs OPENROUTER_API_KEY in .env.local
 ```
 
@@ -122,8 +122,13 @@ npm run test:real # the five tasks with a real model; needs OPENROUTER_API_KEY i
   a phone screen.
 - `tests/relay.mjs`: the relay's limits.
 
-With `openai/gpt-4.1-mini` through the relay, the five tasks passed 14 times out of 15 over three
-rounds, with the first change 7 to 15 seconds after the visitor's last move.
+`tests/measure.mjs` runs each task once with Tailor off and ten times with it on, and writes
+every run to `results/`. It can go through the site's own relay, as a visitor with no key:
+
+```
+node tests/measure.mjs --relay=https://tailor-relay.<account>.workers.dev/v1 \
+  --origin=https://<the site> --model=openai/gpt-oss-120b --gap=40
+```
 
 ## Files
 

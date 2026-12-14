@@ -20,7 +20,8 @@ const env = {
   PROVIDER_KEY: upstream ? "stub-site-key" : E.OPENROUTER_API_KEY,
   PROVIDER_URL: upstream || "https://openrouter.ai/api/v1",
   ALLOWED_ORIGINS: arg("--origin", "http://127.0.0.1:8094"),
-  ALLOWED_MODELS: arg("--models", "openai/gpt-4.1-mini"),
+  // By default, the network's own model, as on the real relay.
+  ALLOWED_MODELS: arg("--models", readFileSync(new URL("../kit/tailor.hocon", import.meta.url), "utf8").match(/"model_name":\s*"([^"]+)"/)[1]),
   LIMITER,
 };
 const log = [];
